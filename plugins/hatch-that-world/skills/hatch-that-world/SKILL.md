@@ -146,6 +146,13 @@ to a handful of pixels).
   bundled with their LICENSE and a NOTICE file. Embed only the style in use, not the whole set.
 - **A file page can't save.** A page opened from disk has `Origin: null`, so a local helper must refuse its POSTs;
   give the button a path to the served page with the choices carried in the URL hash instead of greying it out.
+- **Theme every form control, open state included.** A `<select>`'s open list, checkboxes and date pickers are
+  drawn by the system in grey unless you opt in, and look wrong in every world (dark worst). The brief needed this
+  fix twice: a dropdown wider than a phone (`display:block; width:100%; min-width:0`), then a grey system list
+  (`appearance: base-select`, with `::picker(select)` and `option` styled from the world's tokens, inside
+  `@supports` so browsers without it keep the plain list). Checkboxes and radios: `accent-color: var(--accent)`.
+  Check by really opening each control in light and dark and at 375px wide: `showPicker()` from a script needs a
+  user gesture, so use a real click. Code: `references/world-anatomy.md` §10.
 - **Don't claim a count in the README you didn't re-measure** after a feature lands ("14 reduced-motion guards",
   "17 sounds"): recount or drop the number.
 
