@@ -164,3 +164,31 @@ A street of paper lanterns after dark: the item itself glows. Night is its natur
 These three differ on purpose in **material** (cut paper, wet ink, glowing paper), **motion language** (stepped,
 drifting, swaying) and **ground** (layers, ridge, street), so a sketch of each reads as a different world and not a
 colour swap. Adding one still follows the checklist in section 8.
+
+## 10. Form controls in the world's colours
+
+Native controls ignore the page's look unless told. One block covers a dropdown, its open list and the tick boxes;
+every colour comes from the world's tokens, so each world and each mode gets it for free.
+
+```css
+.pick{display:block;box-sizing:border-box;width:100%;min-width:0;font:inherit;padding:4px 8px;
+  border:1.5px solid var(--accent);border-radius:8px;background:var(--card-solid);color:var(--ink)}
+.pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+/* The open list drawn by the page, not the system (Chrome 135+); other browsers keep the plain list. */
+@supports (appearance:base-select){
+  .pick,.pick::picker(select){appearance:base-select}
+  .pick{display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer}
+  .pick::picker-icon{color:var(--accent);transition:rotate .2s}.pick:open::picker-icon{rotate:180deg}
+  .pick::picker(select){margin-top:4px;padding:4px;border:1.5px solid var(--accent);border-radius:12px;
+    background:var(--card-solid);color:var(--ink);box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 22%,transparent);
+    max-height:min(60vh,22em)}
+  .pick option{padding:6px 10px;border-radius:8px;font:inherit}
+  .pick option:hover,.pick option:focus-visible{background:color-mix(in srgb,var(--accent) 16%,var(--card-solid));outline:none}
+  .pick option:checked{background:var(--accent);color:var(--card-solid);font-weight:650}
+  @media (prefers-reduced-motion:reduce){.pick::picker-icon{transition:none}}
+}
+```
+
+Check: open each dropdown with a real click (a script's `showPicker()` is refused without a user gesture) in light
+and dark, and at 375px; pick an item and confirm the page's change handler still runs.
