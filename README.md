@@ -218,8 +218,8 @@ wire every effect for you.</sub>
   <br/><sub>One cat, seven styles, each in a real tab chip on Chrome's four tab colours. <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html">Open the gallery →</a></sub>
 </p>
 
-One SVG file in the browser tab, instead of the 12-file pack a favicon generator gives you. Every browser since 2020
-supports `<link rel="icon" type="image/svg+xml">`.
+One SVG file in the browser tab, instead of the 12-file pack a favicon generator gives you. Chrome, Edge and Firefox have supported
+`<link rel="icon" type="image/svg+xml">` for years; Safari since Safari 26 (2025), so keep a PNG fallback if older Safari matters.
 
 | | Feature | The specifics |
 |---|---|---|

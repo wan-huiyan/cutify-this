@@ -15,7 +15,7 @@ description: |
   centred on Ghostty. Skip for Linux or Windows setups, for shells other than
   zsh, and when the user only wants a web page cutified — that is the sibling
   skill sparkle-that-page.
-author: Claude Code
+author: Huiyan Wan
 version: 1.0.0
 date: 2026-08-12
 ---

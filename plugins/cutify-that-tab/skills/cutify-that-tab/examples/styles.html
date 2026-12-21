@@ -30,6 +30,16 @@
   .big { display:flex; align-items:center; justify-content:center; width:88px; height:88px; margin-top:8px;
          border-radius:6px; border:1px solid rgba(128,128,128,.35); }
   .big img { width:64px; height:64px; image-rendering:pixelated; }
+  .cap { display:none; font-size:12px; color:var(--mute); margin-bottom:4px; }
+  /* Phones and narrow windows: two tab colours per row, each labelled, instead of a 947px-wide row */
+  @media (max-width:800px) {
+    .head { display:none; }
+    .style { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .style > div:first-child { grid-column:1 / -1; }
+    .cap { display:block; }
+    .bar { display:flex; max-width:100%; }
+    .tab { min-width:0; flex:1; white-space:nowrap; overflow:hidden; }
+  }
 </style>
 </head>
 <body>
@@ -68,13 +78,13 @@ for (const [name, file, anchor, feel, note] of STYLES) {
   const row = el("section", { className: "style" });
   row.append(el("div", {}, el("h2", { textContent: name }), el("p", { textContent: feel + (note ? ". " + note : "") }),
     el("a", { href: "../references/styles.md#" + anchor, textContent: "rules →" })));
-  for (const [, hex, fg] of TABS) {
+  for (const [tabName, hex, fg] of TABS) {
     const icon = () => el("img", { src: file, alt: name });
     const tab = el("div", { className: "tab" }, icon(), "Your App Name");
     tab.style.cssText = `background:${hex};color:${fg}`;
     const big = el("div", { className: "big" }, icon());
     big.style.background = hex;
-    row.append(el("div", {}, el("div", { className: "bar" }, tab), big));
+    row.append(el("div", {}, el("div", { className: "cap", textContent: tabName }), el("div", { className: "bar" }, tab), big));
   }
   out.append(row);
 }
