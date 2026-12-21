@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>✨ sparkle that page — Bubblegum</title>
-<meta name="description" content="The cutest dev tool you've ever seen. Drop in one file and watch any page come alive.">
+<meta name="description" content="Cute cursors, trails and confetti for any web page. One small file per effect, no build step.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,8 +179,8 @@
 
     <!-- direction switcher -->
     <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35)" id="bgSwitch">
-      <a href="aurora.html" style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;color:#fff;text-decoration:none">← Aurora · dark</a>
-      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;background:#fff;color:#1a1126">Bubblegum · bright</span>
+      <a href="aurora.html" style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;color:#fff;text-decoration:none">Dark page</a>
+      <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;padding:7px 14px;border-radius:999px;background:#fff;color:#1a1126">Bright page</span>
     </div>
 
     <!-- carousel -->
@@ -188,6 +188,7 @@
 
     <!-- bottom-left: title + desc + arrows -->
     <div style="position:absolute;left:clamp(16px,5vw,90px);bottom:clamp(22px,5vw,70px);z-index:60;max-width:330px">
+      <p style="margin:0 0 14px;font-size:15px;font-weight:700;color:#fff">Ten cute page effects. Turn on the ones you like.</p>
       <p id="bgTitle" style="margin:0 0 8px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,24px);letter-spacing:.04em;text-transform:uppercase;color:#fff">Sparkle trail</p>
       <p id="bgDesc" style="margin:0 0 18px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.88);max-width:300px">A comet-tail of stardust follows your every move. Wander the page and watch it shimmer behind you.</p>
       <div style="display:flex;gap:12px">
@@ -269,7 +270,7 @@
     </div>
     <div class="bg-reveal" style="max-width:1080px;margin:0 auto;text-align:center">
       <p style="font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:#c026a3;margin:0 0 14px">there&apos;s more in the box</p>
-      <h2 style="margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.4rem,8vw,5rem);text-transform:uppercase;letter-spacing:-.01em;line-height:.95;color:#3a1338">Flip a switch.<br>Feel the magic.</h2>
+      <h2 style="margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.4rem,8vw,5rem);text-transform:uppercase;letter-spacing:-.01em;line-height:.95;color:#3a1338">Turn effects<br>on and off.</h2>
     </div>
     <div id="bgFeatures" class="bg-reveal" style="max-width:1080px;margin:clamp(38px,5vw,60px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px"></div>
   </section>
@@ -293,11 +294,11 @@
   <section style="position:relative;background:linear-gradient(135deg,#ec4899,#a855f7 52%,#3b82f6);padding:clamp(60px,9vw,110px) clamp(18px,5vw,40px);text-align:center;overflow:hidden">
     <div class="bg-reveal" style="max-width:680px;margin:0 auto;position:relative;z-index:2">
       <div style="font-size:48px;animation:bg-bob 3.2s ease-in-out infinite">🎀</div>
-      <h2 style="margin:12px 0 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.2rem,7vw,4rem);text-transform:uppercase;color:#fff;line-height:.96;letter-spacing:-.01em">One file.<br>Endless cute.</h2>
-      <p style="margin:16px auto 0;max-width:38ch;font-size:1.05rem;font-weight:600;color:rgba(255,255,255,.92)">No build step, no dependencies, no fuss. Drop it in and your whole page comes alive.</p>
+      <h2 style="margin:12px 0 0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.2rem,7vw,4rem);text-transform:uppercase;color:#fff;line-height:.96;letter-spacing:-.01em">Two lines<br>to install.</h2>
+      <p style="margin:16px auto 0;max-width:38ch;font-size:1.05rem;font-weight:600;color:rgba(255,255,255,.92)">No build step, no dependencies. Paste these into Claude Code and ask for the effects you like.</p>
       <div style="display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-top:30px">
-        <code style="font-family:ui-monospace,monospace;font-size:14px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 18px;backdrop-filter:blur(6px)"><span style="opacity:.6;margin-right:9px">$</span>npm&nbsp;i&nbsp;sparkle-that-page</code>
-        <a href="#bgHero" class="bg-install-btn" style="display:flex;align-items:center;gap:8px;background:#fff;color:#1a1126;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:14px;transition:transform .2s;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)">Read the docs →</a>
+        <code style="font-family:ui-monospace,monospace;font-size:14px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 18px;backdrop-filter:blur(6px);text-align:left;line-height:1.7;max-width:100%;overflow-wrap:anywhere">/plugin marketplace add wan-huiyan/cutify-this<br>/plugin install sparkle-that-page@wan-huiyan-cutify-this</code>
+        <a href="#bgHero" class="bg-install-btn" style="display:flex;align-items:center;gap:8px;background:#fff;color:#1a1126;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;padding:14px 24px;border-radius:14px;transition:transform .2s;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)">Read the docs</a>
       </div>
     </div>
   </section>
@@ -320,7 +321,7 @@ const root = document.getElementById('bgRoot');
 
 const effects = [
   { word: 'SPARKLE',  title: 'Sparkle trail',    icon: 'sparkle',  accent: '#ec4899', panel: '#f9a8d4', desc: 'A comet-tail of stardust follows your every move. Wander the page and watch it shimmer behind you.' },
-  { word: 'CONFETTI', title: 'Click confetti',   icon: 'confetti', accent: '#a855f7', panel: '#d8b4fe', desc: 'Every click bursts into a shower of cuteness. Go on — mash anywhere on this page.' },
+  { word: 'CONFETTI', title: 'Click confetti',   icon: 'confetti', accent: '#a855f7', panel: '#d8b4fe', desc: 'On this page every click bursts. On yours, you pick which buttons do.' },
   { word: 'MAGIC',    title: 'Fairy cursor',     icon: 'wand',     accent: '#3b82f6', panel: '#93c5fd', desc: 'Trade your pointer for a sparkly wand. Pick a star, a heart, a moon — your cursor, your spell.' },
   { word: 'BLOOM',    title: 'Ambient floaters', icon: 'bloom',    accent: '#10b981', panel: '#6ee7b7', desc: 'A gentle weather of petals, bubbles and soft snow drifts quietly behind your words.' },
 ];
@@ -509,9 +510,9 @@ function initPins() {
   const trigger = document.getElementById('bgPinTrigger');
   if (!cards || !grid || !trigger) return;
   const pillars = [
-    ['01', 'Drop in one file', 'No build step, no dependencies. Add a single script and your page is ready to shimmer.'],
+    ['01', 'Add a script per effect', 'No build step, no dependencies. One small file for each effect you want.'],
     ['02', 'Flip the switches', 'Fairy cursor, confetti, floaters, scroll buddy — toggle each one and pick its look, all live.'],
-    ['03', 'Watch it come alive', 'Visitors feel it the instant they move the mouse. Cute, fast, impossible to forget.'],
+    ['03', 'Watch it come alive', 'The trail starts on the first mouse move, and switches off for people who ask for less motion.'],
   ];
   grid.innerHTML = pillars.map((p) => `<div style="background:#fff;border-radius:24px;padding:clamp(22px,2.4vw,30px);box-shadow:0 24px 50px -26px rgba(157,23,134,.5);border:1.5px solid rgba(192,38,163,.14)"><div style="font-family:'Anton',sans-serif;font-size:clamp(2.2rem,3.4vw,2.8rem);line-height:1;background:linear-gradient(135deg,#ec4899,#a855f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">${p[0]}</div><h3 style="margin:10px 0 8px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(1.15rem,1.8vw,1.45rem);color:#3a1338;letter-spacing:-.01em;line-height:1.15">${p[1]}</h3><p style="margin:0;font-size:.95rem;color:#9b6a8e;line-height:1.55">${p[2]}</p></div>`).join('');
   const tick = () => {

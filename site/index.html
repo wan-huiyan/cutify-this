@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>✨ sparkle that page — pick your vibe</title>
-<meta name="description" content="The cutest dev tool you've ever seen. One file, zero dependencies — pick a direction and watch it come alive.">
+<meta name="description" content="Cute cursors, trails and confetti for any web page. No build step. Two demo pages, one dark and one bright.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
   h1{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.6rem,9vw,5.2rem);line-height:.92;
     text-transform:uppercase;letter-spacing:-.01em;color:#3a1338}
   h1 .grad{position:relative;display:inline-block}
-  h1 .grad::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.24em;border-radius:5px;
+  h1 .grad::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-.16em;height:.14em;border-radius:5px;
     background:linear-gradient(90deg,#ec4899,#a855f7 55%,#3b82f6)}
   h1 .grad span{position:relative}
   .lede{margin:18px auto 0;max-width:44ch;font-size:1.08rem;line-height:1.55;font-weight:600;color:#7a4d6b}
@@ -46,8 +46,6 @@
     text-transform:uppercase;letter-spacing:-.01em;line-height:1}
   .card p{margin:0 0 20px;font-size:.95rem;line-height:1.5;font-weight:600}
   .card .go{display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px}
-  .card .go .arr{transition:transform .2s}
-  .card:hover .go .arr{transform:translateX(5px)}
   .card .orb{position:absolute;border-radius:50%;filter:blur(2px);animation:ch-bob 4s ease-in-out infinite}
   .card .spark{position:absolute;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:ch-tw 2.4s ease-in-out infinite}
   /* Aurora — dark / galaxy */
@@ -73,9 +71,9 @@
   .bubblegum .spark.a{width:15px;height:15px;top:22%;left:18%;filter:drop-shadow(0 0 6px #fff)}
   .bubblegum .spark.b{width:10px;height:10px;top:58%;left:76%;animation-delay:-1.6s;filter:drop-shadow(0 0 5px #fde047);background:#fde047}
   .foot{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-  .npm{font-family:ui-monospace,monospace;font-size:14px;color:#7a2f66;background:rgba(255,255,255,.7);
-    border:1px solid rgba(192,38,163,.2);border-radius:14px;padding:12px 18px;box-shadow:0 10px 24px -14px rgba(192,38,163,.5)}
-  .npm .dollar{opacity:.5;margin-right:9px}
+  .install{font-family:ui-monospace,monospace;font-size:14px;line-height:1.7;text-align:left;color:#7a2f66;background:rgba(255,255,255,.7);
+    border:1px solid rgba(192,38,163,.2);border-radius:14px;padding:12px 18px;box-shadow:0 10px 24px -14px rgba(192,38,163,.5);
+    max-width:100%;overflow-wrap:anywhere}
   .demo-link{font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;color:#9b6a8e;text-decoration:none;
     border-bottom:2px dotted rgba(155,106,142,.5);padding-bottom:1px;transition:color .2s,border-color .2s}
   .demo-link:hover{color:#c026a3;border-color:#c026a3}
@@ -92,33 +90,33 @@
   <div class="brand"><span class="mark">✨</span> sparkle that page</div>
 
   <div class="intro">
-    <p class="kicker">the cutest dev tool you've ever seen</p>
+    <p class="kicker">cute page effects, no build step</p>
     <h1>Pick your <span class="grad"><span>sparkle</span></span></h1>
-    <p class="lede">One file. Zero dependencies. Drop it in and any page comes alive — sparkle trails, confetti, a fairy cursor and more. Choose a direction to see it running live:</p>
+    <p class="lede">Sparkle trails, confetti, a fairy cursor and more, one small file per effect and no dependencies. Two demo pages run the same effects: one dark, one bright.</p>
   </div>
 
   <div class="cards">
-    <a class="card aurora" href="aurora.html" aria-label="Open the Aurora direction — dark and cinematic">
+    <a class="card aurora" href="aurora.html" aria-label="Open Aurora, the dark demo page">
       <span class="orb" aria-hidden="true"></span>
       <span class="spark a" aria-hidden="true"></span><span class="spark b" aria-hidden="true"></span>
-      <span class="tag">Direction A</span>
+      <span class="tag">Dark</span>
       <h2>Aurora</h2>
       <p>Dark &amp; cinematic — a galaxy palette, glass chrome, an interactive playground and a rigged fairy-cat mascot.</p>
-      <span class="go">Enter the dark <span class="arr">→</span></span>
+      <span class="go">See the dark page</span>
     </a>
-    <a class="card bubblegum" href="bubblegum.html" aria-label="Open the Bubblegum direction — bright and candy">
+    <a class="card bubblegum" href="bubblegum.html" aria-label="Open Bubblegum, the bright demo page">
       <span class="orb" aria-hidden="true"></span>
       <span class="spark a" aria-hidden="true"></span><span class="spark b" aria-hidden="true"></span>
-      <span class="tag">Direction B</span>
+      <span class="tag">Bright</span>
       <h2>Bubblegum</h2>
       <p>Bright &amp; candy — a color-crossfade effect carousel, scroll-wipe pillars and a features grid.</p>
-      <span class="go">Enter the sweet <span class="arr">→</span></span>
+      <span class="go">See the bright page</span>
     </a>
   </div>
 
   <div class="foot">
-    <div class="npm"><span class="dollar">$</span>npm&nbsp;i&nbsp;sparkle-that-page</div>
-    <a class="demo-link" href="../plugins/sparkle-that-page/skills/sparkle-that-page/examples/demo.html">or poke the raw effects demo →</a>
+    <div class="install" aria-label="Install in Claude Code">/plugin marketplace add wan-huiyan/cutify-this<br>/plugin install sparkle-that-page@wan-huiyan-cutify-this</div>
+    <a class="demo-link" href="../plugins/sparkle-that-page/skills/sparkle-that-page/examples/demo.html">Open the effects demo</a>
     <p class="galleries">or browse every design: <a class="demo-link" href="../plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html">11 wands</a> · <a class="demo-link" href="../plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html">13 confetti</a> · <a class="demo-link" href="../plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html">12 floaters</a> · <a class="demo-link" href="../plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html">11 scroll buddies</a></p>
     <p class="credit">made with <span class="star">✦</span> for pages that deserve a little magic</p>
   </div>

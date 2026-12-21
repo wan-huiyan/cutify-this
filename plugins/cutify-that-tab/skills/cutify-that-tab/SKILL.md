@@ -4,19 +4,19 @@ description: |
   Add a cute, hand-authored SVG favicon to a web app — the tiny icon that
   shows in the browser tab. Use when the user asks to add a favicon, browser
   tab icon, tab logo, page icon, site icon, or "cute thing in the tab," or
-  says the current tab shows a blank/default square. Covers 3 techniques
-  in increasing effort: (A) emoji-as-favicon via inline SVG data URI — zero
-  assets; (B) gradient mascot blob — a soft blob shape with a face built
-  from circles + a quadratic-curve smile; (C) 16×16 pixel-art sticker using
-  SVG <rect> on an integer grid with shape-rendering="crispEdges" (bunny,
-  bear, chick, mochi cat, ghost, frog, strawberry, cloud, dango, bee, ...).
-  Includes the modern `<link rel="icon" type="image/svg+xml">` recipe (no
-  more .ico files, no PNG fallbacks needed for modern browsers), tab-size
-  verification, and which technique fits which vibe. Skip if the user wants
-  a corporate/photographic logo — this skill is for hand-authored, cute,
-  low-effort icons.
-author: Claude Code
-version: 1.14.0
+  says the current tab shows a blank/default square. Three techniques: (A)
+  emoji-as-favicon via inline SVG data URI, zero assets; (B) gradient mascot
+  blob, a soft blob with a face from circles and a curved smile; (C) 16×16
+  pixel-art sticker on an integer grid with shape-rendering="crispEdges".
+  Ships 78 starters (56 pixel mascots, 22 emotion blobs) in 7 styles (kawaii
+  pixel, 1-bit silhouette, Game Boy, NES outline, die-cut sticker, chibi blob,
+  riso two-ink), a style gallery, a favicon builder, sleepy mood icons, a
+  tab-size preview, and check-favicon.py, which fails an icon that vanishes on
+  any of Chrome's four tab colours. Covers the `<link rel="icon">` recipe,
+  the dark-mode pair and cache-busting. Skip for a corporate or photographic
+  logo.
+author: Huiyan Wan
+version: 1.14.1
 date: 2026-10-28
 ---
 
@@ -232,8 +232,8 @@ Save the SVG to the static dir (e.g. `static/favicon.svg`) and add to `<head>`:
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 ```
 
-**You don't need:** a `.ico` fallback (SVG favicons ship in Chrome 80+,
-Firefox 41+, Safari 12+, Edge 80+), multiple sizes (SVG scales), an
+**You usually don't need:** a `.ico` fallback (SVG favicons ship in Chrome 80+,
+Firefox 41+, Edge 80+ and Safari 26+; add a PNG for older Safari, see Notes), multiple sizes (SVG scales), an
 apple-touch-icon (iOS "save to home screen" — a different problem) or a
 `manifest.json` (PWA territory). For Option A the data URI goes in `href=`.
 
@@ -353,9 +353,9 @@ add the `<link>` to the template → serve; force-refresh. ~10 minutes.
 
 ## Notes
 
-**Browser support:** Chrome / Edge 80+, Firefox 41+, Safari 12+ support SVG
-favicons natively. Old Safari (≤11) and IE11 do not — add a fallback only if
-you have users there, next to the SVG link:
+**Browser support:** Chrome / Edge 80+, Firefox 41+ and Safari 26+ (2025) support SVG
+favicons natively (caniuse `link-icon-svg`). Safari 25 and older, and IE11, do not — add a
+PNG fallback if you have users there, next to the SVG link:
 `<link rel="icon" type="image/png" href="/static/favicon.png" sizes="32x32">`
 
 **Common gotchas**

@@ -3,6 +3,12 @@
 Newest first. The skill itself is in `SKILL.md`; diagnosis and field-testing detail is in
 `references/troubleshooting.md`.
 
+## v1.14.1 (2026-12-21)
+
+- Description lists what the skill ships now (7 styles, gallery, builder, moods, checker), not only the three techniques.
+- Browser support corrected: Safari supports SVG favicons from Safari 26 (2025), not Safari 12 (caniuse `link-icon-svg`).
+- `examples/styles.html` no longer scrolls sideways on phones: below 800px each style shows two tab colours per row, each labelled.
+
 ## v1.14.0 (2026-11-06)
 
 - **Favicon builder** (`examples/builder.html`): pick a subject (6) × style (6) ×
