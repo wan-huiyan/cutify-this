@@ -124,6 +124,7 @@
   }
 
   window.SparkleThatPage = window.SparkleThatPage || {};
+  if (window.SparkleThatPage.sounds) window.SparkleThatPage.sounds.destroy();  // loaded twice: stop the first copy
   window.SparkleThatPage.sounds = { play: play, enabled: function () { return enabled; }, setEnabled: setEnabled, start: start, destroy: destroy };
   start();
 })();

@@ -597,7 +597,7 @@ Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feat
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 921 checks:
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 937 checks:
 
 - **Favicons:** the checker's 21-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).
@@ -605,7 +605,7 @@ One script runs every check, on every push and pull request (the **tests** badge
   prove the icon sleeps at bedtime, wakes at 07:00, and lets a page-state face win.
 - **Builder:** a browser test (38 checks) shows the page's pass/fail agrees with `check-favicon.py` on all 132
   builder icons and on 192 shipped files and fixtures, and that copy and download give the right file.
-- **Sparkle:** a real Chromium clicks, types and scrolls around the demo and checks 71 things, among them: confetti
+- **Sparkle:** a real Chromium clicks, types and scrolls around the demo and checks 73 things, among them: confetti
   only on celebrate buttons by default; the trail's animation loop stops when idle; the stamp lands and follows its
   button; no sound system exists before the speaker is pressed; the secret word works on the page but not in a text
   box; the theme is set before the first paint; and reduced motion makes everything calmer. Each check was shown to
@@ -617,7 +617,8 @@ One script runs every check, on every push and pull request (the **tests** badge
   character, and stays visible on a white page and a dark one; each follows the page's theme live; the seven confetti
   motions and the floaters' depth layers move the way they say; the scroll companions track progress and hold on
   during a fast scroll; and the old names still work. Each check was shown to fail when its feature is broken.
-- **Slider buddies (29 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
+- **Buddies on a page (31 checks):** every character, mood and garment draws whole, the form guard and toasts never block a click, and `destroy()` leaves the page as it was.
+- **Slider buddies (35 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
   real input still work, right-to-left and disabled sliders behave, and reduced motion changes only the face.
 - **Landing pages (55 checks):** both landing pages offer every family and draw the whole collection with the real
   effects; a tap puts that design on the page; the shelves really appear when scrolled to; a double-click or five

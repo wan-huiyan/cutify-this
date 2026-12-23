@@ -78,6 +78,7 @@
   }
 
   window.SparkleThatPage = window.SparkleThatPage || {};
+  if (window.SparkleThatPage.skySwitch) window.SparkleThatPage.skySwitch.destroy();  // loaded twice: stop the first copy
   window.SparkleThatPage.skySwitch = { theme: theme, set: function (t) { if (t === "light" || t === "dark") put(t, true); }, start: start, destroy: destroy };
   start();
 })();

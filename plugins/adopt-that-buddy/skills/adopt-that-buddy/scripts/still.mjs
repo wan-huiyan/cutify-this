@@ -7,8 +7,11 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 new Function(fs.readFileSync(path.join(here, '../examples/buddy.js'), 'utf8'))(); const A = globalThis.AdoptThatBuddy;
+const stop = m => { console.error(m); process.exit(2); };
 const argv = process.argv.slice(2), flags = new Set(['--plain', '--no-feet', '--list', '--help']), opt = {}, names = [];
-for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (flags.has(a)) opt[a.slice(2)] = true; else if (a.startsWith('--')) opt[a.slice(2)] = argv[++i]; else names.push(a); }
+for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (flags.has(a)) opt[a.slice(2)] = true; else if (!a.startsWith('--')) names.push(a);
+  else if (!['--mood', '--wear', '--sign', '--edge', '--size', '--out'].includes(a)) stop(`no option called ${a}`); else if (argv[i + 1] === undefined || argv[i + 1].startsWith('--')) stop(`${a} needs a value`); else opt[a.slice(2)] = argv[++i]; }
+if (opt.size !== undefined && !(+opt.size > 0)) stop('--size needs a number above 0'); if (opt.edge && !/^(#[\da-f]{3,8}|[a-z]+)$/i.test(opt.edge)) stop('--edge needs a colour such as "#fff" or white');
 if (opt.list) { for (const k of ['buddies', 'moods', 'wear', 'hold', 'spots']) console.log(`${k} (${A[k].length}): ${A[k].join(' ')}`); process.exit(0); }
 if (!names.length || opt.help) { console.error('usage: still.mjs <buddy|all> [--mood m] [--wear "a,b"] [--sign Hi] [--edge "#fff"] [--size 128] [--plain] [--no-feet] [--out folder] | --list'); process.exit(2); }
 const bad = (list, v, what) => { if (v && !list.includes(v)) { console.error(`no ${what} called "${v}". Try: ${list.join(' ')}`); process.exit(2); } };

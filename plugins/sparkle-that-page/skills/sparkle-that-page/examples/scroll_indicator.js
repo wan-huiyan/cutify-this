@@ -35,7 +35,9 @@ var cur = { p: 0, state: "idle" }, poseKey = "", motion = "", anim = null, bob =
 var NS = "http://www.w3.org/2000/svg", FAST = 4;  // px per ms: faster than this is a fast scroll ("holding on")
 var FAMS = ["ring", "comet", "mascot", "sprout", "rocket", "caterpillar", "moon", "balloon", "boba", "bookworm", "snail", "spider", "train", "puffer"];
 var MASCOTS = ["cat", "bunny", "bear", "frog", "koala", "octopus", "sloth"], STATES = ["idle", "moving", "holding", "end"];
-function reduced() { return matchMedia("(prefers-reduced-motion: reduce)").matches; }
+var calm = matchMedia("(prefers-reduced-motion: reduce)");
+function reduced() { return calm.matches; }
+function onCalm() { destroy(); start(); }  // switched while the page is open
 function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }
 
 // ---- colours
@@ -598,6 +600,7 @@ function watchBody() { if (mo && document.body) mo.observe(document.body, { attr
 function start() {
   if (el) return;
   if (!document.body) { document.addEventListener("DOMContentLoaded", start, { once: true }); return; } // script in <head>
+  calm.addEventListener("change", onCalm);
   poseKey = ""; motion = ""; firstScroll = true; moving = holding = blinking = false; vel = 0; lastY = scrollY; lastT = performance.now();
   build();
   wasEnd = atEnd();  // landing at the bottom is not a "reach": no cheer, but the class is right
@@ -617,6 +620,7 @@ function start() {
 function destroy() {
   document.removeEventListener("DOMContentLoaded", start);
   if (!el) return;
+  calm.removeEventListener("change", onCalm);
   cancelAnimationFrame(raf); raf = 0;
   clearTimeout(settleT); clearTimeout(blinkT); settleT = blinkT = 0;
   removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll);
@@ -629,6 +633,7 @@ function destroy() {
 }
 
 window.SparkleThatPage = window.SparkleThatPage || {};
+if (window.SparkleThatPage.scrollIndicator) window.SparkleThatPage.scrollIndicator.destroy();  // loaded twice: stop the first copy
 window.SparkleThatPage.scrollIndicator = {
   start: start, destroy: destroy, svg: svg, families: FAMS.slice(), mascots: MASCOTS.slice(), states: STATES.slice(),
   progress: function () { return el ? cur.p : null; }, state: function () { return el ? cur.state : null; }

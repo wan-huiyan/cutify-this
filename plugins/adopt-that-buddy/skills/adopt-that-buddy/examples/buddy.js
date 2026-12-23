@@ -290,6 +290,7 @@
   /* one still picture as an SVG string, for tab icons, decks, READMEs and pages without JavaScript.
      still('cat', { mood, wear: 'crown gift', says, edge: '#fff' (a sticker edge), fx: false (no Zs, hearts or hat from the mood), feet: false, size }) */
   function still(name, { mood = 'happy', wear = '', says = '', edge = '', fx = true, feet = true, size = 128, title = '' } = {}) {
+    edge = String(edge).replace(/[^\w#(),.% -]/g, ''); title = String(title).replace(/[<>&"]/g, c => `&#${c.charCodeAt()};`);
     const id = Object.hasOwn(LOOKS, name) ? name : 'cat', L = LOOKS[id], m = MOODS.includes(mood) ? mood : 'happy', W = wearing(L, String(wear).split(/[\s,]+/).filter(Boolean), says);
     const up = m === 'party' || m === 'love', paw = (x, y, rx, ry, c, t = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${INK}" stroke-width="2.4"${t}/>`;
     const legs = L.feet === 0 || !feet ? '' : paw(24, 57, 5.6, 4, L.p) + paw(40, 57, 5.6, 4, L.p);
@@ -314,7 +315,7 @@
     denied: ['grumpy', ''], thanks: ['love', 'gift'], upgrade: ['wow', 'crown'], learn: ['focus', 'grad pencil'], music: ['party', 'headphones'], coffee: ['sleepy', 'coffee'], magic: ['wink', 'wizard wand'], birthday: ['party', 'balloon'], winter: ['happy', 'santa scarf'] };
   const SHEET = CSS + `
 [data-buddy-live]{display:inline-flex;align-items:flex-end;gap:18px;vertical-align:bottom}[data-buddy-live][hidden]{display:none}
-[data-buddy-live]>.buddy,.atb-face>.buddy{position:relative;flex:none;pointer-events:auto}
+[data-buddy-live]>.buddy,.atb-face>.buddy{position:relative;flex:none}[data-buddy-live]>.buddy{pointer-events:auto}
 .atb-say{position:relative;max-width:26ch;margin-bottom:calc(var(--atb-size,96px)*.42);padding:9px 14px;border:2.5px solid ${INK};border-radius:16px 16px 16px 4px;background:#fffdf8;color:${INK};font:600 15px/1.35 ui-rounded,"Nunito",system-ui,sans-serif}
 .atb-peek{position:absolute;z-index:-1;overflow:hidden;pointer-events:none}.atb-peek>.buddy{left:0;top:0;transform:translateY(102%);transition:transform .26s cubic-bezier(.23,1,.32,1)}
 .atb-peek.up>.buddy{transform:none}
@@ -326,7 +327,7 @@
 .atb-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.atb-pick svg{width:56px;height:56px;pointer-events:none}
 .atb-pick label:has(:checked){background:color-mix(in srgb,currentColor 12%,transparent);box-shadow:inset 0 0 0 2.5px currentColor}.atb-pick label:has(:focus-visible){outline:3px solid currentColor;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.atb-peek>.buddy,.atb-toast{transition:none}}`;
-  let styled = false, live = new Map(), watch = null, toasts = null, ac = null;
+  let styled = false, watch = null, toasts = null, ac = null, due = 0, picks = 0; const live = new Map(), peeks = new Map(), guards = new Map(), bread = new Set();          // one element can have a buddy, a peek and a guard
   const style = () => { if (!styled) { styled = true; addCSS(SHEET); } }, own = (o, k) => Object.hasOwn(o, k) ? o[k] : null;
   function dress(el, o) {          // read the attributes, every time one changes
     const d = el.dataset, s = own(SPOTS, d.spot) || ['happy', ''], size = +d.size || 96;
@@ -347,7 +348,7 @@
     // it stands behind the top edge, so only the part above the card shows: the box ends exactly at the edge
     const edge = parseFloat(getComputedStyle(el).borderTopWidth) || 0; b.el.style.top = z * .3 + 'px'; Object.assign(box.style, { width: z * 1.3 + 'px', height: z * .92 + 'px', right: '14px', top: -z * .92 - edge + 'px', zIndex: 0 }); b.el.style.left = z * .15 + 'px';          // headroom for ears and hats
     for (const [t, v] of [['pointerenter', 1], ['focusin', 1], ['pointerleave', 0], ['focusout', 0]]) el.addEventListener(t, up(!!v), { signal: on.signal });
-    live.set(el, { b, off() { on.abort(); b.destroy(); box.remove(); back(); } });
+    peeks.set(el, { b, off() { on.abort(); b.destroy(); box.remove(); back(); } });
   }
   function guard(el) {
     const b = buddy(el.dataset.buddyGuard), z = +el.dataset.size || 84, { box, back } = hold(el, 'atb-guard'), on = new AbortController(), ear = (t, f) => el.addEventListener(t, f, { signal: on.signal, capture: true });
@@ -358,25 +359,27 @@
     ear('focusin', e => see(e.target)); ear('input', e => see(e.target)); ear('focusout', e => { b.look(0); b.mood(e.target.value && e.target.matches?.(':user-invalid') ? 'worried' : 'happy'); });
     ear('invalid', () => b.mood('worried')); ear('submit', () => { b.mood('happy'); b.hop(); });
     const mo = new MutationObserver(() => { const a = document.activeElement; if (el.contains(a)) see(a); }); mo.observe(el, { subtree: true, attributes: true, attributeFilter: ['type'] });          // "show password" turns the field into text: it looks again
-    live.set(el, { b, off() { on.abort(); mo.disconnect(); b.destroy(); box.remove(); back(); } });
+    guards.set(el, { b, off() { on.abort(); mo.disconnect(); b.destroy(); box.remove(); back(); } });
   }
-  const kinds = [['[data-buddy]:not(input,progress)', place], ['[data-buddy-peek]', peek], ['[data-buddy-guard]', guard]];
-  const scan = () => { for (const [el, o] of live) if (!el.isConnected) { o.off(); live.delete(el); } for (const [q, f] of kinds) document.querySelectorAll(q).forEach(el => live.has(el) || f(el)); };
+  const kinds = [['[data-buddy-guard]', guard, guards], ['[data-buddy-peek]', peek, peeks], ['[data-buddy]:not(input,progress)', place, live]];          // taken down in this order, put up in reverse, so each gives back the style it found
+  const scan = () => { for (const [q, , m] of kinds) for (const [el, o] of m) if (!el.isConnected || !el.matches(q)) { o.off(); m.delete(el); } for (const [q, f, m] of [...kinds].reverse()) document.querySelectorAll(q).forEach(el => m.has(el) || f(el)); };
   const api = {
-    start() { if (ac) return; style(); ac = new AbortController(); scan(); let due = 0;
-      watch = new MutationObserver(list => { for (const m of list) if (m.type === 'attributes' && live.get(m.target)?.look) dress(m.target, live.get(m.target)); if (list.some(m => m.type === 'childList') && !due) due = requestAnimationFrame(() => { due = 0; scan(); }); });
-      watch.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-buddy', 'data-mood', 'data-wear', 'data-sign', 'data-say', 'data-size', 'data-walk', 'data-spot'] });
+    start() { if (ac) return; style(); ac = new AbortController(); scan();
+      watch = new MutationObserver(list => { for (const m of list) if (m.type === 'attributes' && 'buddy' in m.target.dataset && live.has(m.target)) dress(m.target, live.get(m.target)); if (list.some(m => m.type === 'childList' || /^data-buddy/.test(m.attributeName)) && !due) due = requestAnimationFrame(() => { due = 0; scan(); }); });
+      watch.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-buddy', 'data-buddy-peek', 'data-buddy-guard', 'data-mood', 'data-wear', 'data-sign', 'data-say', 'data-size', 'data-walk', 'data-spot'] });
       let q = 0, ev = null; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calm()) return; ev = e; q ||= requestAnimationFrame(() => { q = 0; for (const o of live.values()) if (o.look) { const r = o.b.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; const c = v => Math.max(-1, Math.min(1, v / 220)); o.b.look(c(ev.clientX - r.left - r.width / 2), c(ev.clientY - r.top - r.height / 2)); } }); }, { signal: ac.signal, passive: true }); },
-    destroy() { ac?.abort(); ac = null; watch?.disconnect(); for (const o of live.values()) o.off(); live.clear(); toasts?.remove(); toasts = null; },
+    destroy() { document.removeEventListener('DOMContentLoaded', api.start); cancelAnimationFrame(due); due = 0; ac?.abort(); ac = null; watch?.disconnect(); for (const [, , m] of kinds) { for (const o of m.values()) o.off(); m.clear(); } for (const eat of bread) eat(); toasts?.remove(); toasts = null; },
     toast(text, { buddy: n = 'star', mood = 'happy', wear = '', ms = 3200 } = {}) { style(); if (!toasts?.isConnected) { toasts = document.createElement('div'); toasts.className = 'atb-toasts'; toasts.setAttribute('role', 'status'); document.body.append(toasts); }
       const t = document.createElement('div'), f = document.createElement('span'), w = document.createElement('span'), b = buddy(n); f.className = 'atb-face'; b.mood(mood).wear(wear); b.el.style.width = b.el.style.height = '52px'; f.append(b.el); w.textContent = text; t.className = 'atb-toast off'; t.append(f, w); toasts.append(t);
-      t.offsetWidth; t.classList.remove('off'); setTimeout(() => b.hop(), 160); const end = () => { t.classList.add('off'); setTimeout(() => { b.destroy(); t.remove(); }, 240); }; if (ms) setTimeout(end, ms); return end; },
-    picker(el, { name = 'buddy', value = '', only = '', key = '' } = {}) { style(); let was = value; try { was = (key && localStorage.getItem(key)) || value; } catch { /* storage is off */ }
-      const set = document.createElement('fieldset'), want = only.split(/[\s,]+/).filter(Boolean); set.className = 'atb-pick'; set.innerHTML = Object.keys(LOOKS).filter(n => !want.length || want.includes(LOOKS[n].kind) || want.includes(n)).map(n => `<label title="${n}"><input type="radio" name="${name}" value="${n}" aria-label="${n}"${n === was ? ' checked' : ''}>${still(n, { size: 56 })}</label>`).join('');
+      t.offsetWidth; t.classList.remove('off'); const wait = [setTimeout(() => b.hop(), 160)], eat = () => { wait.forEach(clearTimeout); b.destroy(); t.remove(); bread.delete(eat); }, end = () => { t.classList.add('off'); wait.push(setTimeout(eat, 240)); }; bread.add(eat); if (ms) wait.push(setTimeout(end, ms)); return end; },
+    picker(el, { name = '', value = '', only = '', key = '' } = {}) { style(); let was = value; try { was = (key && localStorage.getItem(key)) || value; } catch { /* storage is off */ }
+      const set = document.createElement('fieldset'), want = only.split(/[\s,]+/).filter(Boolean); set.className = 'atb-pick'; set.innerHTML = Object.keys(LOOKS).filter(n => !want.length || want.includes(LOOKS[n].kind) || want.includes(n)).map(n => `<label title="${n}"><input type="radio" value="${n}" aria-label="${n}"${n === was ? ' checked' : ''}>${still(n, { size: 56 })}</label>`).join('');
+      picks++; for (const i of set.querySelectorAll('input')) i.name = name || (picks > 1 ? 'buddy-' + picks : 'buddy');          // two pickers on a page must not share a name
       set.addEventListener('change', e => { try { key && localStorage.setItem(key, e.target.value); } catch { /* storage is off */ } }); el.append(set); return set; },
     make(name) { style(); return buddy(name); }, still, spots: Object.keys(SPOTS), buddies: Object.keys(LOOKS), kinds: Object.fromEntries(Object.entries(LOOKS).map(([k, v]) => [k, v.kind])), moods: MOODS, wear: Object.keys(WEAR), hold: Object.keys(HOLD)
   };
   if (typeof window === 'undefined') { globalThis.AdoptThatBuddy = api; return; }          // node: only still() and the name lists
+  window.AdoptThatBuddy?.destroy();          // loaded twice: stop the first copy
   window.AdoptThatBuddy = api;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', api.start, { once: true }); else api.start();
 })();

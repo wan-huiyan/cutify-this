@@ -414,10 +414,13 @@
     if (live.length || moved || busy) raf = requestAnimationFrame(tick); // otherwise rest: zero frames until the next move or click
   }
 
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function onCalm() { if (calm.matches) stop(); else start(); }  // switched while the page is open
   function start() {
     if (layer) return;
     if (!matchMedia("(pointer: fine)").matches) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    calm.addEventListener("change", onCalm);
+    if (calm.matches) return;
     if (!document.body) { document.addEventListener("DOMContentLoaded", start, { once: true }); return; } // script in <head>
     var variant = ds.trail || "sparkle", paletteName = ds.palette || "candy";
     if (!has(TRAILS, variant)) variant = "sparkle";
@@ -446,7 +449,8 @@
     addEventListener("mousemove", onMove, { passive: true });
     addEventListener("click", onClick, { passive: true });
   }
-  function destroy() {
+  function destroy() { calm.removeEventListener("change", onCalm); stop(); }
+  function stop() {
     document.removeEventListener("DOMContentLoaded", start);
     if (!layer) return;
     cancelAnimationFrame(raf); raf = 0; clearTimeout(nap);
@@ -456,6 +460,7 @@
   }
 
   window.SparkleThatPage = window.SparkleThatPage || {};
+  if (window.SparkleThatPage.sparkleTrail) window.SparkleThatPage.sparkleTrail.destroy();  // loaded twice: stop the first copy
   window.SparkleThatPage.sparkleTrail = { start: start, destroy: destroy, variants: Object.keys(TRAILS), svg: svg, pieces: function (name) { return pieces(has(TRAILS, name) ? TRAILS[name] : TRAILS.sparkle).length; } };
   start();
 })();

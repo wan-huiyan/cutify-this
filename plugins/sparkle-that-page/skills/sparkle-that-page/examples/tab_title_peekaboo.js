@@ -47,6 +47,7 @@
   }
 
   window.SparkleThatPage = window.SparkleThatPage || {};
+  if (window.SparkleThatPage.tabPeekaboo) window.SparkleThatPage.tabPeekaboo.destroy();  // loaded twice: stop the first copy
   window.SparkleThatPage.tabPeekaboo = { start: start, destroy: destroy };
   start();
 })();

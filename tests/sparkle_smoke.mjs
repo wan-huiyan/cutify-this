@@ -38,6 +38,7 @@ const wholePage = (htmlAttr, head, body) => `<!doctype html><html${htmlAttr}><he
 const SCRIPTS = ['fairy_cursor', 'sparkle_trail', 'scroll_indicator', 'tab_title_peekaboo', 'click_confetti', 'ambient_floaters', 'cute_sounds', 'secret_word', 'sky_switch'];
 fs.writeFileSync(path.join(TMP, 'stamp-star.html'), page_(' data-confetti-on="*"', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:100vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-tall.html'), page_('', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:300vh"></div><script src="${EX}/click_confetti.js"></script>`));
+fs.writeFileSync(path.join(TMP, 'calm.html'), page_('', `<div style="height:200vh">x</div>${['sparkle_trail', 'ambient_floaters', 'scroll_indicator'].map(f => `<script src="${EX}/${f}.js"></script>`).join('')}`));
 fs.writeFileSync(path.join(TMP, 'limit.html'), page_(' data-confetti="star" data-confetti-on="[data-confetti]"', `<p id="plain" style="margin:0;height:300px">text</p><button id="yes" data-confetti style="padding:20px">yes</button><script src="${EX}/click_confetti.js"></script>`));
 for (const v of ['ring', 'comet']) fs.writeFileSync(path.join(TMP, `scroll-${v}.html`), page_(` data-scroll="${v}"`, `<div style="height:300vh">tall</div><script src="${EX}/scroll_indicator.js"></script>`));
 // a strict Content-Security-Policy: blocks injected <style> elements (and inline style="" in markup, so this page has none); the CSSOM is still allowed
@@ -590,6 +591,27 @@ try {
   await page.click('[data-sky-toggle]');
   const cc2 = await page.evaluate(() => document.documentElement.dataset.theme);
   report(snippet.length > 0 && cc0 === 'cupcake' && cc1[0] === 'cupcake' && cc1[1] === 'dark' && cc2 === 'light', 'sparkle sky: a page theme name (cupcake) survives the head snippet, sky_switch.js and a system change; only a press of the toggle replaces it', `after head snippet ${cc0}, after system->dark ${cc1[0]} (theme() says ${cc1[1]}), after a toggle press ${cc2}`);
+  await ctx.close();
+
+  // 17. faults found in review, 23 Dec 2026: reduced motion switched while the page is open, and a file loaded twice
+  ctx = await browser.newContext({ viewport: { width: 900, height: 600 } });
+  page = await ctx.newPage();
+  await page.goto(`${ORIGIN}/__tmp__/calm.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.scrollIndicator);
+  const running = () => page.evaluate(() => [document.querySelectorAll('.stp-trail').length, document.querySelectorAll('.stp-floaters').length, document.querySelectorAll('[data-stp-scroll]').length, document.getAnimations().filter(a => a.effect.getComputedTiming().iterations === Infinity).length].join());
+  const calm0 = await running(); await page.emulateMedia({ reducedMotion: 'reduce' }); await sleep(150);
+  const calm1 = await running(); await page.emulateMedia({ reducedMotion: 'no-preference' }); await sleep(150);
+  const calm2 = await running();
+  report(calm0 === '1,1,1,1' && calm1 === '0,0,1,0' && calm2 === calm0, 'sparkle: reduced motion switched on mid-visit stops the trail, floaters and bob; switched off, they return', `${calm0} -> ${calm1} -> ${calm2}`);
+  const keys = { sparkle_trail: 'sparkleTrail', ambient_floaters: 'ambientFloaters', click_confetti: 'clickConfetti', scroll_indicator: 'scrollIndicator', fairy_cursor: 'fairyCursor', cute_sounds: 'sounds', sky_switch: 'skySwitch' };
+  const left = await page.evaluate(async ([keys, EX]) => {
+    const count = () => document.body.querySelectorAll('*:not(script)').length + (document.documentElement.classList.contains('stp-wand') ? 1 : 0), out = [];
+    for (const k of Object.values(keys)) if (window.SparkleThatPage[k]) window.SparkleThatPage[k].destroy();
+    const load = f => new Promise(r => { const s = document.createElement('script'); s.src = `${EX}/${f}.js?again=${Math.random()}`; s.onload = r; document.head.append(s); });
+    for (const [f, k] of Object.entries(keys)) { delete window.SparkleThatPage[k]; const n = count(); await load(f); await load(f); window.SparkleThatPage[k].destroy(); if (count() !== n) out.push(f); }
+    return out;
+  }, [keys, EX]);
+  report(!left.length, 'sparkle: a file loaded twice leaves nothing behind after destroy()', left.join(', '));
   await ctx.close();
 } catch (e) {
   report(false, 'sparkle smoke test ran to the end', String(e.message || e).split('\n')[0]);

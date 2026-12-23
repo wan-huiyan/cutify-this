@@ -290,6 +290,7 @@
   /* one still picture as an SVG string, for tab icons, decks, READMEs and pages without JavaScript.
      still('cat', { mood, wear: 'crown gift', says, edge: '#fff' (a sticker edge), fx: false (no Zs, hearts or hat from the mood), feet: false, size }) */
   function still(name, { mood = 'happy', wear = '', says = '', edge = '', fx = true, feet = true, size = 128, title = '' } = {}) {
+    edge = String(edge).replace(/[^\w#(),.% -]/g, ''); title = String(title).replace(/[<>&"]/g, c => `&#${c.charCodeAt()};`);
     const id = Object.hasOwn(LOOKS, name) ? name : 'cat', L = LOOKS[id], m = MOODS.includes(mood) ? mood : 'happy', W = wearing(L, String(wear).split(/[\s,]+/).filter(Boolean), says);
     const up = m === 'party' || m === 'love', paw = (x, y, rx, ry, c, t = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${INK}" stroke-width="2.4"${t}/>`;
     const legs = L.feet === 0 || !feet ? '' : paw(24, 57, 5.6, 4, L.p) + paw(40, 57, 5.6, 4, L.p);
@@ -323,7 +324,7 @@ progress[data-buddy-on]::-webkit-progress-bar,progress[data-buddy-on]::-webkit-p
 input[data-buddy-on]:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .stp-buddy{position:absolute;pointer-events:none;z-index:1}.stp-buddy>.buddy{left:0;top:0;width:100%;height:100%}
 @media (prefers-reduced-motion:no-preference){.stp-buddy.glide{transition:transform .6s cubic-bezier(.77,0,.175,1)}}`;
-  const all = new Map(), DEFAULT = ['sleepy', 'happy', 'focus', 'love', 'party']; let styled = false, ro = null;
+  const all = new Map(), DEFAULT = ['sleepy', 'happy', 'focus', 'love', 'party']; let styled = false, ro = null, io = null, mo = null, due = 0;
   function attach(el) {
     const range = el.matches('input[type=range]'); if (all.has(el) || !(range || el.matches('progress'))) return;
     const b = buddy(el.dataset.buddy || 'cat'), box = document.createElement('span'), ac = new AbortController(), on = (t, f) => el.addEventListener(t, f, { signal: ac.signal });
@@ -347,16 +348,23 @@ input[data-buddy-on]:focus-visible{outline:3px solid currentColor;outline-offset
       for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) on(t, up); addEventListener('pointerup', up, { signal: ac.signal }); on('pointerleave', () => down || b.look(0));
       el.form?.addEventListener('reset', () => setTimeout(() => move(true)), { signal: ac.signal });
     } else { const mo = new MutationObserver(() => move(true)); mo.observe(el, { attributes: true, attributeFilter: ['value', 'max'] }); ac.signal.addEventListener('abort', () => mo.disconnect()); }
-    p = where(); b.mood(mood()); all.set(el, { b, place, move, off() { ac.abort(); clearTimeout(rest); b.destroy(); box.remove(); ro.unobserve(el); el.removeAttribute('data-buddy-on'); for (const v of ['--bd-line', '--bd-p1']) el.style.removeProperty(v); all.delete(el); } });
-    place(); ro.observe(el);
+    // the page moved under it (a scrolled box, something added above): measured without the walk along the track
+    const drifted = () => { const a = el.getBoundingClientRect(), o = box.getBoundingClientRect(); return w && (Math.abs(a.bottom - o.top - size - 4) > 1 || Math.abs(a.left - o.left + new DOMMatrix(getComputedStyle(box).transform).m41) > 1); };
+    p = where(); b.mood(mood()); all.set(el, { b, box, place, drifted, move, off() { ac.abort(); clearTimeout(rest); b.destroy(); box.remove(); ro.unobserve(el); io.unobserve(el); el.removeAttribute('data-buddy-on'); for (const v of ['--bd-line', '--bd-p1']) el.style.removeProperty(v); all.delete(el); } });
+    place(); ro.observe(el); io.observe(el);
   }
+  const follow = () => { due ||= requestAnimationFrame(() => { due = 0; all.forEach((o, el) => !el.isConnected ? o.off() : o.drifted() && o.place()); }); };
   const placeAll = () => all.forEach((o, el) => el.isConnected ? o.place() : o.off());
   const api = {
-    start() { if (!styled) { styled = true; addCSS(SHEET); } ro ||= new ResizeObserver(placeAll); ro.observe(document.body); addEventListener('resize', placeAll); document.querySelectorAll('input[type=range][data-buddy],progress[data-buddy]').forEach(attach); },
-    destroy() { [...all.values()].forEach(o => o.off()); ro?.disconnect(); ro = null; removeEventListener('resize', placeAll); },
+    start() { if (!styled) { styled = true; addCSS(SHEET); } ro ||= new ResizeObserver(placeAll); ro.observe(document.body); addEventListener('resize', placeAll); document.addEventListener('scroll', follow, { capture: true, passive: true });
+      if (!mo) { mo = new MutationObserver(l => l.some(m => !m.target.closest?.('.buddy,.stp-buddy,[data-buddy-on]')) && follow()); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] }); }
+      io ||= new IntersectionObserver(l => l.forEach(e => { const r = e.boundingClientRect, o = all.get(e.target), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (o) o.box.style.visibility = seen > 0 && e.intersectionRect.height < seen * .6 ? 'hidden' : ''; }), { threshold: [0, .3, .6, 1] });          // scrolled out of its own box: hide
+      document.querySelectorAll('input[type=range][data-buddy],progress[data-buddy]').forEach(attach); },
+    destroy() { document.removeEventListener('DOMContentLoaded', api.start); [...all.values()].forEach(o => o.off()); for (const o of [ro, io, mo]) o?.disconnect(); ro = io = mo = null; cancelAnimationFrame(due); due = 0; removeEventListener('resize', placeAll); document.removeEventListener('scroll', follow, true); },
     refresh(el) { (el ? [all.get(el)] : [...all.values()]).forEach(o => o?.move(true)); },
     make(name) { if (!styled) { styled = true; addCSS(SHEET); } return buddy(name); }, buddies: Object.keys(LOOKS), moods: MOODS
   };
-  (window.SparkleThatPage ||= {}).sliderBuddy = api;
+  (window.SparkleThatPage ||= {}).sliderBuddy?.destroy();          // loaded twice: stop the first copy
+  window.SparkleThatPage.sliderBuddy = api;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', api.start, { once: true }); else api.start();
 })();

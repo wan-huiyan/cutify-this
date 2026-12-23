@@ -391,6 +391,7 @@ function destroy() {
 var PAL = {};
 Object.keys(FAM).forEach(function (f) { PAL[f] = Object.keys(FAM[f].p); });
 window.SparkleThatPage = window.SparkleThatPage || {};
+if (window.SparkleThatPage.fairyCursor) window.SparkleThatPage.fairyCursor.destroy();  // loaded twice: stop the first copy
 window.SparkleThatPage.fairyCursor = {
   start: start, destroy: destroy, svg: wandSVG, families: Object.keys(FAM), palettes: PAL,
   hotspot: function () { return [HX, HY]; }  // the same for every family

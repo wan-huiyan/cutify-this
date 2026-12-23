@@ -124,6 +124,7 @@
   }
 
   window.SparkleThatPage = window.SparkleThatPage || {};
+  if (window.SparkleThatPage.secretWord) window.SparkleThatPage.secretWord.destroy();  // loaded twice: stop the first copy
   window.SparkleThatPage.secretWord = { party: party, finale: finale, start: start, destroy: destroy };
   start();
 })();

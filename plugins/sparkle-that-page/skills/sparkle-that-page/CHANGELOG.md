@@ -9,6 +9,8 @@ Newest first. The skill itself is in `SKILL.md`.
   Redrawn under the same names: the font-character trails, leaves, snowflake, dust, fairydust, petal, and the magical,
   cosmic and moon wands. The comet bar is one flat pink. Every old name still works. The files grew: trail 41 KB,
   scroll 45 KB, floaters 44 KB, unminified.
+  Fixed: a slider buddy stays on its slider inside a scrolled box or when the page grows above it; loading a file twice no
+  longer leaves a copy that `destroy()` cannot stop; switching reduced motion on mid-visit stops the trail, floaters and bobs.
 - **v1.6.0** (2026-12-23) — Slider buddies. `slider_buddy.js` puts a character on any `<input type="range">` or `<progress>`:
   8 of them, 11 faces that follow the value (`data-buddy-moods`), and they dangle, whee, get dizzy, land and take a pat.
   The input stays the real one. New gallery `examples/buddies.html` and `tests/sparkle_buddy_smoke.mjs`.

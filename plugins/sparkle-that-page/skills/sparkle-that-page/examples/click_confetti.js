@@ -451,6 +451,7 @@
   FAMS.forEach(function (f) { NAMES[f] = Object.keys(PAL[f]); });
   function paletteOf(f, n) { f = own(PAL, f) ? f : "heart"; return resolve(f, n, false); }
   window.SparkleThatPage = window.SparkleThatPage || {};
+  if (window.SparkleThatPage.clickConfetti) window.SparkleThatPage.clickConfetti.destroy();  // loaded twice: stop the first copy
   window.SparkleThatPage.clickConfetti = {
     start: start, destroy: destroy, burst: burst, active: function () { return !!cv; },
     families: FAMS, palettes: NAMES, motions: MOTIONS,

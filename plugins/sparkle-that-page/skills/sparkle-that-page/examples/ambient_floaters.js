@@ -404,8 +404,11 @@ function tick(now) {
   raf = requestAnimationFrame(tick);
 }
 
+var calm = matchMedia("(prefers-reduced-motion: reduce)");
+function onCalm() { if (calm.matches) stop(); else start(); }  // switched while the page is open
 function start() {
-  if (cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  calm.addEventListener("change", onCalm);
+  if (cv || calm.matches) return;
   if (!document.body) { document.addEventListener("DOMContentLoaded", start, { once: true }); return; }  // script in <head>
   cv = document.createElement("canvas");
   cv.className = "stp-floaters"; cv.setAttribute("aria-hidden", "true");
@@ -421,7 +424,8 @@ function start() {
   if (mq.addEventListener) mq.addEventListener("change", refresh); else mq.addListener(refresh);
   last = 0; raf = requestAnimationFrame(tick);
 }
-function destroy() {
+function destroy() { calm.removeEventListener("change", onCalm); stop(); }
+function stop() {
   document.removeEventListener("DOMContentLoaded", start);
   if (!cv) return;
   cancelAnimationFrame(raf); raf = 0;
@@ -466,6 +470,7 @@ function state() {
 }
 
 window.SparkleThatPage = window.SparkleThatPage || {};
+if (window.SparkleThatPage.ambientFloaters) window.SparkleThatPage.ambientFloaters.destroy();  // loaded twice: stop the first copy
 window.SparkleThatPage.ambientFloaters = { start: start, destroy: destroy, active: function () { return !!cv; }, families: NAMES.slice(), palettes: Object.keys(NAMED), preview: preview, state: state };
 start();
 })();

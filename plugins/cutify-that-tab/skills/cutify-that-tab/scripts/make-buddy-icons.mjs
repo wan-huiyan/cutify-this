@@ -71,7 +71,8 @@ function icon(name, asleep) {
 
 const missing = Object.keys(ICONS).filter(k => !LOOKS[k]), newer = Object.keys(LOOKS).filter(k => !ICONS[k]);
 if (missing.length) { console.error('buddy.js no longer has: ' + missing.join(' ')); process.exit(2); }
-const files = new Map(), names = Object.keys(ICONS), arg = process.argv[2], out = arg === '--out' && process.argv[3];
+const files = new Map(), names = Object.keys(ICONS), [arg, out, extra] = process.argv.slice(2);
+if (!(arg === undefined || (arg === '--check' && !out) || (arg === '--out' && out && !out.startsWith('--') && !extra))) { console.error('usage: make-buddy-icons.mjs [--check | --out <folder>]'); process.exit(2); }
 for (const k of names) { files.set(path.join(out || EX, `buddy_${k}.svg`), icon(k, false)); files.set(path.join(out || EX, out ? '' : 'moods', `buddy_${k}_sleep.svg`), icon(k, true)); }
 if (!out) files.set(path.join(EX, 'buddy_icons.js'), `/* buddy_icons.js - cutify-that-tab. The ${names.length} buddy icons and their sleeping twins as strings, for builder.html\n * (a page opened from disk cannot fetch a file). The other pages read the names. Written by scripts/make-buddy-icons.mjs: do not edit by hand. */\nwindow.CutifyTabBuddies = {\n`
   + names.map(k => `  ${k}: ${JSON.stringify({ awake: icon(k, false), asleep: icon(k, true) })}`).join(',\n') + '\n};\n');
