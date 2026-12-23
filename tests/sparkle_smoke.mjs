@@ -605,7 +605,7 @@ try {
   report(calm0 === '1,1,1,1' && calm1 === '0,0,1,0' && calm2 === calm0, 'sparkle: reduced motion switched on mid-visit stops the trail, floaters and bob; switched off, they return', `${calm0} -> ${calm1} -> ${calm2}`);
   const keys = { sparkle_trail: 'sparkleTrail', ambient_floaters: 'ambientFloaters', click_confetti: 'clickConfetti', scroll_indicator: 'scrollIndicator', fairy_cursor: 'fairyCursor', cute_sounds: 'sounds', sky_switch: 'skySwitch' };
   const left = await page.evaluate(async ([keys, EX]) => {
-    const count = () => document.body.querySelectorAll('*:not(script)').length + (document.documentElement.classList.contains('stp-wand') ? 1 : 0), out = [];
+    const count = () => document.body.querySelectorAll('*:not(script)').length + (document.documentElement.classList.contains('stp-wand') ? 1 : 0) + (document.documentElement.style.cursor ? 1 : 0) + document.head.querySelectorAll('style').length, out = [];
     for (const k of Object.values(keys)) if (window.SparkleThatPage[k]) window.SparkleThatPage[k].destroy();
     const load = f => new Promise(r => { const s = document.createElement('script'); s.src = `${EX}/${f}.js?again=${Math.random()}`; s.onload = r; document.head.append(s); });
     for (const [f, k] of Object.entries(keys)) { delete window.SparkleThatPage[k]; const n = count(); await load(f); await load(f); window.SparkleThatPage[k].destroy(); if (count() !== n) out.push(f); }
