@@ -56,6 +56,7 @@ SPK=plugins/sparkle-that-page/skills/sparkle-that-page
 TERM=plugins/cutify-that-terminal/skills/cutify-that-terminal
 HATCH=plugins/hatch-that-world/skills/hatch-that-world
 POP=plugins/pop-that-readme/skills/pop-that-readme
+BUD=plugins/adopt-that-buddy/skills/adopt-that-buddy
 
 echo "== cutify-that-tab"
 check "tab: check-favicon.py --self-test (17 fixtures, every FAIL/WARN/UNCHECKED path fires)" "$PY" $TAB/scripts/check-favicon.py --self-test
@@ -109,6 +110,11 @@ browser_suite "sparkle: slider buddy test" tests/sparkle_buddy_smoke.mjs
 browser_suite "site: Aurora landing page test" tests/site_aurora_smoke.mjs
 browser_suite "site: Bubblegum landing page test" tests/site_bubblegum_smoke.mjs
 browser_suite "site: effect bridge quick-click test" tests/site_bridge_smoke.mjs
+
+echo "== adopt-that-buddy"
+js_syntax "buddy: node --check buddy.js and still.mjs" $BUD/examples/*.js $BUD/scripts/*.mjs
+browser_suite "buddy: page jobs, picker and SVG export test" tests/buddy_adopt_smoke.mjs
+check "buddy: slider_buddy.js carries the same drawings (sync_core.mjs --check)" node scripts/sync_core.mjs --check
 
 echo "== inspire-that-deck"
 browser_suite "deck: element gallery test" tests/deck_gallery_smoke.mjs
