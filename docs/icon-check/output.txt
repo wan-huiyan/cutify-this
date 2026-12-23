@@ -1,0 +1,17 @@
+$ check-favicon.py pale.svg
+== pale.svg
+  PASS      xml            parses; <svg> viewBox=0 0 16 16
+  PASS      crisp          pixel art; shape-rendering="crispEdges" on root
+  PASS      margin         free-floating; nothing in rows/cols 0, 1, 14, 15
+  FAIL      contrast-light body #cbd5e1 (largest fill, 96 of 104 painted cells) vs light active dE 10.6 (WCAG 1.28); light inactive dE 10.2 (WCAG 1.18); below 22.5 on light active, light inactive
+  PASS      contrast-dark  body #cbd5e1 (largest fill, 96 of 104 painted cells) vs dark active dE 71.9 (WCAG 10.84); dark inactive dE 64.1 (WCAG 8.89); all >= 22.5
+SUMMARY: 4 PASS, 1 FAIL, 0 WARN, 0 UNCHECKED -> exit 1 FAIL
+
+$ check-favicon.py fixed.svg
+== fixed.svg
+  PASS      xml            parses; <svg> viewBox=0 0 16 16
+  PASS      crisp          pixel art; shape-rendering="crispEdges" on root
+  PASS      margin         free-floating; nothing in rows/cols 0, 1, 14, 15
+  PASS      contrast-light body #a78bfa (largest fill, 96 of 104 painted cells) vs light active dE 36.1 (WCAG 2.35); light inactive dE 32.0 (WCAG 1.56); all >= 22.5
+  PASS      contrast-dark  body #a78bfa (largest fill, 96 of 104 painted cells) vs dark active dE 50.1 (WCAG 5.92); dark inactive dE 46.4 (WCAG 4.85); all >= 22.5
+SUMMARY: 5 PASS, 0 FAIL, 0 WARN, 0 UNCHECKED -> exit 0 PASS
