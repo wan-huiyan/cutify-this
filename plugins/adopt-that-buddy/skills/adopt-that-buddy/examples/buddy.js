@@ -313,7 +313,7 @@
   const SPOTS = { empty: ['hmm', 'magnifier'], loading: ['focus', '', 1], error: ['worried', 'umbrella'], offline: ['sleepy', ''], done: ['party', 'flag'], saved: ['happy', 'mail'], welcome: ['happy', 'sign'], locked: ['shy', ''],
     denied: ['grumpy', ''], thanks: ['love', 'gift'], upgrade: ['wow', 'crown'], learn: ['focus', 'grad pencil'], music: ['party', 'headphones'], coffee: ['sleepy', 'coffee'], magic: ['wink', 'wizard wand'], birthday: ['party', 'balloon'], winter: ['happy', 'santa scarf'] };
   const SHEET = CSS + `
-[data-buddy-live]{display:inline-flex;align-items:flex-end;gap:10px;vertical-align:bottom}[data-buddy-live][hidden]{display:none}
+[data-buddy-live]{display:inline-flex;align-items:flex-end;gap:18px;vertical-align:bottom}[data-buddy-live][hidden]{display:none}
 [data-buddy-live]>.buddy,.atb-face>.buddy{position:relative;flex:none;pointer-events:auto}
 .atb-say{position:relative;max-width:26ch;margin-bottom:calc(var(--atb-size,96px)*.42);padding:9px 14px;border:2.5px solid ${INK};border-radius:16px 16px 16px 4px;background:#fffdf8;color:${INK};font:600 15px/1.35 ui-rounded,"Nunito",system-ui,sans-serif}
 .atb-peek{position:absolute;z-index:-1;overflow:hidden;pointer-events:none}.atb-peek>.buddy{left:0;top:0;transform:translateY(102%);transition:transform .26s cubic-bezier(.23,1,.32,1)}
@@ -345,7 +345,7 @@
     const b = buddy(el.dataset.buddyPeek), z = +el.dataset.size || 72, { box, back } = hold(el, 'atb-peek'), on = new AbortController(), up = v => () => { box.classList.toggle('up', v); b.mood(v ? 'happy' : 'sleepy'); };
     box.append(b.el); b.el.style.width = b.el.style.height = z + 'px'; b.wear(el.dataset.wear || ''); el.prepend(box);
     // it stands behind the top edge, so only the part above the card shows: the box ends exactly at the edge
-    Object.assign(box.style, { width: z + 'px', height: z * .62 + 'px', right: '18px', top: -z * .62 - (parseFloat(getComputedStyle(el).borderTopWidth) || 0) + 'px', zIndex: 0 });
+    const edge = parseFloat(getComputedStyle(el).borderTopWidth) || 0; b.el.style.top = z * .3 + 'px'; Object.assign(box.style, { width: z * 1.3 + 'px', height: z * .92 + 'px', right: '14px', top: -z * .92 - edge + 'px', zIndex: 0 }); b.el.style.left = z * .15 + 'px';          // headroom for ears and hats
     for (const [t, v] of [['pointerenter', 1], ['focusin', 1], ['pointerleave', 0], ['focusout', 0]]) el.addEventListener(t, up(!!v), { signal: on.signal });
     live.set(el, { b, off() { on.abort(); b.destroy(); box.remove(); back(); } });
   }
