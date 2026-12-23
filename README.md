@@ -4,13 +4,13 @@
 </p>
 
 <h1 align="center">cutify-this ✨</h1>
-<p align="center"><em>Six Claude Code skills that make the things you build cute, and check that the cute actually works.</em></p>
+<p align="center"><em>Seven Claude Code skills that make the things you build cute, and check that the cute actually works.</em></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/cutify-this" alt="license"/></a>
   <a href="https://github.com/wan-huiyan/cutify-this/actions/workflows/test.yml"><img src="https://github.com/wan-huiyan/cutify-this/actions/workflows/test.yml/badge.svg" alt="tests"/></a>
   <a href="https://github.com/wan-huiyan/cutify-this/commits"><img src="https://img.shields.io/github/last-commit/wan-huiyan/cutify-this" alt="last commit"/></a>
-  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-6_skills-orange" alt="Claude Code: 6 skills"/></a>
+  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-7_skills-orange" alt="Claude Code: 7 skills"/></a>
   <img src="https://img.shields.io/badge/style-kawaii_but_tested-f472b6" alt="style: kawaii but tested"/>
 </p>
 
@@ -24,33 +24,35 @@
 /plugin marketplace add wan-huiyan/cutify-this
 ```
 
-Then install the ones you want (or all six):
+Then install the ones you want (or all seven):
 
 ```bash
 /plugin install cutify-that-tab@wan-huiyan-cutify-this
 /plugin install sparkle-that-page@wan-huiyan-cutify-this
+/plugin install adopt-that-buddy@wan-huiyan-cutify-this
 /plugin install pop-that-readme@wan-huiyan-cutify-this
 /plugin install cutify-that-terminal@wan-huiyan-cutify-this
 /plugin install hatch-that-world@wan-huiyan-cutify-this
 /plugin install inspire-that-deck@wan-huiyan-cutify-this
 ```
 
-<details><summary>From a terminal instead, all six in one go</summary>
+<details><summary>From a terminal instead, all seven in one go</summary>
 
 ```bash
 claude plugin marketplace add wan-huiyan/cutify-this
-for p in cutify-that-tab sparkle-that-page pop-that-readme cutify-that-terminal hatch-that-world inspire-that-deck; do
+for p in cutify-that-tab sparkle-that-page adopt-that-buddy pop-that-readme cutify-that-terminal hatch-that-world inspire-that-deck; do
   claude plugin install "$p@wan-huiyan-cutify-this"
 done
 ```
 </details>
 
-## 🧺 Six skills at a glance
+## 🧺 Seven skills at a glance
 
 | | Skill | Say this to Claude | You get | Try it |
 |---|---|---|---|---|
 | ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (cursor, trail, confetti, stamp, slider buddies, sounds, secret word, sky switch…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/site/aurora.html) |
 | 🎀 | [**cutify-that-tab**](#-cutify-that-tab--a-cute-favicon-that-survives-the-tab) | "put something cute in the browser tab" | 1 SVG favicon from 78 starters in 7 styles, checked against 4 Chrome tab colours; a builder; icons that sleep at night | [builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [style gallery](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) |
+| 🐾 | [**adopt-that-buddy**](#-adopt-that-buddy--a-character-with-a-job) | "add a little animal to this page" | 40 drawn characters with 15 moods, clothes and props, for empty states, forms, cards and toasts; or as a plain SVG | [dress one](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) |
 | 🐛 | [**hatch-that-world**](#-hatch-that-world--your-app-as-a-little-world) | "make this dashboard cute, like the morning brief" | your data drawn as a scene, switchable worlds, a mascot with moods | [morning-fairy](https://github.com/wan-huiyan/morning-fairy) |
 | 🎟️ | [**inspire-that-deck**](#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template) | "make my slides cute" | principles plus 12 deck elements shown working (tape, polaroids, a stamp, a pixel mascot, an XP bar…), each with when it fits and when to skip it | [gallery](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) |
 | ⌨️ | [**cutify-that-terminal**](#️-cutify-that-terminal--a-cute-terminal-that-provably-renders) | "make my terminal prettier" | a theme, a rounded Nerd Font, a Starship prompt, and a check for `?` boxes | macOS + zsh |
@@ -159,7 +161,7 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 </tr>
 <tr>
 <td><sub><b>On real controls</b>: you choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></td>
-<td><sub><b>Eight buddies, 11 faces</b>, all drawn in code. No images to load.</sub></td>
+<td><sub><b>Every face</b>, on eight of the 40 characters. All drawn in code, no images to load.</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/readme/sparkle-stamp.png" alt="A pink Pay invoice button with a tilted PAID! rubber stamp landing on it and a burst of pastel hearts around it"/></td>
@@ -186,7 +188,7 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 | 🪄 | Fairy-wand cursor | `fairy_cursor.js` | `data-wand` = star · magical · wizard · garden · cosmic · candy · crystal · moon · ocean · lollipop · pixel; `data-wand-palette` picks 1 of 3 each; follows light and dark pages ([see all 33](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html)) |
 | ✨ | Sparkle trail | `sparkle_trail.js` | `data-trail` = sparkle · star · heart · pixel · fairydust · glints (twinkling, light and dark); `data-trail-density="storm"` for the dense version |
 | 📜 | Scroll buddy | `scroll_indicator.js` | `data-scroll` = ring · comet · mascot (a cat, bunny, bear or frog climber) · sprout · rocket · caterpillar · moon · balloon; each one moves, holds on during a fast scroll and cheers at the bottom ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html)) |
-| 🐱 | Slider buddy | `slider_buddy.js` | `data-buddy` = cat · bunny · chick · frog · ghost · calendar · heart · star, on an `<input type="range">` or a `<progress>`; `data-buddy-moods="sad,hmm,happy,party"` ([drag them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html)) |
+| 🐱 | Slider buddy | `slider_buddy.js` | `data-buddy` = any of the 40 characters in adopt-that-buddy, on an `<input type="range">` or a `<progress>`; `data-buddy-moods="sad,hmm,happy,party"`, `data-buddy-wear="crown"` ([drag them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html)) |
 | 👀 | Tab-title peekaboo | `tab_title_peekaboo.js` | `data-peekaboo-msg`, `data-peekaboo-favicon` |
 | 🎉 | Click confetti | `click_confetti.js` | `data-confetti` = heart · star · confetti · paper · ribbon · sprinkles · petal · leaf · snow · bubble · note · paw · pixel; 3 palettes each; `data-confetti-motion` = burst · fountain · rain · pop ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html)) |
 | 🌸 | Ambient floaters | `ambient_floaters.js` | `data-floaters` = sakura · leaves · snowflake · bubbles · dust · fairydust · fireflies · dandelion · lanterns · stars · clouds · hearts, in three depth layers ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html)) |
@@ -223,6 +225,36 @@ Claude: [adds data-stamp="Done!" and click_confetti.js, so a click lands a stamp
 [party.js](https://party.js.org/), [canvas-confetti](https://github.com/catdad/canvas-confetti),
 [tsParticles](https://github.com/tsparticles/tsparticles). This bundle stays dependency-free so Claude can write and
 wire every effect for you.</sub>
+
+---
+
+## 🐾 adopt-that-buddy — a character with a job
+
+<p align="center">
+  <a href="https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html"><img src="docs/readme/buddy-parade.gif" width="800" alt="Six drawn characters hop and change one after another: a cat gets a crown, a fox puts on glasses and picks up a pencil, a panda covers its eyes, a bunny becomes a wizard, a shiba wears a santa hat and scarf, a robot holds up a sign that says Hi"/></a>
+  <br/><sub>Six at a time out of 40. <a href="https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html">Dress one yourself</a> and copy the line, or save it as an SVG.</sub>
+</p>
+
+```html
+<script src="buddy.js"></script>
+<span data-buddy="fox" data-spot="empty" data-say="No invoices match that search"></span>
+```
+
+<p align="center">
+  <img src="docs/readme/buddy-guard.gif" width="800" alt="A panda sits on a sign-in form. It reads along while an email is typed, covers its eyes with its paws while the password is typed, and hops when Sign in is pressed; then a bunny peeks over the card next to it"/>
+  <br/><sub><code>&lt;form data-buddy-guard="panda"&gt;</code> reads along and covers its eyes for the password. <code>data-buddy-peek="bunny"</code> hides behind a card.</sub>
+</p>
+
+| Job | How |
+|---|---|
+| An empty list, a wait, an error, a success | `data-spot="empty"`, `loading`, `error`, `done` and 13 more: each sets a mood and a prop |
+| A form | `data-buddy-guard` |
+| A card | `data-buddy-peek` |
+| A message | `AdoptThatBuddy.toast('Saved', { buddy: 'star' })`, announced to screen readers |
+| Choose your own | `AdoptThatBuddy.picker(element)`, a real radio group that remembers |
+| A deck, a README, an app without JavaScript | `node scripts/still.mjs fox --mood wow --edge "#fff" > fox.svg` |
+
+One file, nothing to load. The skill also says when to leave them out: one buddy per screen, no party hats next to bad news.
 
 ---
 
