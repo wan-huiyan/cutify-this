@@ -58,11 +58,12 @@
 <script src="slider_buddy.js"></script>
 <script>
 const S = SparkleThatPage.sliderBuddy, $ = id => document.getElementById(id), hero = $('hero');
-const still = (name, mood) => { const s = document.createElement('span'); s.className = 'still'; s.append(S.make(name).mood(mood).el); return s; };
+const still = (name, mood) => { const s = document.createElement('span'); s.className = 'still'; const b = S.make(name).mood(mood); s.append(b.el); s.buddy = b; return s; };
 
 function choose(name) {
   for (const b of $('pick').children) b.setAttribute('aria-pressed', b.dataset.name === name);
   hero.dataset.buddy = name; S.destroy(); S.start();
+  $('moods').querySelectorAll('.still').forEach(s => s.buddy.destroy());
   $('moods').replaceChildren(...S.moods.map(m => { const f = document.createElement('figure'), c = document.createElement('figcaption'); c.textContent = m; f.append(still(name, m), c); return f; }));
 }
 S.buddies.forEach(name => { const b = document.createElement('button'); b.dataset.name = name; b.append(still(name, 'happy'), name); b.onclick = () => choose(name); $('pick').append(b); });

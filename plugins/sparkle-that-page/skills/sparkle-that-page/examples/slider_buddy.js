@@ -79,7 +79,7 @@
         bits.map(([c, x, y], i) => `<g transform="translate(${32 + x} ${28 + y})"><rect class="by-bit" x="-2" y="-1.5" width="4.5" height="3" rx=".8" fill="${c}"/></g>`).join(''),
       dizzy: `<g transform="translate(32 ${t - 5})">${[0, 1, 2].map(i => `<g class="by-orbit by-o${i}"><path d="${SPARK}" fill="#ffd15c" stroke="${INK}" stroke-width="1.2"/></g>`).join('')}</g>` }[m] || '';
   }
-  const CSS = `.buddy{position:absolute;display:block;pointer-events:none;color:inherit}
+  const CSS = `.buddy{position:absolute;display:block;width:64px;height:64px;pointer-events:none;color:inherit}
 .buddy svg{display:block;width:100%;height:100%;overflow:visible}
 .buddy .by-o{fill:var(--bd-c);stroke:${INK};stroke-width:2.6px;stroke-linejoin:round}
 .buddy g{transform-box:view-box}
@@ -102,7 +102,7 @@
 .buddy .by-float{animation:bd-float 1.5s ease-out both}.buddy .by-f2{animation-delay:.3s}
 .buddy .by-bit{animation:bd-bit 1.3s cubic-bezier(.23,1,.32,1) both}
 .buddy .by-orbit{animation:bd-orbit 1.2s linear infinite}.buddy .by-o1{animation-delay:-.4s}.buddy .by-o2{animation-delay:-.8s}}
-@media (prefers-reduced-motion:reduce){.buddy .by-orbit{transform:translate(-17px,0)}.buddy .by-o1{transform:translate(0,-5px)}.buddy .by-o2{transform:translate(17px,0)}.buddy .by-bit{opacity:1}.buddy .by-lift,.buddy .by-leg,.buddy .by-arm,.buddy .by-look,.buddy .by-ears{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.buddy.by-held .by-lift,.buddy.by-held .by-leg,.buddy.by-held .by-arm{transform:none}.buddy .by-orbit{transform:translate(-17px,0)}.buddy .by-o1{transform:translate(0,-5px)}.buddy .by-o2{transform:translate(17px,0)}.buddy .by-bit{opacity:1}.buddy .by-lift,.buddy .by-leg,.buddy .by-arm,.buddy .by-look,.buddy .by-ears{transition:none!important}}
 @keyframes bd-step{0%{transform:translate(4px,0)}50%{transform:translate(-4px,0)}75%{transform:translate(0,-5px)}100%{transform:translate(4px,0)}}
 @keyframes bd-bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
 @keyframes bd-arm{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
@@ -130,7 +130,7 @@
     const blink = () => { blinkT = setTimeout(() => { if (!calm() && !el.classList.contains('by-held') && !document.hidden) { el.classList.add('by-blink'); setTimeout(() => el.classList.remove('by-blink'), 120); } blink(); }, 3500 + Math.random() * 4000); };
     // held: it hangs from the pointer and swings on a spring, so it trails behind a fast hand
     let held = false, x = 0, px = 0, pt = 0, v = 0, a = 0, w = 0, raf = 0, dir = 0, far = 0, turns = [], fast = 0;
-    const swing = t => { const dt = Math.min(.032, (t - pt) / 1000 || .016), nv = (x - px) / (dt * 1000); pt = t; px = x; v += (nv - v) * .3;
+    const swing = t => { const dt = Math.max(.008, Math.min(.032, (t - pt) / 1000)), nv = (x - px) / (dt * 1000); pt = t; px = x; v += (nv - v) * .3;
       if (held) {
         if (Math.abs(v) > 1.5) fast = t; const m = over === 'dizzy' ? 'dizzy' : t - fast < 380 && fast ? 'whee' : null;
         if (m !== 'dizzy' && (m === 'whee' || over === 'whee')) { over = m; clearTimeout(timer); paint(); }
@@ -143,7 +143,7 @@
       mood(m) { mood = MOODS.includes(m) ? m : 'happy'; paint(); return api; }, get face() { return shown; },
       walk(d) { look.style.transform = `translateX(${d < 0 ? -4 : 4}px)`; el.classList.add('by-walk'); return api; },
       stand() { el.classList.remove('by-walk'); look.style.transform = ''; return api; },
-      look(lx, ly = 0) { if (!held) look.style.transform = `translate(${lx * 3.5}px,${ly * 2.5}px)`; },
+      look(lx, ly = 0) { if (!held && !el.classList.contains('by-walk')) look.style.transform = `translate(${lx * 3.5}px,${ly * 2.5}px)`; },
       grab(at) { held = true; x = px = at; v = 0; dir = 0; turns = []; fast = 0; el.classList.remove('by-walk'); el.classList.add('by-held'); say('wow', 420); lean.style.transformOrigin = '32px 6px'; if (!raf && !calm()) { pt = performance.now(); raf = requestAnimationFrame(swing); } },
       drag(at) { const d = Math.sign(at - x); if (d && d !== dir) { if (Math.abs(x - far) > 24) { const t = performance.now(); turns = turns.filter(o => t - o < 1300); turns.push(t); if (turns.length > 4) say('dizzy'); } dir = d; far = x; } x = at; },
       drop() { if (!held) return; held = false; el.classList.remove('by-held'); look.style.transform = ''; const was = over; over = null; if (was === 'dizzy') say('dizzy', 1500); else paint();
@@ -158,6 +158,7 @@
   const SHEET = CSS + `
 input[type=range][data-buddy-on],progress[data-buddy-on]{--s:var(--buddy-size,64px);appearance:none;-webkit-appearance:none;display:inline-block;height:calc(var(--s) + 12px);min-width:calc(var(--s)*2);padding:0;border:0;border-radius:12px;color:inherit;
 background:linear-gradient(var(--buddy-fill,var(--bd-line)) 0 0) calc(var(--s)/2) calc(100% - 5px)/calc((100% - var(--s))*var(--bd-p1,0)) 6px no-repeat,linear-gradient(var(--buddy-line,color-mix(in srgb,currentColor 20%,transparent)) 0 0) center calc(100% - 5px)/calc(100% - var(--s)) 6px no-repeat}
+input[data-buddy-on][hidden],progress[data-buddy-on][hidden]{display:none}
 input[type=range][data-buddy-on]{cursor:grab;touch-action:pan-y}input[type=range][data-buddy-on]:active{cursor:grabbing}input[type=range][data-buddy-on]:disabled{cursor:not-allowed;opacity:.5}
 input[data-buddy-on]:dir(rtl),progress[data-buddy-on]:dir(rtl){background-position:calc(100% - var(--s)/2) calc(100% - 5px),center calc(100% - 5px)}
 input[data-buddy-on]::-webkit-slider-runnable-track{appearance:none;-webkit-appearance:none;height:100%;background:none;border:0}
@@ -177,18 +178,20 @@ input[data-buddy-on]:focus-visible{outline:3px solid currentColor;outline-offset
     box.className = 'stp-buddy'; box.setAttribute('aria-hidden', 'true'); box.append(b.el); el.after(box); el.dataset.buddyOn = ''; el.style.setProperty('--bd-line', LOOKS[b.name].line || LOOKS[b.name].c);
     const rtl = () => el.matches(':dir(rtl)'), where = () => { const lo = range ? +(el.min || 0) : 0, hi = range ? +(el.max || 100) : el.max, v = range ? +el.value : Math.max(0, el.position * hi || 0); return hi > lo ? Math.min(1, Math.max(0, (v - lo) / (hi - lo))) : 0; };
     const mood = () => { const n = moods.length; return n === 1 ? moods[0] : p <= 0 ? moods[0] : p >= 1 ? moods[n - 1] : n === 2 ? moods[p < .5 ? 0 : 1] : moods[1 + Math.min(n - 3, Math.floor(p * (n - 2)))]; };
-    const place = () => { size = parseFloat(getComputedStyle(el).height) - 12; w = el.offsetWidth; box.style.left = el.offsetLeft + 'px'; box.style.top = el.offsetTop + el.offsetHeight - size - 4 + 'px'; box.style.width = box.style.height = size + 'px'; put(); };
+    const place = () => { w = el.offsetWidth; box.style.display = w ? '' : 'none'; if (!w) return; size = el.offsetHeight - 12;
+      box.classList.remove('glide'); Object.assign(box.style, { left: '0px', top: '0px', transform: 'none', width: size + 'px', height: size + 'px' });          // measured, so any positioned parent or table cell is fine
+      const a = el.getBoundingClientRect(), o = box.getBoundingClientRect(); box.style.left = a.left - o.left + 'px'; box.style.top = a.bottom - o.top - size - 4 + 'px'; put(); if (!range) { box.offsetWidth; box.classList.add('glide'); } };
     const put = () => { const q = rtl() ? 1 - p : p; box.style.transform = `translateX(${(q * (w - size)).toFixed(1)}px)`; el.style.setProperty('--bd-p1', p.toFixed(4)); };
     const move = walk => { const was = p; p = where(); if (el.offsetWidth !== w) place(); put(); b.mood(mood());
       if (walk && p !== was) { b.walk((p > was) === !rtl() ? 1 : -1); clearTimeout(rest); rest = setTimeout(() => { b.stand(); if (p >= 1) b.hop(); }, range ? 260 : 620); } };
     if (range) {
       on('input', () => move(!held)); on('change', () => move(!held));
-      on('pointerdown', e => { if (e.button || el.disabled) return; const r = box.getBoundingClientRect(); down = e.clientX >= r.left && e.clientX <= r.right ? 'on' : 'track'; x0 = px = e.clientX; });
+      on('pointerdown', e => { if (e.button || el.matches(':disabled')) return; const r = box.getBoundingClientRect(); down = e.clientX >= r.left && e.clientX <= r.right ? 'on' : 'track'; x0 = px = e.clientX; });
       on('pointermove', e => { if (down && !held && Math.abs(e.clientX - x0) > 3) { held = true; clearTimeout(rest); b.stand(); b.grab(x0); } if (held) b.drag(e.clientX); else if (!down && e.pointerType === 'mouse') { const r = box.getBoundingClientRect(); b.look(Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 120)), 0); } });
-      const up = () => { if (held) { b.drop(); b.mood(mood()); } else if (down === 'on') b.poke(); down = held = false; };
+      const up = e => { if (held) { b.drop(); b.mood(mood()); } else if (down === 'on' && e.type === 'pointerup') b.poke(); down = held = false; };
       for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) on(t, up); addEventListener('pointerup', up, { signal: ac.signal }); on('pointerleave', () => down || b.look(0));
       el.form?.addEventListener('reset', () => setTimeout(() => move(true)), { signal: ac.signal });
-    } else { box.classList.add('glide'); const mo = new MutationObserver(() => move(true)); mo.observe(el, { attributes: true, attributeFilter: ['value', 'max'] }); ac.signal.addEventListener('abort', () => mo.disconnect()); }
+    } else { const mo = new MutationObserver(() => move(true)); mo.observe(el, { attributes: true, attributeFilter: ['value', 'max'] }); ac.signal.addEventListener('abort', () => mo.disconnect()); }
     p = where(); b.mood(mood()); all.set(el, { b, place, move, off() { ac.abort(); clearTimeout(rest); b.destroy(); box.remove(); ro.unobserve(el); el.removeAttribute('data-buddy-on'); for (const v of ['--bd-line', '--bd-p1']) el.style.removeProperty(v); all.delete(el); } });
     place(); ro.observe(el);
   }

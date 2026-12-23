@@ -528,7 +528,7 @@ One script runs every check, on every push and pull request (the **tests** badge
   character, and stays visible on a white page and a dark one; each follows the page's theme live; the four confetti
   motions and the floaters' depth layers move the way they say; the scroll companions track progress and hold on
   during a fast scroll; and the old names still work. Each check was shown to fail when its feature is broken.
-- **Slider buddies (25 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
+- **Slider buddies (29 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
   real input still work, right-to-left and disabled sliders behave, and reduced motion changes only the face.
 - **Landing pages (55 checks):** both landing pages offer every family and draw the whole collection with the real
   effects; a tap puts that design on the page; the shelves really appear when scrolled to; a double-click or five
