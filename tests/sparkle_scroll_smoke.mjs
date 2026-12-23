@@ -1,6 +1,6 @@
 // Headless-browser smoke test for the sparkle-that-page scroll companions (scroll_indicator.js): the still pictures
 // (every family, look, state, light and dark: paths only, no font characters, four different states, families that
-// differ in shape, an outline that reads on white and on near-black), the live element (progress 0 at the top to 1 at
+// differ in shape, an outline that reads on white and on near-black, scenes that change with progress), the live element (progress 0 at the top to 1 at
 // the bottom for every family, which way each one travels, a slow scroll is "is-moving", a fast one "is-holding" that
 // leaves after, "is-end" at the bottom and back), reduced motion (no animation, classes still flip), no frame
 // callbacks while idle, a live repaint on a theme flip, a strict CSP, odd names, destroy(), the size budget, and the
@@ -22,11 +22,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXD = path.join(ROOT, 'plugins/sparkle-that-page/skills/sparkle-that-page/examples');
 const JS = process.env.SCROLL_JS || path.join(EXD, 'scroll_indicator.js');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sparkle-scroll-'));
-const FAMS = ['ring', 'comet', 'mascot', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon'];
-const PIXEL = ['mascot', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon'];
-const MASCOTS = ['cat', 'bunny', 'bear', 'frog'];
+const FAMS = ['ring', 'comet', 'mascot', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon', 'boba', 'bookworm', 'snail', 'spider', 'train', 'puffer'];
+const SCENES = ['boba', 'bookworm', 'snail', 'spider', 'train', 'puffer'];   // the smooth ones
+const DRAWN = ['mascot', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon', ...SCENES];   // everything but the two classics
+const GOES = { mascot: 'down', rocket: 'up', balloon: 'up', caterpillar: 'along', snail: 'along', spider: 'down', train: 'along', puffer: 'down', sprout: 'stays', moon: 'stays', boba: 'stays', bookworm: 'stays' };
+const MASCOTS = ['cat', 'bunny', 'bear', 'frog', 'koala', 'octopus', 'sloth'];
 const STATES = ['idle', 'moving', 'holding', 'end'];
-const LOOKS = [...MASCOTS.map(m => ['mascot', m]), ...PIXEL.slice(1).map(f => [f, null])];
+const LOOKS = [...MASCOTS.map(m => ['mascot', m]), ...DRAWN.slice(1).map(f => [f, null])];
 
 // No inline style="" anywhere in these pages, so the CSP page raises no violation of its own.
 const page_ = (attrs, head = '') => `<!doctype html><html${attrs}><head><meta charset="utf-8"><title>scroll</title>${head}<link rel="stylesheet" href="/__tall.css"></head><body><p id="txt">text</p><div class="tall">tall</div><script src="/__scroll__.js"></script></body></html>`;
@@ -79,15 +81,17 @@ const open = async (file, opts = {}) => {
   return page;
 };
 const close = page => page.context().close();
-// scroll by `step` px on each of `n` frames, inside the page, so the speed is deterministic
-const drive = (page, step, n) => page.evaluate(([s, k]) => new Promise(r => { let i = 0; (function f() { scrollBy(0, s); if (++i < k) requestAnimationFrame(f); else setTimeout(r, 20); })(); }), [step, n]);
-const live = page => page.evaluate(() => {
+const SNAP = () => {
   const e = document.querySelector('[data-stp-scroll]'); if (!e) return null;
   const r = e.getBoundingClientRect(), all = [e, ...e.querySelectorAll('*')];
   return { fam: e.getAttribute('data-stp-scroll'), p: +e.getAttribute('data-stp-progress'), api: window.SparkleThatPage.scrollIndicator.progress(), state: e.getAttribute('data-stp-state'),
     moving: e.classList.contains('is-moving'), holding: e.classList.contains('is-holding'), end: e.classList.contains('is-end'),
     x: Math.round(r.left), y: Math.round(r.top), w: r.width, h: r.height, html: e.innerHTML, anims: all.reduce((n, x) => n + x.getAnimations().length, 0), own: e.getAnimations().length };
-});
+};
+const live = page => page.evaluate(SNAP);
+// scroll by `step` px on each of `n` frames, inside the page, so the speed is deterministic; the state is read there too,
+// 20 ms after the last step, because on a busy machine a second round trip can arrive after the 200 ms settle
+const drive = (page, step, n) => page.evaluate(([s, k, snap]) => new Promise(r => { let i = 0; const read = (0, eval)('(' + snap + ')'); (function f() { scrollBy(0, s); if (++i < k) requestAnimationFrame(f); else setTimeout(() => r(read()), 20); })(); }), [step, n, SNAP.toString()]);
 const toTop = page => page.evaluate(() => scrollTo(0, 0));
 const toMid = page => page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2));
 const toEnd = page => page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
@@ -124,11 +128,54 @@ try {
     }
     return [same.length === 0, same.join(', ')];
   });
-  await check('scroll stills: the nine looks differ in shape, not just colour (idle silhouettes pairwise different)', async () => {
+  await check('scroll stills: all looks differ in shape, not just colour (idle drawings pairwise different)', async () => {
     const shape = s => s.replace(/fill="[^"]*"/g, '');
     const idle = LOOKS.map(([f, m]) => shape(stills.find(x => x.f === f && x.m === m && x.st === 'idle' && !x.dark).s));
     const dup = []; for (let i = 0; i < idle.length; i++) for (let j = i + 1; j < idle.length; j++) if (idle[i] === idle[j]) dup.push(`${LOOKS[i]} = ${LOOKS[j]}`);
     return [dup.length === 0, dup.join('; ')];
+  });
+  await check('scroll stills: no two silhouettes are near-copies (same-scale overlap under 85% for every pair that includes a design from the second batch)', async () => {
+    const NEW = [...SCENES, 'koala', 'octopus', 'sloth'];
+    const idle = LOOKS.map(([f, m]) => ({ n: m || f, s: stills.find(x => x.f === f && x.m === m && x.st === 'idle' && !x.dark).s }));
+    const r = await page.evaluate(async ([idle, NEW]) => {
+      const masks = [];
+      for (const x of idle) {   // each silhouette, cropped and stretched to 48 x 48 with its own aspect ratio kept
+        const img = new Image(); img.src = 'data:image/svg+xml,' + encodeURIComponent(x.s); await img.decode();
+        const a = document.createElement('canvas'); a.width = img.width; a.height = img.height; const g = a.getContext('2d'); g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, a.width, a.height).data; let l = 1e9, t = 1e9, r = -1, b = -1;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 127) { const px = (i >> 2) % a.width, py = Math.floor((i >> 2) / a.width); l = Math.min(l, px); r = Math.max(r, px); t = Math.min(t, py); b = Math.max(b, py); }
+        const w = r - l + 1, h = b - t + 1, k = 48 / Math.max(w, h), c = document.createElement('canvas'); c.width = c.height = 48; const q = c.getContext('2d');
+        q.drawImage(a, l, t, w, h, (48 - w * k) / 2, 48 - h * k, w * k, h * k);
+        const e = q.getImageData(0, 0, 48, 48).data; masks.push([...Array(2304).keys()].map(i => e[i * 4 + 3] > 127));
+      }
+      const out = [];
+      for (let i = 0; i < idle.length; i++) for (let j = i + 1; j < idle.length; j++) if (NEW.includes(idle[i].n) || NEW.includes(idle[j].n)) {
+        let both = 0, any = 0; masks[i].forEach((v, k) => { if (v && masks[j][k]) both++; if (v || masks[j][k]) any++; });
+        out.push([both / any, idle[i].n + '/' + idle[j].n]);
+      }
+      return out.sort((a, b) => b[0] - a[0]);
+    }, [idle, NEW]);
+    if (process.env.SHOW) console.log(r.slice(0, 8).map(x => x[1] + ' ' + x[0].toFixed(3)).join(', '));
+    return [r.length === 9 * 9 + 36 && r[0][0] < 0.85, `${r.length} pairs, closest ${r.slice(0, 3).map(x => x[1] + ' ' + x[0].toFixed(2))}`];
+  });
+  await check('scroll scenes: smooth, not pixel art; the ink outline on both pages, with a pale rim underneath only on the dark one; the same px size as the live box', async () => {
+    const bad = stills.filter(x => SCENES.includes(x.f)).filter(x => /crispEdges/.test(x.s) || !x.s.includes('stroke="#2b201b"') || x.s.includes('stroke="#efe6ff"') !== x.dark).map(x => `${x.f}/${x.st}/${x.dark}`);
+    const sizes = await page.evaluate(S => S.map(f => { const A = window.SparkleThatPage.scrollIndicator, n = c => [1, 2].map(i => +/width="([\d.]+)" height="([\d.]+)"/.exec(A.svg(f, 'idle', false, { cell: c }))[i]); return [n(2), n(3)]; }), SCENES);
+    return [bad.length === 0 && sizes.every(([a, b]) => Math.max(...a) <= 72 && Math.min(...a) >= 44 && b[0] === a[0] * 1.5), bad.join(', ') + JSON.stringify(sizes)];
+  });
+  await check('scroll scenes: the boba empties (less tea and fewer pearls at each step, none at the end) and the bookworm\'s pile grows, on both pages', async () => {
+    const r = await page.evaluate(async () => {
+      const A = window.SparkleThatPage.scrollIndicator, steps = [0, 0.25, 0.5, 0.75, 1], out = {};
+      const px = async (svg, hexes) => { const img = new Image(); img.src = 'data:image/svg+xml,' + encodeURIComponent(svg); await img.decode(); const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 250 && hexes.some(h => [1, 3, 5].every((o, k) => Math.abs(parseInt(h.slice(o, o + 2), 16) - d[i + k]) < 6))) n++; return n; };
+      for (const dk of [false, true]) {
+        const at = (f, hexes) => Promise.all(steps.map(p => px(A.svg(f, 'idle', dk, { cell: 4, progress: p }), hexes)));
+        out[dk] = { tea: await at('boba', ['#e2ad78', '#5b3a2c']), pearls: await at('boba', ['#5b3a2c']), books: await at('bookworm', ['#ef7f6d', '#5fb7a8', '#f6c453', '#6fa3d8', '#f39bb4']) };
+      }
+      return out;
+    });
+    const up = a => a.every((v, i) => !i || v > a[i - 1]), down = a => up([...a].reverse());
+    return [Object.values(r).every(o => down(o.tea) && down(o.pearls) && o.tea[4] === 0 && up(o.books) && o.books[0] > 0), JSON.stringify(r)];
   });
   await check('scroll stills: the edge of every picture contrasts at least 3:1 with a white page and with a near-black one', async () => {
     const res = await page.evaluate(async stills => {
@@ -179,26 +226,38 @@ try {
       return [ok, `p ${a.p}/${b.p}/${c.p}/${d.p}, end ${a.end}/${b.end}/${c.end}/${d.end}, state ${c.state}/${d.state}`];
     });
   }
-  await check('scroll travel: mascot climbs down the right rail, rocket and balloon rise up it, caterpillar crawls right along the bottom, sprout and moon stay put and change', async () => {
-    const out = {};
-    for (const f of PIXEL) {
+  await check('scroll travel: each companion goes its own way (down or up the right rail, or along the bottom) with one rail behind it; the ones that stay put have none and change instead', async () => {
+    const out = {}, bad = [];
+    for (const f of DRAWN) {
       const pg = await open(`${f}.html`);
-      await sleep(300); const a = await live(pg); await toEnd(pg); await sleep(350); const b = await live(pg);
-      out[f] = { dx: b.x - a.x, dy: b.y - a.y, changed: a.html !== b.html, right: a.x + a.w, bottom: a.y + a.h, track: await pg.evaluate(() => document.querySelectorAll('.stp-scroll-track').length) };
+      await sleep(300); const a = await live(pg); await toMid(pg); await sleep(450); const m = await live(pg); await toEnd(pg); await sleep(350); const b = await live(pg);
+      const o = out[f] = { dx: b.x - a.x, dy: b.y - a.y, changed: a.html !== m.html, right: a.x + a.w, bottom: a.y + a.h, track: await pg.evaluate(() => document.querySelectorAll('.stp-scroll-track').length), state: m.state };
+      await close(pg);
+      const ok = { down: o.dx === 0 && o.dy > 400 && o.right > 740 && o.track === 1, up: o.dx === 0 && o.dy < -400 && o.right > 740 && o.track === 1,
+        along: o.dy === 0 && o.dx > 600 && o.bottom > 590 && o.track === 1, stays: o.dx === 0 && o.dy === 0 && o.changed && o.state === 'idle' && o.track === 0 }[GOES[f]];
+      if (!ok) bad.push(f + ' ' + JSON.stringify(o));
+    }
+    return [bad.length === 0 && Object.keys(GOES).length === DRAWN.length, bad.join('; ')];
+  });
+  await check('scroll thread and trail: the spider\'s thread always reaches the spider and the snail\'s trail always reaches the snail, never past it (top, middle, bottom)', async () => {
+    const r = {}; let hung = false;
+    for (const f of ['spider', 'snail']) {
+      const pg = await open(`${f}.html`); r[f] = [];
+      for (const go of [toTop, toMid, toEnd]) {
+        await go(pg); await sleep(900);   // past the cheer
+        r[f].push(await pg.evaluate(f => { const e = document.querySelector('[data-stp-scroll]').getBoundingClientRect(), t = document.querySelector('.stp-scroll-track').getBoundingClientRect(); return f === 'spider' ? [Math.round(t.bottom - e.top), Math.round((t.left + t.right) / 2 - (e.left + e.right) / 2), t.top] : [Math.round(t.right - e.left), 0, Math.round(t.left)]; }, f));
+      }
+      if (f === 'spider') hung = await pg.evaluate(S => S.every(st => [false, true].every(dk => window.SparkleThatPage.scrollIndicator.svg('spider', st, dk).includes('d="M24 0V14"'))), STATES);   // the last bit, from the box edge to the body, is in the picture
       await close(pg);
     }
-    const o = out, V = (k) => o[k].dx === 0 && o[k].right > 740 && o[k].track === 1;
-    const ok = V('mascot') && o.mascot.dy > 400 && V('rocket') && o.rocket.dy < -400 && V('balloon') && o.balloon.dy < -400 &&
-      o.caterpillar.dx > 600 && o.caterpillar.dy === 0 && o.caterpillar.bottom > 590 && o.caterpillar.track === 1 &&
-      ['sprout', 'moon'].every(k => o[k].dx === 0 && o[k].dy === 0 && o[k].changed && o[k].track === 0);
-    return [ok, JSON.stringify(o)];
+    return [hung && r.spider.every(x => x[0] >= 0 && x[0] <= 14 && x[1] === 0 && x[2] === 0) && r.snail.every(x => x[0] >= 2 && x[0] <= 40 && x[2] === 8), JSON.stringify(r)];
   });
-  await check('scroll mascot: data-scroll="mascot" (and "climber") is a pixel cat face; data-scroll-mascot picks bunny / bear / frog; "constructor" falls back to the cat', async () => {
+  await check('scroll mascot: data-scroll="mascot" (and "climber") is a pixel cat face; data-scroll-mascot picks every other climber; "constructor" falls back to the cat', async () => {
     const got = {};
     for (const n of ['mascot', 'climber', ...MASCOTS.map(m => 'm-' + m), 'm-constructor']) {
       const pg = await open(`${n}.html`);
-      got[n] = await pg.evaluate(() => { const e = document.querySelector('[data-stp-scroll]'), A = window.SparkleThatPage.scrollIndicator; const svg = e.querySelector('svg');
-        return { fam: e.getAttribute('data-stp-scroll'), crisp: svg && svg.getAttribute('shape-rendering'), which: ['cat', 'bunny', 'bear', 'frog'].find(m => svg.outerHTML === window.__norm(A.svg('mascot', 'idle', false, { mascot: m, progress: 0 }))) || '?', errors: 0 }; });
+      got[n] = await pg.evaluate(MASCOTS => { const e = document.querySelector('[data-stp-scroll]'), A = window.SparkleThatPage.scrollIndicator; const svg = e.querySelector('svg');
+        return { fam: e.getAttribute('data-stp-scroll'), crisp: svg && svg.getAttribute('shape-rendering'), which: MASCOTS.find(m => svg.outerHTML === window.__norm(A.svg('mascot', 'idle', false, { mascot: m, progress: 0 }))) || '?', errors: 0 }; }, MASCOTS);
       got[n].errors = pg.__errors.length;
       await close(pg);
     }
@@ -212,13 +271,13 @@ try {
   });
 
   // ---- 3. moving / holding / settle, and motion ------------------------------------------------------------------
-  for (const f of PIXEL) {
+  for (const f of DRAWN) {
     await check(`scroll ${f}: a slow scroll is is-moving (not holding) with a sway; a fast one is is-holding; both leave once scrolling stops, and nothing animates or asks for frames while idle`, async () => {
       const pg = await open(`${f}.html`);
       await pg.evaluate(() => scrollTo(0, 300)); await sleep(400);
-      await drive(pg, 6, 20); const slow = await live(pg);
+      const slow = await drive(pg, 6, 20);
       await sleep(500); const settled = await live(pg);
-      await drive(pg, 160, 8); const fast = await live(pg);
+      const fast = await drive(pg, 160, 8);
       await sleep(500); const after = await live(pg);
       const raf0 = await pg.evaluate(() => window.__spy.raf); await sleep(700); const raf1 = await pg.evaluate(() => window.__spy.raf);
       const idleAnims = (await live(pg)).anims;
@@ -231,22 +290,37 @@ try {
   }
   await check('scroll pictures follow the state: idle, moving, holding and end each show their own still from svg()', async () => {
     const pg = await open('m-bunny.html');
-    const same = async st => pg.evaluate(st => { const e = document.querySelector('[data-stp-scroll]'), A = window.SparkleThatPage.scrollIndicator; return e.querySelector('svg').outerHTML === window.__norm(A.svg('mascot', st, false, { mascot: 'bunny' })); }, st);
+    const same = async (st, seen) => pg.evaluate(([st, seen]) => { const e = document.querySelector('[data-stp-scroll]'), A = window.SparkleThatPage.scrollIndicator; return (seen ? seen.html.replace(/^<div[^>]*>|<\/div>$/g, '') : e.querySelector('svg').outerHTML) === window.__norm(A.svg('mascot', st, false, { mascot: 'bunny' })); }, [st, seen]);
     await pg.evaluate(() => scrollTo(0, 300)); await sleep(400);
     const r = { idle: await same('idle') };
-    await drive(pg, 6, 20); r.moving = await same('moving');
-    await drive(pg, 160, 8); r.holding = await same('holding');
+    r.moving = await same('moving', await drive(pg, 6, 20));
+    r.holding = await same('holding', await drive(pg, 160, 8));
     await toEnd(pg); await sleep(400); r.end = await same('end');
     await close(pg);
     return [Object.values(r).every(Boolean), JSON.stringify(r)];
   });
+  await check('scroll scenes on a page: every scene shows its own four stills as the page scrolls (idle, moving, holding, end)', async () => {
+    const bad = [];
+    for (const f of SCENES) {
+      const pg = await open(`${f}.html`);
+      const same = (st, seen) => pg.evaluate(([f, st, seen]) => { const A = window.SparkleThatPage.scrollIndicator, steps = { boba: 48, bookworm: 48 }[f], p = seen ? seen.api : A.progress();
+        return (seen ? seen.html.replace(/^<div[^>]*>|<\/div>$/g, '') : document.querySelector('[data-stp-scroll] svg').outerHTML) === window.__norm(A.svg(f, st, false, { progress: steps ? Math.round(p * steps) / steps : 0 })); }, [f, st, seen]);
+      await pg.evaluate(() => scrollTo(0, 300)); await sleep(400);
+      if (!await same('idle')) bad.push(f + '/idle');
+      if (!await same('moving', await drive(pg, 6, 20))) bad.push(f + '/moving');
+      if (!await same('holding', await drive(pg, 160, 8))) bad.push(f + '/holding');
+      await toEnd(pg); await sleep(400); if (!await same('end')) bad.push(f + '/end');
+      await close(pg);
+    }
+    return [bad.length === 0, bad.join(', ')];
+  });
   await check('scroll reduced motion: no animation at all (no sway, shiver, bob, hop), yet is-moving / is-holding / is-end still flip and progress tracks', async () => {
     const res = {};
-    for (const f of PIXEL) {
+    for (const f of DRAWN) {
       const pg = await open(`${f}.html`, { reducedMotion: 'reduce' });
       await pg.evaluate(() => scrollTo(0, 300)); await sleep(300);
-      await drive(pg, 6, 20); const s = await live(pg);
-      await drive(pg, 160, 8); const h = await live(pg);
+      const s = await drive(pg, 6, 20);
+      const h = await drive(pg, 160, 8);
       await toEnd(pg); await sleep(60); const e = await live(pg);
       await sleep(500); const z = await live(pg);
       res[f] = [s.moving, h.holding, e.end, e.p, s.anims + h.anims + e.anims + z.anims, z.state];
@@ -255,9 +329,9 @@ try {
     const ok = Object.values(res).every(r => r[0] && r[1] && r[2] && r[3] === 1 && r[4] === 0 && r[5] === 'end');
     return [ok, JSON.stringify(res)];
   });
-  await check('scroll cheer: reaching the bottom starts one hop on the inner picture (not before), for every pixel family', async () => {
+  await check('scroll cheer: reaching the bottom starts one hop on the inner picture (not before), for every drawn family', async () => {
     const res = {};
-    for (const f of PIXEL) {
+    for (const f of DRAWN) {
       const pg = await open(`${f}.html`);
       const kids = () => pg.evaluate(() => { const e = document.querySelector('[data-stp-scroll]'); return [...e.querySelectorAll('*')].reduce((n, x) => n + x.getAnimations().length, 0); });
       await toMid(pg); await sleep(400); const before = await kids();
@@ -312,7 +386,7 @@ try {
   });
   await check('scroll does not cover content: the companion and its rail let clicks through and stay small (≤ 72 px)', async () => {
     const r = {};
-    for (const f of PIXEL) {
+    for (const f of DRAWN) {
       const pg = await open(`${f}.html`);
       await toMid(pg); await sleep(300);
       r[f] = await pg.evaluate(() => { const e = document.querySelector('[data-stp-scroll]'), t = document.querySelector('.stp-scroll-track'), b = e.getBoundingClientRect();
@@ -362,8 +436,8 @@ try {
     const second = await live(pg); await close(pg);
     return [!first.holding && !first.moving && second.holding, `first ${first.state}, second ${second.state}`];
   });
-  await check('scroll size: the effect file stays within the 32 KB budget', async () => {
-    const n = fs.statSync(JS).size; return [n <= 32 * 1024, `${n} bytes`];
+  await check('scroll size: the effect file stays within its 45 KB budget (32 KB for the first 11 looks, raised when 9 more were added)', async () => {
+    const n = fs.statSync(JS).size; return [n <= 45 * 1024, `${n} bytes`];
   });
 
   // ---- 6. the gallery --------------------------------------------------------------------------------------------
@@ -374,9 +448,9 @@ try {
       cards: [...document.querySelectorAll('.card[data-family]')].map(c => [c.getAttribute('data-family') + (c.getAttribute('data-mascot') ? ':' + c.getAttribute('data-mascot') : ''), c.querySelectorAll('.states svg').length]),
       links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')), tall: document.documentElement.scrollHeight / innerHeight }));
     const errs = pg.__errors.length; await close(pg);
-    const want = [...MASCOTS.map(m => 'mascot:' + m), 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon'];
+    const want = [...MASCOTS.map(m => 'mascot:' + m), ...FAMS.filter(f => f !== 'mascot')];   // exactly one card per look: 20
     const names = r.cards.map(c => c[0]);
-    const ok = errs === 0 && want.every(w => names.includes(w)) && r.cards.every(c => c[1] >= 4) && r.links.some(h => /demo\.html$/.test(h)) && r.links.some(h => /references\/scroll-mascots\.md$/.test(h)) && r.tall > 3;
+    const ok = errs === 0 && want.length === 20 && names.length === 20 && want.every(w => names.includes(w)) && r.cards.every(c => c[1] >= 4) && r.links.some(h => /demo\.html$/.test(h)) && r.links.some(h => /references\/scroll-mascots\.md$/.test(h)) && r.tall > 3;
     return [ok, `errors ${errs}, cards ${JSON.stringify(r.cards)}, tall ${r.tall.toFixed(1)}`];
   });
   await check('scroll gallery: clicking a card puts that companion live on the page; the toggle flips the page dark, saves it under stp:theme, and the companion repaints', async () => {
@@ -401,7 +475,7 @@ try {
     await pg.focus('.card[data-family="balloon"] button.choose'); await pg.keyboard.press('Enter'); await sleep(100);
     const fam = await pg.evaluate(() => document.querySelector('[data-stp-scroll]').getAttribute('data-stp-scroll'));
     await close(pg);
-    return [r.cards >= 9 && r.buttons === r.cards && r.tab === 0 && r.names && fam === 'balloon', JSON.stringify(r) + ` live ${fam}`];
+    return [r.cards === 20 && r.buttons === r.cards && r.tab === 0 && r.names && fam === 'balloon', JSON.stringify(r) + ` live ${fam}`];
   });
   await check('scroll gallery: with scroll_indicator.js missing it says so instead of showing an empty page, and the Dark page switch still works without an error', async () => {
     const ctx = await browser.newContext(); const pg = await ctx.newPage();

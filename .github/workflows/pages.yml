@@ -7,6 +7,8 @@ on:
       - "plugins/sparkle-that-page/skills/sparkle-that-page/examples/**"
       - "plugins/cutify-that-tab/skills/cutify-that-tab/examples/**"
       - "plugins/inspire-that-deck/skills/inspire-that-deck/examples/**"
+      - "plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/**"
+      - "plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -56,6 +58,14 @@ jobs:
           deck="plugins/inspire-that-deck/skills/inspire-that-deck"
           mkdir -p "_site/$deck/examples"
           cp -R "$deck"/examples/. "_site/$deck/examples/"
+          # adopt-that-buddy: the dress-up page and its one script.
+          bud="plugins/adopt-that-buddy/skills/adopt-that-buddy"
+          mkdir -p "_site/$bud/examples"
+          cp -R "$bud"/examples/. "_site/$bud/examples/"
+          # pop-that-readme: the README pieces (dividers, badges, banners).
+          pop="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces"
+          mkdir -p "_site/$pop"
+          cp -R "$pop"/. "_site/$pop/"
           # Front door → the chooser; friendly /demo.html → the raw effects demo.
           printf '<!doctype html><meta charset="utf-8"><title>sparkle that page</title><meta http-equiv="refresh" content="0; url=./site/">\n' > _site/index.html
           printf '<!doctype html><meta charset="utf-8"><title>sparkle that page — demo</title><meta http-equiv="refresh" content="0; url=./%s/demo.html">\n' "$ex" > _site/demo.html

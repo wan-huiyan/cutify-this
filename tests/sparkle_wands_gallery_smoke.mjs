@@ -113,6 +113,11 @@ await check('each card shows its family, a one-line brief and the exact copy-pas
   return [!bad.length, bad.slice(0, 4).join('; ')];
 }));
 
+await check(`the page says how many families there are, and says it right (${ex.fam.length}), in its text and its description`, () => page.evaluate(n => {
+  const said = [document.querySelector('.sub').textContent, document.querySelector('meta[name="description"]').content].map(t => (t.match(/(\d+) families/) || [])[1]);
+  return [said.every(s => s === String(n)), `says ${said.join(' and ')}, there are ${n}`];
+}, ex.fam.length));
+
 await check('hovering a card makes that wand the <html> cursor (all cards)', async () => {
   await page.mouse.move(2, 2); const bad = [];
   for (const [f, p] of pairs) {
@@ -128,7 +133,7 @@ await check('the hovered card is the only one marked as worn', async () => {
   return [n.length === 1 && n[0] === f + '/' + p, JSON.stringify(n)];
 });
 
-await check('a button inside a card shows the glowing twin of the worn wand, plain text shows the plain wand', async () => {
+await check('a button inside a card shows the twin of the worn wand, plain text shows the plain wand', async () => {
   const [f, p] = pairs[13]; const card = page.locator(`[data-family="${f}"][data-palette="${p}"]`);
   await card.hover(); await wearing(page, f, p, false);
   const svgOf = sel => card.locator(sel).evaluate(e => { const c = getComputedStyle(e).cursor, a = c.indexOf('url("'), b = c.lastIndexOf('")'); return a < 0 ? c : decodeURIComponent(c.slice(a + 5, b).replace(/^data:image\/svg\+xml,/, '')); });

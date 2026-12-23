@@ -1,5 +1,5 @@
 // Headless-browser smoke test for the sparkle-that-page wands (fairy_cursor.js): every family × palette × light/dark ×
-// glow renders a 40×40 SVG with its click point inside, the families differ in shape (not just colour), gradient ids
+// twin renders a 40×40 SVG with its click point inside, the list of families is exactly the expected one, the families differ in shape (not just colour), gradient ids
 // don't collide when many wands share a page, light/dark follows the PAGE (the same rule as sparkle_trail.js's
 // pageIsDark: data-theme, then the <body>/<html> background, then the system scheme only when the page allows dark),
 // the wand repaints when any of those change, a page's own --stp-wand is left alone, odd names never crash it, the old
@@ -17,6 +17,11 @@ import { fileURLToPath } from 'node:url';
 let chromium;
 try { ({ chromium } = await import('playwright')); }
 catch { console.log('playwright is not installed (run: npm install --prefix tests)'); process.exit(2); }
+
+// every family, in order. A new one is added here on purpose; a missing or extra one fails.
+const MAGIC = ['star', 'magical', 'wizard', 'garden', 'cosmic', 'candy', 'crystal', 'moon', 'ocean', 'lollipop', 'pixel'];
+const FLAT = ['paw', 'pencil', 'paintbrush', 'net', 'bubble', 'dango', 'dumpling', 'fishing', 'mushroom', 'icepop', 'dandelion', 'honey'];
+const EXPECT = [...MAGIC, ...FLAT];
 
 const ROOT = process.env.SPARKLE_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'plugins/sparkle-that-page/skills/sparkle-that-page');
@@ -90,7 +95,7 @@ try {
   let { ctx, page } = await open('light.html');
   const cat = await page.evaluate(async () => {
     const W = SparkleThatPage.fairyCursor, bad = [], P = new DOMParser();
-    let n = 0, fams = W.families || [], pals = W.palettes || {}, few = fams.filter(f => !(pals[f] && pals[f].length >= 3));
+    let n = 0, fams = W.families || [], pals = W.palettes || {}, few = fams.filter(f => !(pals[f] && pals[f].length === 3 && new Set(pals[f]).size === 3));
     const [hx, hy] = W.hotspot();
     for (const f of fams) for (const p of pals[f] || []) for (const dark of [false, true]) for (const on of [false, true]) {
       n++;
@@ -102,10 +107,10 @@ try {
       const img = new Image(); img.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
       try { await img.decode(); if (img.naturalWidth !== 40) bad.push(tag + ': image is ' + img.naturalWidth + ' px'); } catch { bad.push(tag + ': image does not decode'); }
     }
-    return { fams: fams.length, few, n, bad };
+    return { fams, few, n, bad };
   });
-  report(cat.fams >= 10 && cat.few.length === 0, 'wands: at least 10 families, each with at least 3 palettes', JSON.stringify(cat));
-  report(cat.n >= 120 && cat.bad.length === 0, `wands: every family × palette × light/dark × glow (${cat.n}) is a parseable, decodable 40×40 SVG with its hotspot inside`, cat.bad.slice(0, 5).join('; '));
+  report(JSON.stringify(cat.fams) === JSON.stringify(EXPECT) && cat.few.length === 0, `wands: exactly the ${EXPECT.length} expected families, in order, each with 3 palettes`, JSON.stringify({ fams: cat.fams, few: cat.few }));
+  report(cat.n === EXPECT.length * 12 && cat.bad.length === 0, `wands: every family × palette × light/dark × glow (${cat.n}) is a parseable, decodable 40×40 SVG with its hotspot inside`, cat.bad.slice(0, 5).join('; '));
 
   // 2. the families differ in shape: compare the drawn silhouettes (alpha > 0) of every pair, same light page, no glow
   const shapes = await page.evaluate(async () => {
@@ -143,6 +148,32 @@ try {
   report(twins.length === 0, 'wands: the glowing twin (over clickables) is a different image from the base wand, for every family', twins.join(', '));
   const [onLink, onText] = await page.evaluate(() => ['#lnk', '#txt'].map(s => getComputedStyle(document.querySelector(s)).cursor));
   report(onLink.startsWith('url(') && onText.startsWith('url(') && onLink !== onText, 'wands: the cursor over a link is the glow image, over text the base image');
+
+  // 4a. seen at 40 px, on both pages: the twin really looks different, a flat drawing is not cut off by the edge of the image,
+  // every flat family has a light rim on a dark page and dark ink on a light one, and the pencil's lead ends at the click point
+  const look = await page.evaluate(async ([ALL, FLAT]) => {
+    const W = SparkleThatPage.fairyCursor, c = document.createElement('canvas'); c.width = c.height = 40;
+    const g = c.getContext('2d', { willReadFrequently: true }), same = [], cut = [], rim = []; let least = [1e9, ''];
+    const px = async (f, p, d, on) => { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(W.svg(f, p, d, on)); await i.decode(); g.clearRect(0, 0, 40, 40); g.drawImage(i, 0, 0); return g.getImageData(0, 0, 40, 40).data; };
+    for (const f of ALL) for (const p of W.palettes[f] || []) for (const d of [false, true]) {
+      const A = await px(f, p, d, false), B = await px(f, p, d, true), tag = `${f}/${p}/${d ? 'dark' : 'light'}`; let n = 0;
+      for (let i = 0; i < 6400; i += 4) if (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]) + Math.abs(A[i + 3] - B[i + 3]) > 120) n++;
+      if (n < 80) same.push(`${tag} ${n} px`); if (n < least[0]) least = [n, tag];
+      if (!FLAT.includes(f)) continue;
+      for (const [q, on] of [[A, 0], [B, 1]]) for (let i = 0; i < 40; i++) for (const [x, y] of [[i, 0], [i, 39], [0, i], [39, i]]) if (q[(y * 40 + x) * 4 + 3] > 128) { cut.push(`${tag}/${on} at ${x},${y}`); i = 40; break; }
+      const lum = [];  // the outermost solid pixels
+      for (let y = 1; y < 39; y++) for (let x = 1; x < 39; x++) { const i = (y * 40 + x) * 4; if (A[i + 3] > 200 && [i - 4, i + 4, i - 160, i + 160].some(j => A[j + 3] < 100)) lum.push(A[i] * 0.299 + A[i + 1] * 0.587 + A[i + 2] * 0.114); }
+      lum.sort((a, b) => a - b); const mid = lum[lum.length >> 1];
+      if (d ? !(mid > 160) : !(mid < 110)) rim.push(`${tag} ${Math.round(mid)}`);
+    }
+    const tip = {};  // how far past the click point, up and to the right, the plain drawing goes
+    for (const f of ['pencil', 'paintbrush']) { const q = await px(f, null, false, false); let far = 0; for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) if (q[(y * 40 + x) * 4 + 3] > 128) far = Math.max(far, ((x - 27) - (y - 11)) / Math.SQRT2); tip[f] = +far.toFixed(1); }
+    return { same, least, cut, rim, tip };
+  }, [EXPECT, FLAT]);
+  report(look.same.length === 0, `wands: over a link at least 80 of 1600 pixels change, in every palette, light and dark (least: ${look.least[1]}, ${look.least[0]} px)`, look.same.slice(0, 6).join('; '));
+  report(look.cut.length === 0, 'wands: no flat drawing is cut off by the edge of its image, plain or over a link', look.cut.slice(0, 6).join('; '));
+  report(look.rim.length === 0, 'wands: every flat family is edged in dark ink on a light page and in a light rim on a dark one', look.rim.slice(0, 6).join('; '));
+  report(look.tip.pencil <= 4 && look.tip.paintbrush <= 6, `wands: the pencil and the paintbrush click with their tip, outline included (they end ${look.tip.pencil} and ${look.tip.paintbrush} px past the click point)`, JSON.stringify(look.tip));
 
   // 4b. an unknown palette falls back to the family's FIRST palette (SKILL.md says so), for every family
   const fallback = await page.evaluate(() => { const W = SparkleThatPage.fairyCursor; return W.families.filter(f => W.svg(f, 'no-such-palette', true, false) !== W.svg(f, W.palettes[f][0], true, false)); });

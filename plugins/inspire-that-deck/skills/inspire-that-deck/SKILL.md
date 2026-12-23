@@ -1,6 +1,6 @@
 ---
 name: inspire-that-deck
-description: Use when someone wants an HTML slide deck, retro, recap, training or onboarding deck to feel cute, playful, warm or game-like ("make my slides cute", "scrapbook style", "like a cozy game", "add some personality to this deck") or asks for ideas for slide elements such as washi tape, polaroids, sticky notes, stamps, stickers, a pixel mascot, a dialogue box, an XP or progress bar, inventory slots or a loot reveal. Gives principles and a live gallery of single elements to borrow and adapt, never a template to fill in.
+description: Use when someone wants an HTML slide deck, retro, recap, training or onboarding deck to feel cute, playful, warm or game-like ("make my slides cute", "scrapbook style", "like a cozy game", "add some personality to this deck") or asks for ideas for slide elements such as washi tape, polaroids, sticky notes, stamps, stickers, a pixel mascot, a dialogue box, an XP or progress bar, inventory slots, a loot reveal, a ticket stub, or a cute character holding a number, queueing up as a chart or walking a path. Gives principles and a live gallery of single elements to borrow and adapt, never a template to fill in.
 ---
 
 # Inspire that deck 🎟️
@@ -11,9 +11,10 @@ content, and borrow one or two pieces where a slide has a moment they fit.
 
 Open the gallery first and look at it in a browser: `examples/gallery.html`
 (live: https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html).
-Every piece carries three notes: the moment it **fits**, when to **skip it**, and what it must **keep**.
+Click a piece's name for its three notes: the moment it **fits**, when to **skip it**, and what it must **keep**
+(they are in the HTML either way, inside a `<details>`).
 
-## Principles (these hold for any style, not just the two shown)
+## Principles (these hold for any style, not just the three shown)
 
 1. **Start from the point, not the piece.** Write each slide's one point first. Only then ask whether
    the slide has a moment an element suits: a decision (a stamp), someone's own words (torn paper),
@@ -21,6 +22,7 @@ Every piece carries three notes: the moment it **fits**, when to **skip it**, an
 2. **One star per slide.** One element carries the slide; the rest stays plain type and space.
 3. **Match the tone of the news.** Bad news, a worrying figure, an apology or a loss gets clean type and
    no bounce. A game bar on a real business number makes the number look like a toy.
+   A buddy holding a number is for good news only.
 4. **Motion is a bonus, never the message.** Every slide must read fully with motion switched off
    (`prefers-reduced-motion`). Entrances are short (well under a second), happen once, and land after
    the words, so people read first.
@@ -31,7 +33,8 @@ Every piece carries three notes: the moment it **fits**, when to **skip it**, an
    better, handwriting fonts only for short labels and captions.
 7. **Interactive means real controls.** Anything you click (a tick, a chest, a "+1" button) is a
    `<button>` a keyboard can reach, and a progress bar has a text count next to it.
-8. **Invent your own pieces.** The gallery shows two styles; the user's topic may suggest a third
+   A drawing that carries a figure (a queue, a jar) is drawn to scale, with the figure beside it.
+8. **Invent your own pieces.** The gallery shows three styles; the user's topic may suggest another
    (a recipe card, a boarding pass, a field notebook). Use the notes' shape (fits / skip it when / keep)
    to judge any new piece before using it.
 
@@ -48,8 +51,14 @@ Every piece carries three notes: the moment it **fits**, when to **skip it**, an
 
 | Style | Pieces |
 |---|---|
-| Scrapbook | washi tape holding a card, polaroid with a pin, sticky note that slaps on, torn paper for a quote, stickers with a white edge, a stamp on a decision, a checklist you tick live |
-| Cozy quest | a mascot that bobs, a dialogue box that types itself, an XP bar you fill by clicking, inventory slots, a loot reveal |
+| Scrapbook | washi tape holding a card, polaroid with a pin, sticky note that slaps on, torn paper for a quote, stickers with a white edge, a stamp on a decision, a checklist you tick live, a folded corner that hides an answer, a clipped receipt, a ticket stub for a date, a pen circle and arrow that draw themselves, ribbon bookmarks for chapters |
+| Cozy quest | a mascot that bobs, a dialogue box that types itself, an XP bar you fill by clicking, inventory slots, a loot reveal, a campfire for the break slide |
+| Buddies | a number on a sign, a queue as a pictogram chart, a path with stops, before and after moods, a quote in a speech bubble, a weather report for status, a topic parked for later, a show of hands, a jar that fills to a goal |
+
+The buddies are stills from `adopt-that-buddy`, which has 40 characters and 15 moods. To use another one, run
+`node <adopt-that-buddy>/scripts/still.mjs fox --mood wow > fox.svg` and paste the SVG into the slide. On a dark
+slide add `--edge "#fff"`, or the dark outline disappears. If that skill is not installed, copy a `<symbol>`
+from the gallery's source.
 
 For a stamp or confetti triggered by a click anywhere on a page, see `sparkle-that-page`. For a whole
 app drawn as a scene, see `hatch-that-world`. For an explainer animation on a slide, see
@@ -58,6 +67,7 @@ app drawn as a scene, see `hatch-that-world`. For an explainer animation on a sl
 ## Checks
 
 `tests/deck_gallery_smoke.mjs` (run by `scripts/check-all.sh`) opens the gallery in a headless browser
-and checks that every piece has its three notes, that the interactive pieces respond to a click and a
-keyboard, that nothing moves with reduced motion on, that no emoji appear inside a picture, and that the
-page does not scroll sideways on a phone.
+and checks that all 27 pieces are there with their three notes behind a click, that few words show before
+that click, that the interactive pieces respond to a click and a keyboard, that drawn counts match their
+figures, that nothing moves with reduced motion on, that no emoji appear inside a picture, and that the page
+does not scroll sideways on a phone.

@@ -1,6 +1,6 @@
 ---
 name: sparkle-that-page
-description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (11 kinds: star / moon / wizard / candy / pixel…), a sparkle / star / heart / fairy-dust trail following the mouse on move and click, an animated floating scroll-depth / scroll-progress companion (ring, comet bar, or a pixel cat / bunny / bear / frog climber, sprout, rocket, caterpillar, moon or balloon that travels as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (13 kinds: paper that flips, ribbons, sprinkles, snow, bubbles that pop…; burst, fountain, rain or pop), a rubber-stamp "Done!" on a button, a cute draggable slider or progress bar whose thumb is a character with moods (cat / bunny / chick / frog / ghost…, dangles when dragged), ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / fireflies / lanterns / clouds, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow) and a pixel-art style variant on each. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
+description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (23 kinds: star / moon / wizard / cat paw / pencil / dumpling…), a trail behind the mouse (20 kinds: ducklings, a train, a kitten, paw prints, petals, hearts, sparkles…), an animated floating scroll-depth / scroll-progress companion (ring, comet bar, a climbing cat / frog / koala / sloth, a boba cup that empties, a bookworm, snail, train, sprout, rocket or moon that moves as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (27 kinds: paper, ribbons, cookies, ducks, paper planes…; burst, fountain, rain, pop, parachute, swirl or cannons), a rubber-stamp "Done!" on a button, a cute draggable slider or progress bar whose thumb is a character with moods (40 of them, in hats and scarves; dangles when dragged), ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / lanterns / clouds / jellyfish / kites / goldfish, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow). Pixel-art versions exist for the wand, trail, confetti and scroll climbers. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
 ---
 
 # Sparkle That Page ✨
@@ -9,7 +9,7 @@ Make the whole browser page delightful — not just the favicon (that's the
 sibling skill `cutify-that-tab`). Eleven self-contained, **zero-dependency**
 effects you paste in: a fairy-wand cursor, a sparkle trail, an animated scroll
 indicator, tab-title peekaboo, click confetti (with a rubber stamp), ambient
-floaters, cute-chrome touches, opt-in sounds, a secret word, and a sun / moon
+floaters, slider buddies, cute-chrome touches, opt-in sounds, a secret word, and a sun / moon
 sky switch. Each is one short vanilla file — copy, drop in, tweak a
 `data-*` attribute. No npm, no build, no framework.
 
@@ -52,7 +52,7 @@ CSS with a `<link>`, then set options via `data-*` attributes on `<html>`:
 <script src="/static/sparkle_trail.js"></script>
 <link rel="stylesheet" href="/static/cute_chrome.css">
 <!-- options live on the html tag -->
-<html data-wand="garden" data-wand-palette="daisy" data-trail="fairydust" data-palette="candy">
+<html data-wand="garden" data-wand-palette="daisy" data-trail="ducklings" data-palette="candy">
 ```
 
 **Every effect starts on load** — drop in the script and it runs. Each also registers
@@ -103,7 +103,8 @@ the text color on selections) — on `:root` (candy), overridden by
 `::selection`, the spinner and the scrollbar. Each JS effect first reads those
 tokens with `getComputedStyle`; if they are empty (the CSS isn't loaded) it falls
 back to its own built-in array, so every file still works alone. Override the
-tokens in your own CSS to brand all effects at once. Click confetti uses the
+tokens in your own CSS to brand the sparkle trails, dust floaters and chrome at once; wands and most drawn
+pieces (ducks, kites, buddies) keep their own colours. Click confetti uses the
 tokens only when `data-palette` is set; otherwise it keeps the per-variant colors.
 
 ### 1 · Fairy-wand cursor — `fairy_cursor.js`
@@ -119,7 +120,7 @@ wand tells you what is clickable. The two images live in `--stp-wand` and `--stp
   `url(my-wand.svg) 4 4, auto`): in a stylesheet that applies before the script runs, or inline on
   `<html>` at any time. A property the page set is never overwritten or removed: the wand keeps
   painting only the ones that still hold what it last wrote.
-- `data-wand` picks one of 11 families, each a different shape. `data-wand-palette` picks one of
+- `data-wand` picks one of 23 families, each a different shape. `data-wand-palette` picks one of
   its 3 palettes; the first is the default:
   `star` (gold · pink · ice, the default) · `magical` (crescent cradling a heart gem: lilac · mint
   · sky) · `wizard` (gnarled staff hooked over an orb: arcane · ember · forest) ·
@@ -127,14 +128,21 @@ wand tells you what is clickable. The two images live in `--stp-wand` and `--stp
   planet ring: violet · aurora · nova) · `candy` (striped cane, glossy heart, bow: strawberry · mint
   · grape) · `crystal` (faceted gem: amethyst · aqua · rose) · `moon` (sleepy crescent holding a
   star: gold · silver · rose) · `ocean` (scallop shell, pearl: pearl · lagoon · coral) · `lollipop`
-  (swirl, bow: berry · lemon · sky) · `pixel` (8-bit star on a 2 px grid: gold · rose · mint).
+  (swirl, bow: berry · lemon · sky) · `pixel` (8-bit star on a 2 px grid: gold · rose · mint) · `paw` (a cat's arm:
+  ginger · tuxedo · cocoa) · `pencil` (school · mint · sky) · `paintbrush` (raspberry · leaf · sky) ·
+  `net` (butterfly net: meadow · lilac · sea) · `bubble` (cat-eared bubble wand: pink · lemon · mint) ·
+  `dango` (hanami · berry · toasty) · `dumpling` (in chopsticks: classic · spinach · beet) · `fishing`
+  (rod and fish: goldfish · minty · blush) · `mushroom` (toadstool · plum · honey) · `icepop` (melon ·
+  choc · grape) · `dandelion` (clock · dusk · morning) · `honey` (dipper: clover · maple · rose).
+- **Over a link, the newer 12 do something** instead of glowing: the pencil scribbles, the ice pop
+  gets bitten, a bee turns up.
 - **Old names keep working.** `heart` is an alias of `candy` (older aliases: `references/wands.md`).
   An unknown family falls back to `star`; an unknown palette falls back to the family's first.
 - **Light and dark follow the page**, by the same rule as the glints trail (`sparkle_trail.js`):
   `<html data-theme="light|dark">` wins; otherwise the measured background of `<body>`, then
   `<html>`, decides; with neither opaque, the page is white unless its `color-scheme` allows `dark`
   and the system is dark. So a light-only site keeps the light-page wand for a dark-mode visitor.
-  Light pages get a dark ink outline and dark pages a white one. The wand repaints when
+  Light pages get a dark ink outline and dark pages a white one (the newer 12 keep the ink and add a white rim). The wand repaints when
   `data-theme`, `data-wand`, `data-wand-palette`, the `class` or `style` of `<html>` or `<body>`
   change, when a background transition on either ends, on `load`, and when the system scheme flips.
   Palettes are named per family and don't read `--stp-c1…`: a cursor is an image, and each
@@ -164,45 +172,27 @@ wand tells you what is clickable. The two images live in `--stp-wand` and `--stp
 ### 2 · Sparkle trail — `sparkle_trail.js`
 
 A `pointer-events:none` overlay. Particles spawn on `mousemove` (rAF-throttled)
-and burst on `click`; recycled fixed pool (cap 80). **It rests when idle:** the rAF loop
+and burst on `click`; recycled fixed pool (cap 80; 40 plus up to 3 followers for the drawn trails). **It rests when idle:** the rAF loop
 stops once no particle is alive and no move is pending, and the next `mousemove` or `click`
 wakes it — an untouched page makes zero frame callbacks. (`ambient_floaters` is the one effect
 that keeps a `requestAnimationFrame` loop on, by design: it is a drifting layer with no idle state.
 The scroll ring's idle bob is an endless transform animation run by the browser, not a frame callback.)
 
-- `data-trail`: `sparkle` (default) · `star` · `heart` · `pixel` · `fairydust`
-  (small glowing dots) · `glints` (below). Colors come from `data-palette` (multi-color per particle).
-- **`data-trail="glints"` — two-grain fairy dust.** Each spawn drops one tiny round **mote** and one
-  thin four-point **glint** (a small inline SVG star). Glints **twinkle**: scale and opacity swell and
-  dim about every quarter of a second while they drift down slowly, then fade (the grains carry
-  `data-grain="mote"` / `"glint"`). It stays DOM-span based, in the same pool, loop and idle-rest as the
-  other variants (the pool is 36 glints + 44 motes = the same cap of 80), so it keeps the
-  "only `transform`/`opacity` animate" rule and the existing tests; a click bursts ten grains. The
-  palette follows the **page's lightness**: pale gold / pink / lilac with a soft glow on dark pages, deeper
-  gold / pink / violet with **no glow at all** (crisp) on light pages. Precedence, first match wins:
-  1. `--stp-c1…c6` set by the page (e.g. from `cute_chrome.css`): used on both light and dark pages.
-  2. otherwise the built-in light or dark glints palette. `data-palette` is **ignored** by this variant
-     (that name picks a colour set, this variant picks by lightness; set the tokens to brand it).
-
-  How "light or dark" is decided, in this order (every step can answer): `data-theme="dark"` / `"light"`
-  on `<html>` (any other value, e.g. `cupcake`, is skipped); else the computed background of `<body>`,
-  then `<html>`, the first that is at least half opaque (luminance below mid-grey = dark); else, for a
-  page with no background of its own, `prefers-color-scheme: dark` **and** a `color-scheme` that
-  includes `dark`. The system setting alone is not enough: a light page opened on a dark system is
-  still a light page. It is re-read every time the loop wakes from rest, so a theme flip
-  (`sky_switch.js`, a toggle) shows on the next move with no observer to clean up. A background that is
-  only an image or gradient reads as "no background": set `data-theme` there.
-  No shimmer while the pointer rests, so an untouched page still makes zero frame callbacks.
-  **Strict CSP:** glints are safe under `style-src 'self'` (no `'unsafe-inline'`). Every style is set
-  through the CSSOM (`el.style…`), which that policy allows, and the glint's inline SVG carries no
-  `style=""` attribute. A test serves it with that policy and asserts 0 `securitypolicyviolation`
-  events and 0 console errors. (An earlier build put `style="display:block"` inside the SVG markup,
-  and a strict CSP logged 36 "Applying inline style violates…" errors at start.)
+- `data-trail`, 20 kinds. **Guide:** `references/trails.md`. **Gallery:** `examples/trails.html`.
+  - *Follow the pointer:* `ducklings` · `train` · `kitten` (runs, sits, falls asleep) · `plane` · `yarn` · `ribbon`.
+  - *Left behind:* `paws` · `webfeet` · `hops`.
+  - *Drift away:* `bubbles` · `petals` · `leaves` · `notes` · `dandelion`.
+  - *Dust:* `sparkle` (default) · `star` · `heart` · `pixel` · `glints` (twinkling; its own light and dark
+    colours) · `fairydust` (an older name that still works; faint on light pages, so prefer `glints`).
+- `data-palette` colours `sparkle`, `star`, `heart`, `pixel` and `fairydust`. The `--stp-c…` tokens also colour
+  `glints`, `notes` and `ribbon`. Every other trail keeps its own colours.
+- Followers stop about 30 px short of the pointer and fade once settled, so they never cover what is being clicked.
 - `data-trail-density`: omit for the sparse default (a spawn every ≥ 24 px of
   pointer travel) · `storm` = dense, a spawn every ~16 ms (the v1.0 rate).
-  Click bursts are the same either way.
+  Click bursts are the same either way. Drawn trails place a piece every 22 to 46 px and `storm` halves that; followers ignore it.
 - No-op on touch and on reduced-motion (load and `start()`).
-- `sparkleTrail.start()` / `.destroy()`; the layer carries class `stp-trail`.
+- `sparkleTrail.start()` / `.destroy()`; the layer carries class `stp-trail`. For galleries: `.variants`,
+  `.pieces(name)`, `.svg(name, dark, i)`.
 
 ### 3 · Scroll-depth companion — `scroll_indicator.js`
 
@@ -214,9 +204,13 @@ one to put it on the page and scroll).
 - `data-scroll`: `ring` (default — filling % ring, bottom-right, with an idle bob) · `comet` (top
   progress bar with a drawn star head) · `mascot` (also `climber`: a pixel character that climbs
   down a rail on the right; pick it with `data-scroll-mascot` = `cat` (default) · `bunny` · `bear`
-  · `frog`) · `sprout` (bottom-right, grows a leaf at each step and flowers at the end) · `rocket`
+  · `frog` · `koala` · `octopus` · `sloth`) · `sprout` (bottom-right, grows a leaf at each step and flowers at the end) · `rocket`
   (rises up the right edge and lands on a moon) · `caterpillar` (crawls along the bottom to a leaf)
-  · `moon` (bottom-right, new to full as you read) · `balloon` (rises up the right and bobs).
+  · `moon` (bottom-right, new to full as you read) · `balloon` (rises up the right and bobs) ·
+  `boba` (bottom-right, the cup empties as you read) · `bookworm` (bottom-right, its pile grows to five books, then
+  a graduation cap) · `snail` (along the bottom; hides in its shell on a fast scroll) · `spider` (down the right on its
+  own thread) · `train` (along the bottom on a track) · `puffer` (down the right to a treasure chest; puffs up on a
+  fast scroll).
 - **Four states.** Idle, then the classes `is-moving` while you scroll, `is-holding` on a fast
   scroll (it clings on, worried, with wind lines; a big jump such as an anchor link counts too),
   and `is-end` at the very bottom (it cheers once; removed when you scroll back up). The element
@@ -229,7 +223,7 @@ one to put it on the page and scroll).
   `.families`, `.mascots`, `.states` and `.svg(family, state, dark, { mascot, progress })`.
 - **Taste:** the travellers use the right edge; on a page with a sticky header, the rocket and
   climbers pass over its right corner. Clicks go through (`pointer-events: none`), but pick the
-  sprout or moon if that corner matters.
+  sprout, moon, boba or bookworm if that corner matters: those four stay bottom-right.
 
 ### 4 · Tab-title peekaboo — `tab_title_peekaboo.js`
 
@@ -254,10 +248,13 @@ palettes, how to add a family). **Gallery:** `examples/confetti.html` (click any
 
 - `data-confetti`: `heart` (default) · `star` · `confetti` (a mix) · `paper` (strips that flip) ·
   `ribbon` (curly streamers) · `sprinkles` · `petal` · `leaf` · `snow` · `bubble` (pops into a
-  ring) · `note` · `paw` · `pixel`. `data-confetti-palette` picks one of the family's 3 palettes
+  ring) · `note` · `paw` · `pixel` · `cookie` · `strawberry` · `cherry` · `mushroom` · `bonbon` · `fish` · `letter` ·
+  `crown` · `plane` · `tulip` · `cloud` · `ladybird` · `duck` · `butterfly`. `data-confetti-palette` picks one of the family's 3 palettes
   (the names are in `clickConfetti.palettes`).
 - `data-confetti-motion`: `burst` (default) · `fountain` (shoots up, then falls) · `rain` (from
-  above the top of the screen) · `pop` (a ring and a few pieces, for small buttons).
+  above the top of the screen) · `pop` (a ring and a few pieces, for small buttons) ·
+  `parachute` (ten pieces hop up, open a canopy and float down) · `swirl` (three arms wind outward) · `cannons` (one
+  from each bottom corner of the screen).
 - Light or dark follows the page; on a light page every piece gets a thin dark outline, so snow,
   bubbles and pale petals show on white.
 - `data-confetti-on` — *where* it fires, read at click time (so it can be
@@ -288,8 +285,11 @@ A slow layer **behind** content, drawn on one canvas (`.stp-floaters`: fixed, `z
 add one). **Gallery:** `examples/floaters.html` (click a card to make it the page's floaters).
 
 - `data-floaters`: `sakura` (default) · `leaves` · `snowflake` (or `snow`) · `bubbles` · `dust` ·
-  `fairydust` (glowing) · `fireflies` (wander and blink) · `dandelion` · `lanterns` (rise and
-  glow) · `stars` (twinkle in place) · `clouds` (drift sideways) · `hearts` (rise like balloons).
+  `fairydust` (tiny stars with a trail of specks) · `fireflies` (wander and blink) · `dandelion` · `lanterns` (rise and
+  glow) · `stars` (twinkle in place) · `clouds` (drift sideways) · `hearts` (rise like balloons) ·
+  `paperplanes` (glide and loop) · `jellyfish` (push up, sink back) · `goldfish` (swim both ways) · `umbrellas` (swing
+  down until a gust lifts them) · `butterflies` (flit and glide) · `ghosts` (fade in and out) · `kites` (figure of
+  eight) · `notes` (hop on one beat) · `planets` (a moon goes round) · `teabags` (hang from the top edge and dunk).
   Three depth layers: small, faint and slow at the back; bigger and clearer in front.
 - `data-floaters-count` (default 18, capped 60). `dust`/`fairydust` take `data-palette` colors
   (and the `--stp-c` tokens). Changing `data-floaters` while it runs switches it.
@@ -398,9 +398,11 @@ element, not on `<html>`. **Gallery:** `examples/buddies.html`.
 <script src="/static/slider_buddy.js"></script>
 ```
 
-- `data-buddy`: `cat` (default) · `bunny` · `chick` · `frog` · `ghost` · `calendar` · `heart` · `star`.
+- `data-buddy`: `cat` (default) or any of the 40 characters drawn in the sibling skill `adopt-that-buddy`: animals, food and
+  things (`fox`, `penguin`, `boba`, `cactus`, `robot`…). `SparkleThatPage.sliderBuddy.buddies` lists them.
+- `data-buddy-wear="crown"`: one of 21 hats, scarves and glasses.
 - `data-buddy-moods`: its faces from the low end to the high end (default `sleepy,happy,focus,love,party`). The first shows
-  only at the very start, the last only at the very end; the others share the middle. Eleven faces: `sleepy` `happy`
+  only at the very start, the last only at the very end; the others share the middle. Fifteen faces, among them: `sleepy` `happy`
   `focus` `hmm` `worried` `sad` `wow` `love` `party` `whee` `dizzy`.
 - **Pick faces for what the value means to the person**, not for how high it is: a tip of 0 is `sad`, 100% volume is `dizzy`,
   a full upload is `party`. On a control with bad news at the top (pain, debt, risk) end on `worried`, never on a party.
@@ -476,26 +478,27 @@ cache. In production this is a non-issue — the files don't change between load
 
 ## Examples directory
 
-`examples/` ships seventeen files — eleven effect files, the live demo and five galleries (wands, confetti, floaters, scroll, buddies). Every `.js` file auto-starts and
+`examples/` ships eleven effect files, the live demo and six galleries (wands, trails, confetti, floaters, scroll, buddies). Every `.js` file auto-starts and
 exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 
 | File | Effect | Key `data-*` |
 |---|---|---|
-| `fairy_cursor.js` | wand cursor + glowing wand over clickables; light/dark from the page | `data-wand` (star/magical/wizard/garden/cosmic/candy/crystal/moon/ocean/lollipop/pixel), `data-wand-palette`; `--stp-wand`, `--stp-wand-link` |
-| `sparkle_trail.js` | mouse trail | `data-trail` (sparkle/star/heart/pixel/fairydust), `data-trail-density` (storm), `data-palette` |
-| `scroll_indicator.js` | scroll depth; cheers (`is-end`) at the bottom | `data-scroll` (ring/comet/mascot/sprout/rocket/caterpillar/moon/balloon), `data-scroll-mascot` (cat/bunny/bear/frog) |
-| `slider_buddy.js` | a character on a slider or progress bar (`SparkleThatPage.sliderBuddy`) | on the element: `data-buddy` (8 characters), `data-buddy-moods` (11 faces) |
+| `fairy_cursor.js` | wand cursor + glowing wand over clickables; light/dark from the page | `data-wand` (23 families, section 1), `data-wand-palette`; `--stp-wand`, `--stp-wand-link` |
+| `sparkle_trail.js` | mouse trail | `data-trail` (20 kinds, section 2), `data-trail-density` (storm), `data-palette` |
+| `scroll_indicator.js` | scroll depth; cheers (`is-end`) at the bottom | `data-scroll` (14 kinds, section 3), `data-scroll-mascot` (7 climbers) |
+| `slider_buddy.js` | a character on a slider or progress bar (`SparkleThatPage.sliderBuddy`) | on the element: `data-buddy` (40 characters), `data-buddy-moods` (15 faces), `data-buddy-wear` (21) |
 | `tab_title_peekaboo.js` | tab blur message | `data-peekaboo-msg`, `data-peekaboo-favicon` |
-| `click_confetti.js` | click burst + rubber-stamp | `data-stamp` (label text; default "Done!"), `data-confetti` (13 families), `data-confetti-palette`, `data-confetti-motion` (burst/fountain/rain/pop), `data-confetti-on` (`*` = every click; default `[data-celebrate], [data-confetti]`), `data-palette` |
-| `ambient_floaters.js` | background layer | `data-floaters` (12 families), `data-floaters-count`, `data-palette` |
+| `click_confetti.js` | click burst + rubber-stamp | `data-stamp` (label text; default "Done!"), `data-confetti` (27 families), `data-confetti-palette`, `data-confetti-motion` (7 motions), `data-confetti-on` (`*` = every click; default `[data-celebrate], [data-confetti]`), `data-palette` |
+| `ambient_floaters.js` | background layer | `data-floaters` (22 families), `data-floaters-count`, `data-palette` |
 | `cute_sounds.js` | opt-in synthesized sounds (`SparkleThatPage.sounds`) | `data-sound-toggle` (your own switch), `data-palette` (the voice); `localStorage` `stp:sound` |
 | `secret_word.js` | typed secret word → party; `finale()` hook (`SparkleThatPage.secretWord`) | `data-secret` (default `magic`) |
 | `sky_switch.js` | sun / moon theme toggle (`SparkleThatPage.skySwitch`) + the no-flash `<head>` snippet (section 10) | `data-sky-toggle` (your own switch); sets `<html data-theme>`; `localStorage` `stp:theme` |
 | `cute_chrome.css` | selection/wobble/spinner/scrollbar + palette tokens + the sky switch's look | `.stp-wobble`, `.stp-spinner` classes, `--stp-c1…c5` |
-| `references/wands.md` (next to `examples/`) | how to draw a wand cursor: anatomy, quality bar, the 11 families and their small-size traps, palette rules, sources to study with licences | — |
-| `references/confetti.md`, `floaters.md`, `scroll-mascots.md` | the same kind of guide for confetti, floaters and scroll companions | — |
+| `references/wands.md` (next to `examples/`) | how to draw a wand cursor: anatomy, quality bar, the families and their small-size traps, palette rules, sources to study with licences | — |
+| `references/confetti.md`, `floaters.md`, `scroll-mascots.md`, `trails.md` | the same kind of guide for confetti, floaters, scroll companions and trails | — |
 | `demo.html` | live showcase + verify tool (stamp buttons, a link to hover for the glow, room to scroll to the bottom, the speaker + sun/moon toggles, the secret word; themed from `data-theme`) and the **tweak drawer** (below) | `localStorage` `stp:tweaks` |
-| `wands.html` | the wand gallery: all 11 families × 3 palettes on light, dark and the page's own theme, plain and glowing; hover a card to wear that wand | `data-wand`, `data-wand-palette` (set on hover) |
+| `wands.html` | the wand gallery: all 23 families × 3 palettes on light, dark and the page's own theme, plain and glowing; hover a card to wear that wand | `data-wand`, `data-wand-palette` (set on hover) |
+| `trails.html` | the trail gallery: every trail; move over a card to try it | `data-trail` |
 | `confetti.html` | the confetti gallery: every family × palette, light and dark; click a card to fire it; a motion switch | `burst(x, y, { family, palette, motion })` |
 | `floaters.html` | the floaters gallery: a still picture of each family; click one to make it the page's floaters | `data-floaters` (set on click) |
 | `scroll.html` | the scroll gallery: every look in its four states; click one to put it on the page and scroll | `data-scroll`, `data-scroll-mascot` (set on click) |
@@ -543,65 +546,4 @@ Sibling skill: **`cutify-that-tab`** — the cute favicon half of the
 
 ## Changelog
 
-- **v1.6.0** (2026-12-23) — Slider buddies. `slider_buddy.js` puts a character on any `<input type="range">` or `<progress>`:
-  8 of them, 11 faces that follow the value (`data-buddy-moods`), and they dangle, whee, get dizzy, land and take a pat.
-  The input stays the real one. New gallery `examples/buddies.html` and `tests/sparkle_buddy_smoke.mjs`.
-- **v1.5.0** (2026-11-20) — A tweak drawer on the live demo. A tab on the right edge opens a
-  pull-out panel: wand, trail and density, palette, scroll buddy, petals and sounds, grouped, each a labelled
-  control. Everything changes the page live, is remembered under one `stp:tweaks` key, and
-  **Copy my setup** hands you the exact `<html>` attributes and `<script>` lines for your choices
-  (tested by putting them in a blank page). Esc and a close button close it, Tab stays inside, it follows
-  light and dark, fits a 390 px phone and skips the slide under reduced motion. The effect files are
-  unchanged. New `tests/sparkle_tweaks_smoke.mjs`. Idea credited to huashu-design's Tweaks panel.
-- **v1.4.0** (2026-11-11) — Confetti, floaters and the scroll companion get the wand
-  treatment: each has a guide in `references/` that tells an agent what makes a good one and
-  where to look (licences checked at the source), a gallery page, and far more to pick from.
-  Every shape is now drawn as a path instead of a font character or emoji, so it looks the same
-  on every system, and every family follows the page's light or dark theme, live. Confetti: 13
-  families (paper that flips, curly ribbons, sprinkles, leaves, snow, bubbles that pop, notes,
-  paws…), 3 palettes each, four motions (`burst`, `fountain`, `rain`, `pop`) and
-  `burst(x, y, { family, palette, motion })`. Floaters: 12 families on one canvas (fireflies,
-  dandelion seeds, lanterns, stars, clouds, hearts join the six), three depth layers, and snow
-  that shows on white. Scroll: nine new companions (a cat, bunny, bear or frog climber, sprout,
-  rocket, caterpillar, moon, balloon) with four states each (`is-moving`, `is-holding`,
-  `is-end`) and `data-stp-progress`. Old names and the API still work.
-- **v1.3.0** (2026-11-11) — Wands that point the way. The wand cursor is redrawn as
-  11 families with different silhouettes (star, magical, wizard, garden, cosmic, candy,
-  crystal, moon, ocean, lollipop, pixel), 3 palettes each (`data-wand-palette`), 40 px
-  with the click point on the gem and a brighter twin over clickables. The outline
-  follows the page, not the system: `data-theme`, then the page background, then the
-  colour scheme, the same rule as the trail, repainted live. A page's own
-  `--stp-wand` art is never overwritten. Old names still work. New
-  `references/wands.md` teaches an agent the anatomy, the families, the quality bar and
-  where to look (licences checked at the source). New `examples/wands.html` shows all
-  33 wands on light and dark pages; hover one to wear it. New `data-trail="glints"`:
-  two-grain fairy dust (motes + twinkling four-point glints) with light and dark
-  palettes, safe under a strict CSP. Ideas from morning-fairy's per-world wands.
-- **v1.2.0** (2026-11-06) — Ideas back from pomodo, which ships 6 of these effects, plus
-  three new effects. Every effect keeps starting on load and gains `start()` next to
-  `destroy()` (idempotent; scripts in `<head>` wait for the body). The trail stops its
-  animation loop when no dust is moving. The wand glows over things you can click
-  (base wand set inline, so a strict CSP only loses the glow). The scroll buddy cheers
-  at the bottom (`is-end`). New `data-stamp="Done!"`: a rubber stamp lands with a
-  burst and stays on its button while you scroll; `clickConfetti.active()`. New
-  `cute_sounds.js` (oscillators only, no AudioContext before the opt-in click, one
-  voice per palette), `secret_word.js` (type "magic" for a party; `finale()`), and
-  `sky_switch.js` with a no-flash `<head>` snippet that leaves other `data-theme`
-  values alone. The browser smoke test grows from 6 to 70 assertions, each new one
-  shown to fail when its feature is broken.
-- **v1.1.0** (2026-10-28) — Delight budget + animation fixes. New "Step 0 · how
-  often will it fire?" (frequency gate, credited to `animate` in
-  emilkowalski/skills). Click confetti now fires only on `[data-celebrate],
-  [data-confetti]` by default (`data-confetti-on="*"` = every click) and shows a
-  single fading glyph under reduced motion; sparkle trail is sparse by default
-  (`data-trail-density="storm"` restores the old rate); `.stp-wobble` is gentler
-  and hover-gated. Scroll comet/mascot animate `transform` only; confetti canvas
-  honors `devicePixelRatio`; confetti / trail / floaters physics is time-based
-  (no 2× speed on 120 Hz); palettes come from `--stp-c1…c5` CSS tokens with the
-  JS arrays as fallback.
-- **v1.0.0** (2026-06-17) — Initial skill: 7 zero-dependency page effects
-  (fairy-wand cursor, sparkle trail, scroll-depth indicator, tab-title
-  peekaboo, click confetti, ambient floaters, cute-chrome touches), each with
-  variants incl. pixel-art; a `candy`/`neon`/`meadow` palette system; a live
-  `demo.html`; and a baked-in `prefers-reduced-motion` / touch-no-op / teardown
-  accessibility contract.
+See [`CHANGELOG.md`](CHANGELOG.md).

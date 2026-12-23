@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-trail="ducklings">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every pointer trail - sparkle-that-page</title>
+<meta name="description" content="Every pointer trail in sparkle-that-page: paw prints, ducklings in a row, a kitten, a train, a paper plane and more, on light and dark pages. Point at one to try it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg fill='%23c9764a'%3E%3Cpath d='M9 8.6C11.6 8.6 14.2 11.4 14.2 13.8 14.2 15.6 12.8 16.4 11.4 16.4 10.4 16.4 9.9 16 9 16S7.6 16.4 6.6 16.4C5.2 16.4 3.8 15.6 3.8 13.8 3.8 11.4 6.4 8.6 9 8.6Z'/%3E%3Ccircle cx='2.9' cy='8.4' r='2.1'/%3E%3Ccircle cx='6.5' cy='4.3' r='2.1'/%3E%3Ccircle cx='11.5' cy='4.3' r='2.1'/%3E%3Ccircle cx='15.1' cy='8.4' r='2.1'/%3E%3C/g%3E%3C/svg%3E">
+<!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html -->
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
+<style>
+  :root, [data-theme="light"] {
+    color-scheme: light;
+    --bg:#faf8f5; --fg:#2b2a28; --mute:#6a665e; --card:#fff; --line:#e4e0d9; --link:#9d174d; --accent:#b4306f;
+    --stage:#f4f0ea; --bar:rgba(250,248,245,.92); --chip:#fff;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#17161c; --fg:#ece9e3; --mute:#a39e96; --card:#201e27; --line:#36323f; --link:#f9a8d4; --accent:#f58cc0;
+    --stage:#2a2634; --bar:rgba(23,22,28,.92); --chip:#26232f;
+  }
+  /* the two swatches never change with the page: they are the light and the dark page a trail must survive */
+  :root { --sw-light:#fffdf9; --sw-dark:#1c1633; --sw-line:rgba(120,110,130,.35); }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  a { color:var(--link); }
+
+  /* sticky bar: which trail you are wearing, and the page's own light/dark switch */
+  .top { position:sticky; top:0; z-index:10; background:var(--bar); border-bottom:1px solid var(--line);
+         -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  .top-in { max-width:1080px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:12px; }
+  .wear { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
+  .wear img { width:40px; height:40px; flex:none; object-fit:contain; }
+  .wear .k { display:block; font-size:12px; color:var(--mute); line-height:1.2; }
+  .wear b { display:block; font-size:15px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .toggle { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:6px 12px 6px 8px; border-radius:999px;
+            border:1px solid var(--line); background:var(--chip); color:var(--fg); font:inherit; font-size:13px; font-weight:600; }
+  .toggle .pip { width:30px; height:18px; border-radius:999px; background:var(--line); position:relative; transition:background-color .15s; }
+  .toggle .pip::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.35); transition:transform .15s; }
+  .toggle[aria-pressed="true"] .pip { background:var(--accent); }
+  .toggle[aria-pressed="true"] .pip::after { transform:translateX(12px); }
+  .toggle:focus-visible, .copy:focus-visible, .chips a:focus-visible, .card:focus-visible, .back:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+  main { max-width:1080px; margin:0 auto; padding:28px 16px 64px; }
+  h1 { font-size:clamp(26px,5vw,36px); line-height:1.15; letter-spacing:-.01em; margin:0 0 8px; }
+  .sub { margin:0 0 6px; max-width:62ch; color:var(--mute); }
+  .sub code { color:var(--fg); }
+  .back { display:inline-block; margin:0 0 14px; font-size:13px; }
+  .hint { margin:10px 0 0; padding:8px 12px; border:1px dashed var(--line); border-radius:10px; color:var(--mute); font-size:13px; max-width:62ch; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:18px 0 6px; padding:0; list-style:none; }
+  .chips a { display:inline-block; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--chip); color:var(--fg);
+             font-size:13px; text-decoration:none; }
+  .chips a:hover { border-color:var(--accent); }
+
+  .fam { margin-top:34px; scroll-margin-top:72px; }
+  .fam h2 { display:inline-block; margin:0; font-size:20px; line-height:1.2; }
+  .fam h2 { font-weight:700; }
+  .fam .brief { margin:4px 0 12px; color:var(--mute); max-width:70ch; }
+  .cards { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:700px)  { .cards { grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1000px) { .cards { grid-template-columns:repeat(3,1fr); } }
+
+  .card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 14px 12px; transition:border-color .12s, box-shadow .12s; }
+  .card.is-worn { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .card h3 { margin:0 0 10px; font-size:15px; line-height:1.3; display:flex; align-items:baseline; gap:6px; }
+  .card h3 .fam-name { font-weight:400; font-size:12.5px; color:var(--mute); }
+  .badge { display:none; margin-left:auto; padding:1px 8px; border-radius:999px; background:var(--accent); color:#fff; font-size:11px; font-weight:700; letter-spacing:.03em; }
+  [data-theme="dark"] .badge { color:#2a1020; }
+  .card.is-worn .badge { display:inline-block; }
+
+  .brief2 { margin:-6px 0 10px; color:var(--mute); font-size:13.5px; min-height:3em; }
+  .big { display:flex; align-items:center; justify-content:center; gap:14px; height:84px; border-radius:10px; background:var(--stage); }
+  .big img { height:52px; width:auto; max-width:120px; display:block; }
+  .sw { position:relative; margin-top:8px; height:96px; border-radius:10px; border:1px solid var(--sw-line); overflow:hidden; }
+  .sw.light { background:var(--sw-light); color:#6b6475; }
+  .sw.dark  { background:var(--sw-dark); color:#b9aed6; }
+  .sw img { position:absolute; left:50%; top:0; width:300px; height:96px; margin-left:-150px; display:block; }
+  .tag { position:absolute; right:8px; bottom:4px; font-size:11px; }
+
+  .attr { display:flex; align-items:center; gap:8px; margin-top:10px; }
+  .attr code { flex:1; min-width:0; padding:6px 8px; border-radius:8px; background:var(--stage); font-size:12px; line-height:1.4; overflow-wrap:anywhere; user-select:all; }
+  .copy { flex:none; min-height:32px; padding:4px 12px; border-radius:8px; border:1px solid var(--line); background:var(--chip); color:var(--fg); font:inherit; font-size:12.5px; font-weight:600; }
+  .copy:hover { border-color:var(--accent); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  footer { margin-top:44px; color:var(--mute); font-size:13px; }
+
+  @media (max-width:420px) { .toggle { padding-right:10px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="wear" id="wear"><div><span class="k">Wearing</span><b id="wear-name">ducklings</b></div></div>
+    <button type="button" class="toggle" id="theme" aria-pressed="false"><span class="pip" aria-hidden="true"></span>Dark page</button>
+  </div>
+</header>
+
+<main>
+  <a class="back" href="./demo.html">&larr; back to the live demo</a>
+  <h1>Every pointer trail</h1>
+  <p class="sub"><span id="count"></span> trails. Point at a card, or tab to it, then move the mouse: that trail follows your pointer on this page. Click to see what it does with a click.</p>
+  <p class="sub">Each card shows the drawings enlarged, then the trail at its real size on a light page and on a dark one. Every picture comes from the same <code>SparkleThatPage.sparkleTrail.svg()</code> the trail uses.</p>
+  <p class="hint" id="hint" hidden></p>
+  <ul class="chips" id="chips" aria-label="Jump to a group"></ul>
+  <div id="out"></div>
+  <footer>Add one to your page: put <code>data-trail</code> on <code>&lt;html&gt;</code> and load <code>sparkle_trail.js</code>. How to draw a new one: <a href="../references/trails.md"><code>references/trails.md</code></a>.</footer>
+</main>
+<div class="sr" role="status" id="live"></div>
+
+<script src="./sparkle_trail.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement, API = window.SparkleThatPage && window.SparkleThatPage.sparkleTrail;
+  var out = document.getElementById("out"), chips = document.getElementById("chips");
+  var GROUPS = [
+    { id: "follow", name: "Follow the pointer", brief: "They stay a step behind, stop when you stop, and fade out after a pause.", of: {
+      ducklings: "Three ducklings in a row. The last one still wears its shell. A click makes them hop.",
+      train: "A small engine pulling oranges and a seedling. It puffs as it goes.",
+      kitten: "A ginger kitten that runs after the pointer, sits down, then curls up and sleeps.",
+      plane: "A paper plane with a dashed line behind it. A click makes it loop the loop.",
+      yarn: "A ball of yarn that rolls as far as it travels and leaves its thread.",
+      ribbon: "A bow under the pointer with one long tail that swings." } },
+    { id: "print", name: "Left behind", brief: "Marks that stay where they land, then fade.", of: {
+      paws: "Cat prints, left then right, turned the way you are going. A click leaves one big paw.",
+      webfeet: "A duck's webbed feet, waddling.",
+      hops: "A bunny's tracks: two long back feet, two small front ones, one set per hop." } },
+    { id: "drift", name: "Drift away", brief: "Small things let go along the way. A click lets go of six at once.", of: {
+      bubbles: "Soap bubbles that wobble upwards and pop.",
+      petals: "Cherry petals and whole blossoms that tumble down.",
+      leaves: "Maple, ginkgo and beech leaves that rock from side to side as they fall.",
+      notes: "Single and paired music notes that bob upwards. They take your page's colours.",
+      dandelion: "Dandelion seeds that hang in the air and float off." } },
+    { id: "dust", name: "One-colour dust", brief: "Two small pieces at a time, tossed and gone in under a second. Colours come from data-palette or your page.", of: {
+      sparkle: "Four-point sparkles. The default.",
+      star: "Plump five-point stars.",
+      heart: "Hearts with a highlight.",
+      pixel: "Pixel sparkles and pixel hearts that never turn or shrink.",
+      fairydust: "Tiny soft dots.",
+      glints: "Fine dust with thin twinkling stars. Different colours on light and dark pages." } }
+  ];
+  function el(tag, props) {
+    var e = document.createElement(tag), i;
+    for (var k in (props || {})) e[k] = props[k];
+    for (i = 2; i < arguments.length; i++) e.append(arguments[i]);
+    return e;
+  }
+  function isDark() { return root.getAttribute("data-theme") === "dark"; }
+
+  var themeBtn = document.getElementById("theme");
+  function syncToggle() { themeBtn.setAttribute("aria-pressed", isDark() ? "true" : "false"); }
+  syncToggle();
+
+  if (!API) {
+    out.append(el("p", { className: "hint", textContent: "sparkle_trail.js was not found next to this page, so there are no trails to draw. Keep trails.html in the same folder as sparkle_trail.js." }));
+    return;
+  }
+  document.getElementById("count").textContent = API.variants.length;
+
+  var DROPS = { train: 1, plane: 1, yarn: 1 }; // their last drawing is what they leave behind them
+  function bodies(name) { return API.pieces(name) - (DROPS[name] || 0); }
+  function uri(svg) { return "data:image/svg+xml," + encodeURIComponent(svg); }
+
+  // A still of the trail at real size: the same drawings, laid along a gentle wave that ends at the pointer.
+  var POINTER = '<path d="M0 0V14L3.4 10.8 5.8 16.4 8.2 15.4 5.8 10H10.4Z" fill="#fff" stroke="#2b201b" stroke-width="1.2" stroke-linejoin="round"/>';
+  function wave(x) { return 46 + 13 * Math.sin(x / 40 + 0.55); }
+  function slope(x) { return Math.atan(13 / 40 * Math.cos(x / 40 + 0.55)) * 57.3; }
+  function scene(name, group, dark) {
+    var body = "", n = API.pieces(name), i, x;
+    function add(piece, x, y, rot, scale, op) {
+      var s = API.svg(name, dark, piece), size = /width="([\d.]+)" height="([\d.]+)"/.exec(s);
+      body += '<g opacity="' + (op === undefined ? 1 : op) + '" transform="translate(' + x + " " + y + ") rotate(" + (rot || 0) + ") scale(" + (scale || 1) + ')">' + s.replace("<svg ", '<svg x="' + -size[1] / 2 + '" y="' + -size[2] / 2 + '" ') + "</g>";
+    }
+    if (name === "kitten") { add(0, 40, 48); add(1, 100, 48); add(2, 170, 47); add(3, 236, 46); }
+    else if (name === "ribbon") add(0, 242, 54);
+    else if (group === "follow") {
+      var riders = bodies(name), step = name === "plane" ? 13 : name === "yarn" ? 15 : 40;
+      for (x = 246 - riders * 31 - (riders > 1 ? 6 : 0); n > riders && riders === 1 && x > 14; x -= step) add(n - 1, x + 12, wave(x + 12) + (name === "yarn" ? 11 : 0), slope(x + 12), 1, Math.min(1, x / 130));
+      if (name === "train") { add(3, 212, 20, 0, 0.7); add(3, 172, 14, 0, 0.9, 0.85); add(3, 128, 20, 0, 1.1, 0.5); }
+      for (i = riders - 1; i >= 0; i--) { x = 246 - i * 31; add(i, x, wave(x), slope(x)); }
+    }
+    else if (group === "print") for (i = 0; i < (name === "hops" ? 6 : 11); i++) { x = 22 + i * (name === "hops" ? 46 : 23); var a = slope(x) / 57.3, side = name === "hops" ? 0 : i % 2 ? 7 : -7; add(0, x - Math.sin(a) * side, wave(x) + Math.cos(a) * side, slope(x) + 90, 1, Math.min(1, 0.15 + x / 150)); }
+    else if (group === "drift") for (i = 0; i < 8; i++) { x = 24 + i * 32; var up = name === "petals" || name === "leaves" ? 1 : -1; add(i, x, wave(x) + up * (7 - i) * 3.2 * (i % 2 ? 1 : 0.4), name === "bubbles" ? 0 : [-20, 14, -8, 24, -14, 10, -24, 6][i] * (name === "petals" ? 5 : 1), [0.8, 1, 0.7, 0.95, 1.05, 0.75, 1, 0.9][i], Math.min(1, 0.35 + i / 6)); }
+    else for (i = 0; i < 14; i++) { x = 40 + i * 17; add(i, x, wave(x) + (i % 2 ? 8 : -8), name === "pixel" ? 0 : (i * 47) % 60 - 30, 0.55 + i / 30, Math.min(1, 0.3 + i / 14)); }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96">' + body + '<g transform="translate(276 ' + (name === "ribbon" ? 14 : 44) + ')">' + POINTER + "</g></svg>";
+  }
+
+  var wearImg = el("img", { alt: "", width: 40, height: 40 }), wearName = document.getElementById("wear-name");
+  document.getElementById("wear").prepend(wearImg);
+  var cards = [], cur = null;
+
+  function look() { // pictures that follow this page's own light or dark
+    wearImg.setAttribute("src", uri(API.svg(cur, isDark(), 0)));
+    cards.forEach(function (c) { c.big.forEach(function (im, i) { im.setAttribute("src", uri(API.svg(c.name, isDark(), i))); }); });
+  }
+  function wear(name) {
+    if (cur === name) return;
+    cur = name; root.dataset.trail = name;
+    API.destroy(); API.start(); // the trail reads data-trail when it starts
+    cards.forEach(function (c) { c.node.classList.toggle("is-worn", c.name === name); });
+    wearImg.setAttribute("src", uri(API.svg(name, isDark(), 0))); wearName.textContent = name;
+  }
+
+  function copyText(text, done) {
+    function fallback() {
+      var ta = el("textarea", { value: text }); ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
+  }
+
+  function card(name, group, brief) {
+    var attrs = '<html data-trail="' + name + '">', big = [], i;
+    for (i = 0; i < bodies(name); i++) big.push(el("img", { alt: "" }));
+    function sw(dark) { var im = el("img", { alt: name + " trail on a " + (dark ? "dark" : "light") + " page" }); im.setAttribute("src", uri(scene(name, group, dark))); return el("div", { className: "sw " + (dark ? "dark" : "light") }, im, el("span", { className: "tag", textContent: dark ? "dark page" : "light page" })); }
+    var stage = el("div", { className: "big" }); big.forEach(function (im) { stage.append(im); });
+    var btn = el("button", { type: "button", className: "copy", textContent: "Copy", title: "Copy the attribute" });
+    var node = el("article", { className: "card", tabIndex: 0 },
+      el("h3", {}, el("span", { textContent: name }), el("span", { className: "badge", textContent: "Wearing" })),
+      el("p", { className: "brief2", textContent: brief }), stage, sw(false), sw(true),
+      el("div", { className: "attr" }, el("code", { textContent: attrs }), btn));
+    node.setAttribute("aria-label", name + " trail"); node.setAttribute("data-name", name);
+    node.addEventListener("pointerenter", function () { wear(name); });
+    node.addEventListener("focusin", function () { wear(name); });
+    btn.addEventListener("click", function () {
+      copyText(attrs, function (ok) {
+        btn.textContent = ok ? "Copied" : "Press Ctrl+C";
+        document.getElementById("live").textContent = ok ? "Copied the attribute for " + name : "";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+      });
+    });
+    cards.push({ name: name, node: node, big: big });
+    return node;
+  }
+
+  var left = API.variants.slice();
+  GROUPS.forEach(function (g) {
+    var grid = el("div", { className: "cards" });
+    Object.keys(g.of).forEach(function (n) { if (left.indexOf(n) < 0) return; left.splice(left.indexOf(n), 1); grid.append(card(n, g.id, g.of[n])); });
+    chips.append(el("li", {}, el("a", { href: "#" + g.id, textContent: g.name })));
+    out.append(el("section", { className: "fam", id: g.id }, el("h2", { textContent: g.name }), el("p", { className: "brief", textContent: g.brief }), grid));
+  });
+  if (left.length) { // a trail added to sparkle_trail.js but not described here still gets a card
+    var more = el("div", { className: "cards" }); left.forEach(function (n) { more.append(card(n, "dust", "")); });
+    out.append(el("section", { className: "fam", id: "more" }, el("h2", { textContent: "More" }), more));
+  }
+
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next); // the trail reads this each time it wakes
+    try { localStorage.setItem("stp:theme", next); } catch (e) {}
+    syncToggle(); look();
+  });
+
+  wear(root.dataset.trail); look();
+  var why = !matchMedia("(pointer: fine)").matches ? "This device has no mouse pointer, so the live trail is off. Every trail is still drawn below."
+    : matchMedia("(prefers-reduced-motion: reduce)").matches ? "Your system asks for reduced motion, so the live trail is off. Every trail is still drawn below." : "";
+  if (why) { var h = document.getElementById("hint"); h.hidden = false; h.textContent = why; }
+})();
+</script>
+</body>
+</html>

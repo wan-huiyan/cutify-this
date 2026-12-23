@@ -17,7 +17,8 @@
   p.sub { margin:0 0 20px; color:var(--mute); }
   .pick { display:flex; flex-wrap:wrap; gap:12px 24px; margin-bottom:20px; }
   .pick label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--mute); }
-  .pick input { color:var(--fg); font-size:13px; }
+  .pick input, .pick select { font:inherit; color:var(--fg); font-size:13px; }
+  .pick select { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:2px 6px; }
   .strip { background:var(--card); border:1px solid var(--line); border-radius:12px;
            padding:14px 16px; margin-bottom:12px; }
   .strip h2 { font-size:13px; font-weight:600; margin:0 0 10px; display:flex; gap:8px; align-items:baseline; }
@@ -37,15 +38,17 @@
 <body>
 <main>
   <h1>Favicon at real tab size</h1>
-  <p class="sub">The icon at 16 px in a tab, plus 32 and 64 px enlargements, against the four Chrome tab colours.
-    URL form: <code>preview.html?src=icon.svg&amp;dark=icon_dark.svg</code> (paths relative to this page, or absolute).</p>
+  <p class="sub">Choose a file to see it at 16, 32 and 64 px on the four Chrome tab colours.</p>
   <div class="pick">
     <label>Light file <input type="file" id="lf" accept=".svg,image/svg+xml"></label>
+    <label>Or a buddy <select id="buddy"><option value="">none</option></select></label>
     <label>Dark file (optional) <input type="file" id="df" accept=".svg,image/svg+xml"></label>
   </div>
   <div id="out"></div>
   <p class="note" id="msg"></p>
+  <p class="note">By URL: <code>preview.html?src=icon.svg&amp;dark=icon_dark.svg</code>, paths relative to this page or absolute.</p>
 </main>
+<script src="buddy_icons.js"></script>
 <script>
 const TABS = [
   ["Light active",   "#f0eee9", "#1f1f1f", "light"],
@@ -54,7 +57,7 @@ const TABS = [
   ["Dark inactive",  "#2f3033", "#bdc1c6", "dark"],
 ];
 const q = new URLSearchParams(location.search);
-const state = { light: q.get("src") || "pixel_mochi_cat.svg", dark: q.get("dark") || "" };
+const state = { light: q.get("src") || "buddy_cat.svg", dark: q.get("dark") || "" };
 const names = { light: state.light, dark: state.dark };
 const out = document.getElementById("out"), msg = document.getElementById("msg");
 
@@ -106,6 +109,11 @@ function pick(id, key) {
   });
 }
 pick("lf", "light"); pick("df", "dark");
+const sel = document.getElementById("buddy");
+for (const n of Object.keys(window.CutifyTabBuddies)) sel.append(new Option(n, `buddy_${n}.svg`));
+sel.value = state.light; if (sel.selectedIndex < 0) sel.value = "";
+sel.addEventListener("change", () => { if (sel.value) { state.light = names.light = sel.value; state.dark = names.dark = ""; document.getElementById("lf").value = document.getElementById("df").value = ""; msg.textContent = ""; render(); } });
+document.getElementById("lf").addEventListener("change", () => { sel.value = ""; });
 render();
 </script>
 </body>

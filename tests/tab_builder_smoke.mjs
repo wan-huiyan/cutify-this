@@ -74,6 +74,24 @@ try {
     palettes: Object.fromEntries(window.builder.styles.map(s => [s, window.builder.palettes(s)])) }));
   report(subjects.length >= 6 && styles.length >= 6, 'at least 6 subjects and 6 styles', `${subjects.length} subjects, ${styles.length} styles`);
 
+  // 0. the buddy style is the default: 40 characters that match their files, one sentence before the controls, a sleeping twin on request
+  const bd = await page.evaluate(() => ({ names: window.builder.buddies, light: window.builder.current.light, checked: document.querySelector('input[name=style]:checked').value,
+    radios: document.querySelectorAll('input[name=buddy]').length, before: [...document.querySelectorAll('main > *')].slice(0, 2).map(e => e.innerText).join(' ').split(/\s+/).length,
+    order: document.querySelector('main').children[2].className, exits: window.builder.buddies.filter(b => window.builder.render({ style: 'buddy', buddy: b }).check.exit !== 0) }));
+  const file = f => fs.readFileSync(path.join(ROOT, SKILL, 'examples', f), 'utf8');
+  report(bd.names.length === 40 && bd.radios === 40 && bd.checked === 'buddy' && bd.light === file('buddy_cat.svg'), 'opens on the buddy style with 40 characters, showing buddy_cat.svg', `${bd.names.length} buddies, ${bd.radios} radios, style ${bd.checked}`);
+  report(bd.exits.length === 0, 'every buddy passes the JS check (exit 0)', bd.exits.join(', '));
+  report(bd.before <= 15 && bd.order === 'app', 'a title and one short sentence come before the controls', `${bd.before} words`);
+  await page.click('label.opt:has(input[name=buddy][value=fox])');
+  await page.click('label[for=twin]');
+  const tw = await page.evaluate(() => ({ light: window.builder.current.light, asleep: window.builder.current.asleep, dl: !!document.querySelector('#download-asleep'),
+    html: document.querySelector('#files .file:last-child pre').textContent, fav: document.getElementById('fav').getAttribute('href') }));
+  report(tw.light === file('buddy_fox.svg') && tw.asleep === file('moods/buddy_fox_sleep.svg') && tw.dl && /data-mood-sleep="\/favicon-asleep\.svg/.test(tw.html) && tw.fav === 'data:image/svg+xml,' + encodeURIComponent(tw.light),
+    'picking the fox and its sleeping twin offers both files and the mood markup');
+  await page.click('label.opt:has(input[name=style][value=kawaii])');
+  const back = await page.evaluate(() => ({ subj: document.querySelectorAll('input[name=subject]').length, bud: document.querySelectorAll('input[name=buddy]').length, focus: document.activeElement.value, twin: window.builder.current.asleep || null }));
+  report(back.subj === 6 && back.bud === 0 && back.focus === 'kawaii' && back.twin === null, 'switching to a pixel style swaps the characters and keeps the focus on the style', JSON.stringify(back));
+
   // 1. every subject x style x preset palette (1-bit with and without its dark pair): valid SVG, pixels = grid
   const combos = [];
   for (const style of styles) for (const palette of (palettes[style].length ? palettes[style] : [undefined])) for (const subject of subjects) {

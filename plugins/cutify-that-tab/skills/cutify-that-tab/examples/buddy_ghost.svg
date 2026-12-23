@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.55 5.6 56.9 56.9" stroke-linejoin="round" stroke-linecap="round">
+<!-- ghost, buddy style (cutify-that-tab, made by scripts/make-buddy-icons.mjs) -->
+<g data-role="edge" stroke="#ffffff"><path d="M12 34C12 19 20 11 32 11S52 19 52 34V54Q52 58.5 48.5 56L44 52.5 39 56.5Q37.5 57.8 36 56.5L32 52.5 28 56.5Q26.5 57.8 25 56.5L20 52.5 15.5 56Q12 58.5 12 54Z" fill="#ffffff" stroke-width="9.5"/></g>
+<g data-role="art"><path fill="#f6f2ff" stroke="#2b201b" stroke-width="4.1" d="M12 34C12 19 20 11 32 11S52 19 52 34V54Q52 58.5 48.5 56L44 52.5 39 56.5Q37.5 57.8 36 56.5L32 52.5 28 56.5Q26.5 57.8 25 56.5L20 52.5 15.5 56Q12 58.5 12 54Z"/><ellipse cx="17" cy="38.32" rx="3.38" ry="2.31" fill="#f2797c" opacity=".6"/><ellipse cx="47" cy="38.32" rx="3.38" ry="2.31" fill="#f2797c" opacity=".6"/><ellipse cx="24.89" cy="32.27" rx="3.91" ry="5.51" fill="#2b201b"/><circle cx="26.13" cy="30.14" r="1.35" fill="#fff"/><ellipse cx="39.11" cy="32.27" rx="3.91" ry="5.51" fill="#2b201b"/><circle cx="40.36" cy="30.14" r="1.35" fill="#fff"/><path d="M28.27 39.03Q32 44.36 35.73 39.03" fill="none" stroke="#2b201b" stroke-width="2.85"/></g>
+</svg>

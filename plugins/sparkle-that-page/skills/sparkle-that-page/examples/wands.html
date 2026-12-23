@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every wand — sparkle-that-page</title>
-<meta name="description" content="Every fairy-wand cursor in sparkle-that-page: 11 families, 3 palettes each, on light and dark pages, plain and glowing. Hover one to wear it.">
+<meta name="description" content="Every fairy-wand cursor in sparkle-that-page: 23 families, 3 palettes each, on light and dark pages, plain and as they look over a link. Hover one to wear it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
 <!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html -->
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
@@ -33,7 +33,7 @@
   .top-in { max-width:1080px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:12px; }
   .wear { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
   .wear img { width:40px; height:40px; flex:none; }
-  .wear .k { display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); line-height:1.2; }
+  .wear .k { display:block; font-size:12px; color:var(--mute); line-height:1.2; }
   .wear b { display:block; font-size:15px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .toggle { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:6px 12px 6px 8px; border-radius:999px;
             border:1px solid var(--line); background:var(--chip); color:var(--fg); font:inherit; font-size:13px; font-weight:600; }
@@ -102,8 +102,8 @@
 <main>
   <a class="back" href="./demo.html">← back to the live demo</a>
   <h1>Every wand</h1>
-  <p class="sub">11 families, 3 palettes each. Hover a card, or tab to it, and that wand becomes your cursor on this page. Every picture is drawn by the same <code>SparkleThatPage.fairyCursor.svg()</code> the cursor uses.</p>
-  <p class="sub">In each pair the left wand is the plain cursor and the right is its brighter twin, shown over links and buttons (try the toggle above).</p>
+  <p class="sub">23 families, 3 palettes each. Hover a card, or tab to it, and that wand becomes your cursor on this page. Every picture is drawn by the same <code>SparkleThatPage.fairyCursor.svg()</code> the cursor uses.</p>
+  <p class="sub">In each pair the left wand is the plain cursor and the right is its twin, shown over links and buttons (try the toggle above). The first 11 twins glow. The other 12 do something: the pencil scribbles, the ice pop gets bitten, the net catches a butterfly.</p>
   <p class="hint" id="hint" hidden></p>
   <ul class="chips" id="chips" aria-label="Jump to a family"></ul>
   <div id="out"></div>
@@ -119,7 +119,7 @@
   var out = document.getElementById("out"), chips = document.getElementById("chips");
   var BRIEF = {
     star: "The classic: a plump five-point star on a slim rod.",
-    magical: "A magical-girl wand: a gold crescent cradling a heart gem, small wings, gold bands.",
+    magical: "A crescent cradling a heart gem, on a banded rod.",
     wizard: "A gnarled staff whose top hooks over a glowing orb, with one leaf.",
     garden: "A wooden rod wound with leaf-green bands, leaves and a five-petal flower.",
     cosmic: "A silver rod and a long-rayed north star inside a tilted planet ring.",
@@ -128,7 +128,19 @@
     moon: "A sleepy crescent moon holding a little star in its curve.",
     ocean: "A ribbed scallop shell fanned out behind a pearl.",
     lollipop: "A white stick, a swirled lollipop disc and a bow.",
-    pixel: "8-bit: a pixel star on a stepped rod, with a dithered halo when glowing."
+    pixel: "8-bit: a pixel star on a stepped rod, with a one-cell halo when glowing.",
+    paw: "A cat's arm with a pale sock and toe beans. Over a link it spreads its toes and swats.",
+    pencil: "A stubby pencil that clicks with its lead. Over a link it scribbles.",
+    paintbrush: "A round brush loaded with paint. Over a link it drips and splashes.",
+    net: "A butterfly net. Over a link there is a butterfly in it.",
+    bubble: "A bubble wand with cat ears on its ring. Over a link it blows more bubbles.",
+    dango: "Three rice dumplings on a skewer, the top one smiling. Over a link they are dipped in sauce.",
+    dumpling: "A pleated dumpling held in a pair of chopsticks. Over a link it steams and tips over.",
+    fishing: "A bent rod with a small fish on the line. Over a link the fish flips and splashes.",
+    mushroom: "A toadstool held by its stalk. Over a link a little one pops up beside it.",
+    icepop: "An ice pop with a dipped top. Over a link somebody has taken a bite.",
+    dandelion: "A dandelion clock on a green stem. Over a link four tufts blow away.",
+    honey: "A honey dipper, dripping. Over a link the drip runs longer and a bee turns up."
   };
   function el(tag, props) {
     var e = document.createElement(tag), i;
@@ -191,13 +203,13 @@
     chips.append(el("li", {}, el("a", { href: "#" + id, textContent: f })));
     API.palettes[f].forEach(function (p) {
       var attrs = '<html data-wand="' + f + '" data-wand-palette="' + p + '">', dark = isDark();
-      var stage = [pic(f, p, dark, false, f + " " + p + " wand on this page, plain, 2×", "page"), pic(f, p, dark, true, f + " " + p + " wand on this page, glowing, 2×", "page")];
+      var stage = [pic(f, p, dark, false, f + " " + p + " wand on this page, plain, 2×", "page"), pic(f, p, dark, true, f + " " + p + " wand on this page, over a link, 2×", "page")];
       var node = el("article", { className: "card", tabIndex: 0 },
         el("h3", {}, el("span", { textContent: p }), el("span", { className: "fam-name mono", textContent: f }), el("span", { className: "badge", textContent: "Wearing" })),
         el("div", { className: "stage" }, stage[0], stage[1], el("span", { className: "tag", textContent: "on this page, 2×" })),
         el("div", { className: "sw-row" },
-          el("div", { className: "sw light" }, pic(f, p, false, false, f + " " + p + " wand on a light page, plain"), pic(f, p, false, true, f + " " + p + " wand on a light page, glowing"), el("span", { className: "tag", textContent: "light page" })),
-          el("div", { className: "sw dark" }, pic(f, p, true, false, f + " " + p + " wand on a dark page, plain"), pic(f, p, true, true, f + " " + p + " wand on a dark page, glowing"), el("span", { className: "tag", textContent: "dark page" }))),
+          el("div", { className: "sw light" }, pic(f, p, false, false, f + " " + p + " wand on a light page, plain"), pic(f, p, false, true, f + " " + p + " wand on a light page, over a link"), el("span", { className: "tag", textContent: "light page" })),
+          el("div", { className: "sw dark" }, pic(f, p, true, false, f + " " + p + " wand on a dark page, plain"), pic(f, p, true, true, f + " " + p + " wand on a dark page, over a link"), el("span", { className: "tag", textContent: "dark page" }))),
         el("div", { className: "attr" }, el("code", { textContent: attrs }), el("button", { type: "button", className: "copy", textContent: "Copy", title: "Copy the attributes" })));
       node.setAttribute("aria-label", f + " wand, " + p + " palette");
       node.setAttribute("data-family", f); node.setAttribute("data-palette", p);

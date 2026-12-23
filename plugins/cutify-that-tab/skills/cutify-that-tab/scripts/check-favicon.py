@@ -20,9 +20,16 @@ Per SVG, each check prints PASS / FAIL / WARN / UNCHECKED (or n/a) plus a reason
             (last painter wins). Gradient: mean over its stops. If the body
             cannot be worked out (paths, circles, text, opacity, named colours)
             this is UNCHECKED, never PASS.
+            Outlined sticker (buddy style): the better of the two outline
+            colours counts on each tab, because one ring is enough to see it.
             Light tabs below threshold = FAIL. Dark tabs: with --dark the dark
             file is tested against the dark tabs (FAIL); without it, a light
             file below threshold on a dark tab = WARN (add a two-file pair).
+  outline   only for a file with <g data-role="edge"> before <g data-role="art">
+            (buddy style). The label is not trusted: every edge shape must be
+            one stroke colour and have a twin in the art, same shape, with a
+            narrower stroke in one ink colour; else UNCHECKED. Ink under
+            0.75 px or edge under 0.5 px at 16 px = FAIL (too thin to see).
   html      --html PAGE: lists <link rel=icon> hrefs. With --replacing, an SVG
             icon href without a ?v= query = FAIL (SKILL.md Step 3b).
 
@@ -238,6 +245,66 @@ def find_tile(shapes, vb):
     if None in (w, h, rx, ry) or not (rx > 0 or ry > 0): return None
     return s if w * h >= 0.5 * vb[2] * vb[3] else None
 
+GEOMETRY = ("d", "points", "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "x1", "y1", "x2", "y2")
+MIN_INK, MIN_EDGE = 0.75, 0.5     # px at 16 px
+
+def shrink(chain):
+    """How much a chain of transforms thins a line, in its thinnest direction; None = a transform it cannot read."""
+    k = 1.0
+    for t in chain:
+        if re.sub(r"(\w+)\s*\([^)]*\)[\s,]*", "", t): return None
+        for name, args in re.findall(r"(\w+)\s*\(([^)]*)\)", t):
+            try: v = [float(x) for x in re.split(r"[\s,]+", args.strip())]
+            except ValueError: return None
+            if name in ("translate", "rotate"): continue
+            if name == "scale" and len(v) in (1, 2): k *= min(abs(x) for x in v)
+            elif name == "matrix" and len(v) == 6:
+                a, b, c, d = v[:4]; s = a * a + b * b + c * c + d * d
+                k *= math.sqrt(max(0.0, (s - math.sqrt(max(0.0, s * s - 4 * (a * d - b * c) ** 2))) / 2))
+            else: return None
+    return k
+
+def find_outline(svg, vb):
+    """Outlined sticker -> None (no edge group) | {'why': str} | {'edge': hex, 'ink': hex, 'ink_px': f, 'edge_px': f}."""
+    groups = {}
+    for el in svg.root.iter():
+        role = el.get("data-role")
+        if role in ("edge", "art"): groups.setdefault(role, []).append(el)
+    if "edge" not in groups: return None
+    order = list(svg.root)
+    if len(groups["edge"]) != 1 or len(groups.get("art", [])) != 1: return {"why": "needs one edge group and one art group"}
+    edge, art = groups["edge"][0], groups["art"][0]
+    if edge not in order or art not in order or order.index(edge) > order.index(art): return {"why": "the edge group must sit in the root, before the art group"}
+    if edge.get("transform") or art.get("transform"): return {"why": "a transform on the edge or art group"}
+    def strokes(group):
+        out = []
+        for el in group.iter():
+            if local(el.tag) not in SHAPES: continue
+            chain, up = [], el
+            while up is not group: chain.append((up.get("transform") or "").strip()); up = svg.parent[up]
+            key = (local(el.tag), tuple((el.get(k) or "").strip() for k in GEOMETRY), tuple(c for c in chain if c))
+            col, w = hex_norm(svg.prop(el, "stroke") or ""), svg.prop(el, "stroke-width")
+            try: w = float(w) if w is not None else 1.0
+            except ValueError: w = None
+            out.append((key, col, w, svg.fill(el), svg.alpha(el)))
+        return out
+    rings = strokes(edge)
+    if not rings: return {"why": "the edge group is empty"}
+    if any(c is None or w is None or a or f not in (("none",), ("colors", (c,))) for _, c, w, f, a in rings) or len({c for _, c, _, _, _ in rings}) != 1:
+        return {"why": "the edge group is not one flat colour"}
+    widest = {}
+    for key, col, w, _, a in strokes(art):
+        if col and w is not None and not a and (key not in widest or w > widest[key][1]): widest[key] = (col, w)
+    inks, ink_px, edge_px = set(), [], []
+    for key, _, w, _, _ in rings:
+        if key not in widest: return {"why": "an edge shape has no outlined twin in the art"}
+        col, wi = widest[key]
+        k = shrink(key[2])
+        if k is None: return {"why": "a transform it cannot measure on the outline"}
+        inks.add(col); ink_px.append(k * wi * 16 / max(vb[2:])); edge_px.append(k * (w - wi) / 2 * 16 / max(vb[2:]))
+    if len(inks) != 1: return {"why": "the outline is not one ink colour"}
+    return {"edge": rings[0][1], "ink": inks.pop(), "ink_px": min(ink_px), "edge_px": min(edge_px)}
+
 # ---------------------------------------------------------------------- checks
 class Report:
     def __init__(self): self.rows = []     # (file, key, status, message)
@@ -325,6 +392,15 @@ def check_svg(rep, path, label, role):
         elif ring1: rep.add(f, "margin", "WARN", "paint in row/col 1 or 14 (%d cells, first at row %d col %d); skill rule is >= 2 cells clear" % (len(ring1), *ring1[0]))
         else: rep.add(f, "margin", "PASS", "free-floating; nothing in rows/cols 0, 1, 14, 15")
 
+    # --- outline (buddy style)
+    ring = find_outline(svg, vb)
+    if ring is not None:
+        if "why" in ring: rep.add(f, "outline", "UNCHECKED", ring["why"])
+        else:
+            txt = "ink %s at least %.2f px, edge %s at least %.2f px, at 16 px" % (ring["ink"], ring["ink_px"], ring["edge"], ring["edge_px"])
+            ok = ring["ink_px"] >= MIN_INK and ring["edge_px"] >= MIN_EDGE
+            rep.add(f, "outline", "PASS" if ok else "FAIL", txt if ok else "%s; needs %.2f and %.2f" % (txt, MIN_INK, MIN_EDGE))
+
     # --- contrast
     body, how = None, ""
     if tile is not None:
@@ -351,10 +427,15 @@ def check_svg(rep, path, label, role):
     if role == "light":   # no dark pair supplied: dark tabs are a WARN, not a FAIL
         tabsets.append(("contrast-dark", TABS_DARK))
     for key, tabs in tabsets:
-        if body is None: rep.add(f, key, "UNCHECKED", how); continue
-        rows = contrast_line(body, tabs)
+        if ring is not None and "why" not in ring:
+            rows = [max(pair, key=lambda q: q[1]) for pair in zip(contrast_line((ring["edge"],), tabs), contrast_line((ring["ink"],), tabs))]
+            named = "outline %s / %s (the better one per tab)" % (ring["edge"], ring["ink"])
+        elif body is None: rep.add(f, key, "UNCHECKED", how); continue
+        else:
+            rows = contrast_line(body, tabs)
+            named = "body %s (%s)" % (fmt_cols(body), how)
         low = [r for r in rows if r[1] < THRESHOLD]
-        txt = "body %s (%s) vs %s" % (fmt_cols(body), how, describe(rows))
+        txt = "%s vs %s" % (named, describe(rows))
         if not low: rep.add(f, key, "PASS", "%s; all >= %.1f" % (txt, THRESHOLD))
         elif key == "contrast-dark" and role == "light":
             rep.add(f, key, "WARN", "%s; below %.1f on a dark tab: add a dark pair (two-file <link media>)" % (txt, THRESHOLD))
@@ -429,6 +510,12 @@ def self_test(fx):
         ("dark body, no dark pair: warns", ["good_silhouette.svg"], None, None, False, 0, {"contrast-light": "PASS", "contrast-dark": "WARN"}),
         ("silhouette + dark pair passes", ["good_silhouette.svg"], "good_silhouette_dark.svg", None, False, 0, {"contrast-light": "PASS", "dark:contrast-dark": "PASS"}),
         ("dark file with a dark body fails", ["good_silhouette.svg"], "good_silhouette.svg", None, False, 1, {"dark:contrast-dark": "FAIL"}),
+        ("outlined sticker passes on all four tabs", ["good_outline.svg"], None, None, False, 0, {"outline": "PASS", "contrast-light": "PASS", "contrast-dark": "PASS"}),
+        ("outline too thin fails",       ["bad_outline_thin.svg"], None, None, False, 1, {"outline": "FAIL"}),
+        ("outline scaled down too thin fails", ["bad_outline_scaled.svg"], None, None, False, 1, {"outline": "FAIL"}),
+        ("outline with a skew is UNCHECKED", ["outline_skewed.svg"], None, None, False, 3, {"outline": "UNCHECKED"}),
+        ("pale edge and pale ink fail",  ["bad_outline_pale.svg"], None, None, False, 1, {"outline": "PASS", "contrast-light": "FAIL"}),
+        ("edge without a twin is UNCHECKED", ["outline_no_twin.svg"], None, None, False, 3, {"outline": "UNCHECKED", "contrast-light": "UNCHECKED"}),
         ("html without ?v= fails",       ["good_pixel.svg"], None, "page_no_version.html", True, 1, {"html": "FAIL"}),
         ("html with ?v= passes",         ["good_pixel.svg"], None, "page_versioned.html", True, 0, {"html": "PASS"}),
         ("html without --replacing only lists", ["good_pixel.svg"], None, "page_no_version.html", False, 0, {"html": "INFO"}),

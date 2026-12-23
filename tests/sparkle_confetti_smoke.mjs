@@ -1,5 +1,5 @@
 // Headless-browser smoke test for the sparkle-that-page click confetti (click_confetti.js) and its gallery: every
-// family x palette x light/dark draws as paths (never a font character), the four motions move pieces the way they
+// family x palette x light/dark draws as paths (never a font character), the seven motions move pieces the way they
 // say, burst() with options fires that family without touching the page's attributes, light/dark follows the PAGE and
 // repaints pieces already in the air, reduced motion draws exactly one still shape that fades, the frame loop stops when
 // the pieces are gone, a strict style-src 'self' page still works, and the old names / API keep working.
@@ -67,6 +67,11 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const ORIGIN = `http://127.0.0.1:${server.address().port}`;
 
+// the catalogue, written out: a family or motion that is lost, renamed or added without a test line fails
+const WANT = ['heart', 'star', 'confetti', 'paper', 'ribbon', 'sprinkles', 'petal', 'leaf', 'snow', 'bubble', 'note', 'paw', 'pixel',
+  'cookie', 'strawberry', 'cherry', 'mushroom', 'bonbon', 'fish', 'letter', 'crown', 'plane', 'tulip', 'cloud', 'ladybird', 'duck', 'butterfly'];
+const MOTIONS = ['burst', 'fountain', 'rain', 'pop', 'parachute', 'swirl', 'cannons'];
+const WORD = { 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine' };
 let failed = 0, browser;
 const report = (ok, name, detail = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && detail ? '  (' + detail + ')' : ''}`); };
 const check = async (name, fn) => { try { const [ok, detail] = await fn(); report(ok, name, detail); } catch (e) { report(false, name, 'threw: ' + String(e.message || e).slice(0, 160)); } };
@@ -88,6 +93,9 @@ const GRAB = `(g => { const c = document.querySelector('canvas.stp-confetti'); i
       for (const k in g.groups) if (g.groups[k].some(q => Math.abs(q[0] - d[i]) <= 8 && Math.abs(q[1] - d[i + 1]) <= 8 && Math.abs(q[2] - d[i + 2]) <= 8)) r.groups[k]++; } }
   return r; })`;
 const grab = (page, o = {}) => page.evaluate(`${GRAB}(${JSON.stringify(o)})`);
+// fires a burst and grabs the canvas at the given ms after it, timed inside the page, so a slow machine does not shift the samples
+const grabAt = (page, opts, at) => page.evaluate(`(async () => { const g = ${GRAB}, out = [], t0 = performance.now(); SparkleThatPage.clickConfetti.burst(400, 300, ${JSON.stringify(opts)});
+  for (const ms of ${JSON.stringify(at)}) { while (performance.now() - t0 < ms) await new Promise(r => setTimeout(r, 5)); out.push(g({})); } return out; })()`);
 
 try {
   const open = async (file, opts = {}) => {
@@ -118,8 +126,20 @@ try {
     const same = []; for (const f of C.families) for (const p of C.palettes[f]) if (C.colors(f, p, true).join() === C.colors(f, p, false).join()) same.push(f + '/' + p);
     return { fams: C.families.length, few, n, bad: bad.slice(0, 6), same };
   });
-  report(cat.fams >= 12 && cat.few.length === 0, 'confetti: at least 12 families, each with at least 3 palettes', JSON.stringify(cat));
-  report(cat.n >= 12 * 3 * 2 * 4 && cat.bad.length === 0, `confetti: every family x palette x light/dark x variant (${cat.n}) draws a visible shape`, cat.bad.join('; '));
+  const names = await C(page, C => ({ f: C.families, m: C.motions, p: C.families.map(f => C.palettes[f].length) }));
+  report(names.f.join() === WANT.join() && names.p.every(n => n === 3) && cat.few.length === 0, `confetti: exactly the ${WANT.length} families in the list, each with 3 palettes`, JSON.stringify(names));
+  report(names.m.join() === MOTIONS.join(), `confetti: exactly the ${MOTIONS.length} motions in the list`, names.m.join());
+  // different in shape, not only colour: no two families share (nearly) the same silhouette at 12 px
+  const twins = await C(page, C => {
+    const masks = {}, out = [];
+    for (const f of C.families) { const c = document.createElement('canvas'); c.width = c.height = 60; const g = c.getContext('2d', { willReadFrequently: true });
+      if (f === 'confetti') continue;  // a mix of paper, dot, triangle and star by design
+      C.draw(g, f, C.palettes[f][0], false, 30, 30, 12, 0); const d = g.getImageData(0, 0, 60, 60).data; masks[f] = []; for (let j = 3; j < d.length; j += 4) masks[f].push(d[j] > 128); }
+    const k = Object.keys(masks);
+    for (let a = 0; a < k.length; a++) for (let b = a + 1; b < k.length; b++) { let and = 0, or = 0; masks[k[a]].forEach((v, i) => { const w = masks[k[b]][i]; and += v && w; or += v || w; }); if (and / or > 0.9) out.push(`${k[a]}/${k[b]} ${(and / or).toFixed(2)}`); }
+    return out; });
+  report(twins.length === 0, 'confetti: no two families have the same silhouette (overlap of the drawn shapes stays under 90 %)', twins.join(', '));
+  report(cat.n === WANT.length * 3 * 2 * 4 && cat.bad.length === 0, `confetti: every family x palette x light/dark x variant (${cat.n}) draws a visible shape`, cat.bad.join('; '));
   report(cat.same.length === 0, 'confetti: every palette has a dark-page version that differs from its light-page version', cat.same.join(', '));
   const oldNames = await page.evaluate(() => ['heart', 'star', 'confetti', 'petal', 'pixel'].filter(f => !SparkleThatPage.clickConfetti.families.includes(f)));
   report(oldNames.length === 0, 'confetti: the old family names (heart, star, confetti, petal, pixel) are all still families', oldNames.join());
@@ -211,8 +231,7 @@ try {
   const pop = await grab(page);
   await sleep(1500);
   // a ring: at ~250 ms pixels sit around the click point in (nearly) every direction, which 8 loose pieces cannot do
-  await page.evaluate(() => SparkleThatPage.clickConfetti.burst(400, 300, { family: 'heart', motion: 'pop' })); await sleep(240);
-  const rays = await page.evaluate(() => { const c = document.querySelector('canvas.stp-confetti'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let hit = 0;
+  const rays = await page.evaluate(async () => { SparkleThatPage.clickConfetti.burst(400, 300, { family: 'heart', motion: 'pop' }); await new Promise(r => setTimeout(r, 240)); const c = document.querySelector('canvas.stp-confetti'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let hit = 0;
     for (let k = 0; k < 24; k++) { let ok = 0; for (let r = 6; r <= 34 && !ok; r++) { const x = Math.round(400 + r * Math.cos(k * Math.PI / 12)), y = Math.round(300 + r * Math.sin(k * Math.PI / 12)); if (d[(y * c.width + x) * 4 + 3]) ok = 1; } hit += ok; } return hit; });
   await sleep(1200);
   report(rays >= 22, 'confetti pop: draws a ring - pixels surround the click point in (nearly) every direction', `${rays} of 24 directions`);
@@ -224,9 +243,43 @@ try {
   report(rp === null || (rp.n < 40 && rp.below === 0), 'confetti: data-confetti-motion="rain" on <html> makes a plain click rain', rp && `${rp.n} px, ${rp.below} below row 120`);
   await ctx.close();
 
+  // 6b. the newer motions, each measured on something a plain burst would fail
+  ({ ctx, page } = await open('on.html'));
+  const cols = () => page.evaluate(async () => { SparkleThatPage.clickConfetti.burst(400, 300, { family: 'heart', motion: 'cannons' }); await new Promise(r => setTimeout(r, 170)); const c = document.querySelector('canvas.stp-confetti'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, o = [0, 0, 0]; for (let i = 3; i < d.length; i += 4) if (d[i]) o[Math.min(2, ((i >> 2) % c.width) / c.width * 3 | 0)]++; return o; });
+  const can = await cols();
+  report(can[0] > 60 && can[2] > 60 && can[1] === 0, 'confetti cannons: pieces come in from the left and the right edge together, none from the click point', `left/middle/right third: ${can}`);
+  await sleep(4000);
+  await page.evaluate(() => SparkleThatPage.clickConfetti.burst(400, 300, { family: 'heart', motion: 'parachute' })); await sleep(1300);
+  const pa1 = await grab(page); await sleep(1000); const pa2 = await grab(page);
+  const drop = (pa2.miny + pa2.maxy - pa1.miny - pa1.maxy) / 2;
+  report(pa1.n > 300 && pa2.n > 300 && drop > 15 && drop < 160, 'confetti parachute: still in the air after 2.3 s, coming down slowly (15 to 160 px in a second)', `${pa1.n} -> ${pa2.n} px, dropped ${drop} px`);
+  await sleep(3500);
+  // swirl: seen from the click point the drawing turns: turned back by some clockwise angle, the later frame fits the earlier one best
+  await page.evaluate(() => SparkleThatPage.clickConfetti.burst(400, 300, { family: 'heart', motion: 'swirl' }));
+  const turn = await page.evaluate(async () => {
+    const hist = () => { const c = document.querySelector('canvas.stp-confetti'), d = c.getContext('2d').getImageData(200, 100, 400, 400).data, h = new Array(72).fill(0); for (let i = 3; i < d.length; i += 4) if (d[i] > 60) { const k = i >> 2, a = Math.atan2((k / 400 | 0) - 200, k % 400 - 200); h[Math.floor((a + Math.PI) / (2 * Math.PI) * 72) % 72]++; } const s = Math.hypot(...h) || 1; return h.map(v => v / s); };
+    const f = () => new Promise(r => requestAnimationFrame(r)), out = []; await new Promise(r => setTimeout(r, 250)); let a = hist(), t = performance.now();
+    for (let n = 0; n < 5; n++) { do await f(); while (performance.now() - t < 60); t = performance.now(); const b = hist(); let best = -1, at = 0; for (let s = -10; s <= 10; s++) { let v = 0; for (let i = 0; i < 72; i++) v += a[i] * b[(i + s + 72) % 72]; if (v > best) { best = v; at = s; } } out.push(at); a = b; }
+    return out; });
+  report(turn.filter(v => v > 0).length >= 4, 'confetti swirl: the pieces wind the same way round the click point (clockwise in at least 4 of 5 samples)', `turn per sample, in 5 degree steps: ${turn}`);
+  await sleep(2500);
+  // upright pieces never turn over; read from the transform each piece is drawn with
+  const tilt = await page.evaluate(async () => {
+    const P = CanvasRenderingContext2D.prototype, o = P.rotate, C = SparkleThatPage.clickConfetti, out = {};
+    for (const f of ['strawberry', 'cherry', 'mushroom', 'letter', 'crown', 'tulip', 'cloud', 'duck', 'butterfly', 'cookie']) { let m = 0; P.rotate = function (a) { m = Math.max(m, Math.abs(a)); return o.call(this, a); };
+      for (const mo of C.motions) C.burst(400, 300, { family: f, motion: mo }); await new Promise(r => setTimeout(r, 350)); C.destroy(); C.start(); out[f] = +m.toFixed(2); }
+    P.rotate = o; return out; });
+  const free = tilt.cookie; delete tilt.cookie;
+  report(Object.values(tilt).every(v => v > 0 && v < 0.7) && free > 1, 'confetti: objects with a right way up only rock (under 40 degrees) in every motion, while a cookie tumbles freely', JSON.stringify(tilt) + ' cookie ' + free);
+  // aimed pieces: a fish flying left is mirrored, not belly up
+  const aim = await page.evaluate(async () => { const P = CanvasRenderingContext2D.prototype, o = P.scale; let flips = 0, all = 0; P.scale = function (x, y) { all++; if (x === 1 && y === -1) flips++; return o.call(this, x, y); };
+    SparkleThatPage.clickConfetti.burst(400, 300, { family: 'fish' }); await new Promise(r => setTimeout(r, 300)); P.scale = o; return [flips, all]; });
+  report(aim[0] > 0 && aim[0] < aim[1] * 0.5, 'confetti fish: the ones flying left are mirrored so the belly stays down, the ones flying right are not', aim.join(' of '));
+  await ctx.close();
+
   // 7. the frame loop stops when no pieces are left (every motion), and nothing is left on the canvas
   ({ ctx, page } = await open('on.html'));
-  for (const m of ['burst', 'fountain', 'rain', 'pop']) {
+  for (const m of MOTIONS) {
     await check(`confetti ${m}: the canvas empties and the frame loop stops once the pieces are gone`, async () => {
       await page.evaluate(m => SparkleThatPage.clickConfetti.burst(400, 300, { family: 'bubble', motion: m }), m);
       const t0 = Date.now(); let s, peak = 0, r0 = await page.evaluate(() => window.__spy.raf), still = 0;
@@ -240,8 +293,7 @@ try {
   ({ ctx, page } = await open('on.html', { reducedMotion: 'reduce' }));
   const rm = [];
   for (const fam of await C(page, C => C.families)) {
-    await page.evaluate(f => SparkleThatPage.clickConfetti.burst(400, 300, { family: f }), fam); await sleep(70);
-    const a = await grab(page); await sleep(200); const bb = await grab(page); await sleep(450); const gone = await grab(page);
+    const [a, bb, gone] = await grabAt(page, { family: fam }, [70, 270, 720]);
     const w = a ? a.maxx - a.minx : 0, h = a ? a.maxy - a.miny : 0;
     const still = a && bb && Math.abs((a.minx + a.maxx) / 2 - (bb.minx + bb.maxx) / 2) <= 1 && Math.abs((a.miny + a.maxy) / 2 - (bb.miny + bb.maxy) / 2) <= 1;
     const ok = a && w > 6 && w < 45 && h < 45 && still && bb.alpha < a.alpha * 0.85 && gone.n === 0;
@@ -400,7 +452,9 @@ try {
     ({ ctx, page } = await (async () => { const c = await browser.newContext({ viewport: { width: 1000, height: 900 }, deviceScaleFactor: 1 }); await c.addInitScript(SPY); const p = await c.newPage(); p.__errors = []; p.on('pageerror', e => p.__errors.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.__errors.push(m.text()); });
       await p.goto(`${ORIGIN}/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html`); await p.waitForSelector('.card'); return { ctx: c, page: p }; })());
     const gal = await page.evaluate(() => { const C = SparkleThatPage.clickConfetti; return { cards: document.querySelectorAll('.card').length, want: C.families.reduce((n, f) => n + C.palettes[f].length, 0), motions: document.querySelectorAll('#motions button').length, links: [...document.querySelectorAll('a')].map(a => a.getAttribute('href')), stills: [...document.querySelectorAll('.card canvas')].filter(c => c.width > 0).length }; });
-    report(gal.cards === gal.want && gal.cards >= 36 && gal.motions === 4 && gal.stills === gal.cards * 3, 'confetti gallery: one card per family x palette, with 3 still pictures each and a switch for the 4 motions', JSON.stringify(gal));
+    report(gal.cards === gal.want && gal.cards === WANT.length * 3 && gal.motions === MOTIONS.length && gal.stills === gal.cards * 3, 'confetti gallery: one card per family x palette, with 3 still pictures each and a switch for every motion', JSON.stringify(gal));
+    const words = await page.evaluate(() => ({ brief: [...document.querySelectorAll('.fam .brief')].filter(b => !b.textContent.trim()).length, notes: [...document.querySelectorAll('#motions button')].filter(b => !b.title || b.title === 'undefined').length, text: document.querySelector('.sub').textContent, meta: document.querySelector('meta[name=description]').content }));
+    report(words.brief === 0 && words.notes === 0 && words.text.startsWith(`${WANT.length} families`) && words.meta.includes(`${WANT.length} families`) && words.meta.includes(`${WORD[MOTIONS.length]} motions`) && src.includes(`What falls (${WANT.length} families`), 'confetti gallery: a sentence for every family and motion, and the counts in the page and the file header match the code', JSON.stringify(words));
     report(gal.links.includes('./demo.html') && gal.links.includes('../references/confetti.md'), 'confetti gallery: links to demo.html and references/confetti.md', gal.links.join());
     const attrs0 = await page.evaluate(() => JSON.stringify({ ...document.documentElement.dataset }));
     const card = page.locator('.card:has(button.fire[aria-label*="leaf confetti, autumn"])');
@@ -431,10 +485,10 @@ try {
   if (fs.existsSync(guide)) {
     const md = fs.readFileSync(guide, 'utf8');
     const names = JSON.parse(await (async () => { const { ctx: c, page: p } = await open('on.html'); const r = await p.evaluate(() => JSON.stringify(SparkleThatPage.clickConfetti.families)); await c.close(); return r; })());
-    const missing = names.filter(f => !new RegExp('`' + f + '`').test(md));
+    const missing = names.concat(MOTIONS).filter(f => !new RegExp('^\\| `' + f + '`', 'm').test(md));
     const jsSrc = fs.readFileSync(path.join(SKILL, 'examples/click_confetti.js'), 'utf8') + md + (fs.existsSync(GAL) ? fs.readFileSync(GAL, 'utf8') : '');
     report(!/game ?boy/i.test(jsSrc), 'confetti: no trademarked name (Game Boy) in the effect, its guide or its gallery', (jsSrc.match(/game ?boy/i) || [''])[0]);
-    report(missing.length === 0 && /checked 2026-11-11/.test(md) && /data-confetti-motion/.test(md), 'confetti guide: names every family, the motion attribute, and dates its licence checks', 'missing: ' + missing.join());
+    report(missing.length === 0 && /checked 2026-11-11/.test(md) && /data-confetti-motion/.test(md), 'confetti guide: has a table row for every family and motion, names the motion attribute, and dates its licence checks', 'missing: ' + missing.join());
   } else report(false, 'confetti guide: references/confetti.md exists');
 } catch (e) {
   console.log('FAIL  test run crashed: ' + String(e.stack || e).slice(0, 400)); failed++;

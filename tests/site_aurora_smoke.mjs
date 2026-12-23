@@ -1,5 +1,5 @@
 // Headless-browser smoke test for the landing page site/aurora.html and its "collection" shelves:
-// every family is a playground pill and a shelf item (11 wands / 13 confetti / 12 floaters / 11 companions),
+// every family is a playground pill and a shelf item (23 wands / 27 confetti / 22 floaters / 20 companions),
 // every shelf picture is really drawn, clicking an item puts that design on the page and keeps the playground in
 // step (pill + switch), a confetti item bursts, every gallery link points at a file on disk, 375 px wide has no
 // sideways scroll, and nothing throws. Also: each shelf really fades in when scrolled to (it is built after the
@@ -37,10 +37,10 @@ try { browser = await chromium.launch({ channel: 'chrome' }); }
 catch { try { browser = await chromium.launch(); } catch { console.log('no Chrome / Chromium for Playwright'); server.close(); process.exit(2); } }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const WANDS = ['star', 'magical', 'wizard', 'garden', 'cosmic', 'candy', 'crystal', 'moon', 'ocean', 'lollipop', 'pixel'];
-const CONFETTI = ['confetti', 'heart', 'star', 'paper', 'ribbon', 'sprinkles', 'petal', 'leaf', 'snow', 'bubble', 'note', 'paw', 'pixel'];
-const FLOATERS = ['dust', 'sakura', 'snowflake', 'bubbles', 'leaves', 'fairydust', 'fireflies', 'dandelion', 'lanterns', 'stars', 'clouds', 'hearts'];
-const COMPANIONS = ['cat', 'bunny', 'bear', 'frog', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon', 'ring', 'comet'];
+const WANDS = ['star', 'paw', 'pencil', 'paintbrush', 'net', 'bubble', 'dango', 'dumpling', 'fishing', 'mushroom', 'icepop', 'dandelion', 'honey', 'magical', 'wizard', 'garden', 'cosmic', 'candy', 'crystal', 'moon', 'ocean', 'lollipop', 'pixel'];
+const CONFETTI = ['confetti', 'cookie', 'strawberry', 'cherry', 'mushroom', 'bonbon', 'fish', 'letter', 'crown', 'plane', 'tulip', 'cloud', 'ladybird', 'duck', 'butterfly', 'heart', 'star', 'paper', 'ribbon', 'sprinkles', 'petal', 'leaf', 'snow', 'bubble', 'note', 'paw', 'pixel'];
+const FLOATERS = ['dust', 'paperplanes', 'jellyfish', 'goldfish', 'umbrellas', 'butterflies', 'ghosts', 'kites', 'notes', 'planets', 'teabags', 'sakura', 'leaves', 'snowflake', 'bubbles', 'fairydust', 'fireflies', 'dandelion', 'lanterns', 'stars', 'clouds', 'hearts'];
+const COMPANIONS = ['cat', 'bunny', 'bear', 'frog', 'koala', 'octopus', 'sloth', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon', 'boba', 'bookworm', 'snail', 'spider', 'train', 'puffer', 'ring', 'comet'];
 const SHELVES = { cursor: WANDS, confetti: CONFETTI, floaters: FLOATERS, scroll: COMPANIONS };
 
 try {
@@ -50,14 +50,14 @@ try {
     page.__errors = [];
     page.on('pageerror', (e) => page.__errors.push(e.message));
     await page.goto(PAGE, { waitUntil: 'load' });
-    await page.waitForFunction(() => document.querySelectorAll('.au-item').length >= 40 && window.SparkleThatPage && window.SparkleThatPage.clickConfetti, null, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelectorAll('.au-item').length >= 90 && window.SparkleThatPage && window.SparkleThatPage.clickConfetti, null, { timeout: 15000 });
     await sleep(300);
     page.__ctx = ctx;
     return page;
   };
   const page = await open();
 
-  await check('aurora: every family is a playground pill, with the right counts (11 wands, 13 confetti, 12 floaters, 11 companions)', () => page.evaluate((S) => {
+  await check('aurora: every family is a playground pill, with the right counts (23 wands, 27 confetti, 22 floaters, 20 companions)', () => page.evaluate((S) => {
     const bad = [];
     for (const [k, list] of Object.entries(S)) {
       const got = [...document.querySelectorAll(`.au-vp[data-key="${k}"]`)].map((b) => b.dataset.v);
@@ -175,12 +175,12 @@ try {
     return page.evaluate(() => [...document.querySelectorAll('a.au-gal')].map((a) => a.getAttribute('href'))).then((hrefs) => {
       const missing = hrefs.filter((h) => !fs.existsSync(path.join(ROOT, 'site', h)));
       const want = ['wands', 'confetti', 'floaters', 'scroll'].filter((g) => hrefs.filter((h) => h.endsWith(g + '.html')).length < 2);
-      return [hrefs.length === 8 && !missing.length && !want.length, `links ${hrefs.length}, missing ${missing.join(',')}, linked fewer than twice: ${want.join(',')}`];
+      return [hrefs.length === 9 && !missing.length && !want.length, `links ${hrefs.length}, missing ${missing.join(',')}, linked fewer than twice: ${want.join(',')}`];
     });
   });
   await check('aurora: each shelf heading shows its count and a "see all" link', () => page.evaluate(() => {
     const t = [...document.querySelectorAll('[data-shelf]')].map((s) => s.querySelector('h3').textContent.trim() + '|' + (s.querySelector('a.au-seeall') ? 'link' : 'none'));
-    const ok = t.length === 4 && /^11 wands\|link/.test(t[0]) && /^13 confetti\|link/.test(t[1]) && /^12 floaters\|link/.test(t[2]) && /^11 scroll companions\|link/.test(t[3]);
+    const ok = t.length === 4 && /^23 wands\|link/.test(t[0]) && /^27 confetti\|link/.test(t[1]) && /^22 floaters\|link/.test(t[2]) && /^20 scroll companions\|link/.test(t[3]);
     return [ok, t.join(' ; ')];
   }));
   await check('aurora: no page errors at 1280 wide', () => [page.__errors.length === 0, page.__errors.join(' | ')]);

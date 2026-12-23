@@ -358,10 +358,10 @@ const fxState = {
 };
 
 const GAL = '../plugins/sparkle-that-page/skills/sparkle-that-page/examples/';
-const WANDS = ['star', 'magical', 'wizard', 'garden', 'cosmic', 'candy', 'crystal', 'moon', 'ocean', 'lollipop', 'pixel'];
-const CONFETTI = ['confetti', 'heart', 'star', 'paper', 'ribbon', 'sprinkles', 'petal', 'leaf', 'snow', 'bubble', 'note', 'paw', 'pixel'];
-const FLOATERS = ['dust', 'sakura', 'snowflake', 'bubbles', 'leaves', 'fairydust', 'fireflies', 'dandelion', 'lanterns', 'stars', 'clouds', 'hearts'];
-const COMPANIONS = ['cat', 'bunny', 'bear', 'frog', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon', 'ring', 'comet'];
+const WANDS = ['star', 'paw', 'pencil', 'paintbrush', 'net', 'bubble', 'dango', 'dumpling', 'fishing', 'mushroom', 'icepop', 'dandelion', 'honey', 'magical', 'wizard', 'garden', 'cosmic', 'candy', 'crystal', 'moon', 'ocean', 'lollipop', 'pixel'];
+const CONFETTI = ['confetti', 'cookie', 'strawberry', 'cherry', 'mushroom', 'bonbon', 'fish', 'letter', 'crown', 'plane', 'tulip', 'cloud', 'ladybird', 'duck', 'butterfly', 'heart', 'star', 'paper', 'ribbon', 'sprinkles', 'petal', 'leaf', 'snow', 'bubble', 'note', 'paw', 'pixel'];
+const FLOATERS = ['dust', 'paperplanes', 'jellyfish', 'goldfish', 'umbrellas', 'butterflies', 'ghosts', 'kites', 'notes', 'planets', 'teabags', 'sakura', 'leaves', 'snowflake', 'bubbles', 'fairydust', 'fireflies', 'dandelion', 'lanterns', 'stars', 'clouds', 'hearts'];
+const COMPANIONS = ['cat', 'bunny', 'bear', 'frog', 'koala', 'octopus', 'sloth', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon', 'boba', 'bookworm', 'snail', 'spider', 'train', 'puffer', 'ring', 'comet'];
 const SHOW = 5;  // pills shown before a card's "more" button
 const pgCards = {};
 const root = document.getElementById('auroraRoot');
@@ -404,7 +404,7 @@ function buildMarquee() {
 // ——— interactive playground (drives the real modules) ———
 function buildPlayground() {
   const defs = [
-    { key: 'trail', icon: 'sparkle', name: 'Sparkle trail', sub: 'stardust follows your mouse', variants: ['sparkle', 'star', 'heart', 'pixel', 'fairydust', 'glints'] },
+    { key: 'trail', icon: 'sparkle', name: 'Sparkle trail', sub: 'stardust follows your mouse', variants: ['sparkle', 'ducklings', 'train', 'kitten', 'plane', 'yarn', 'ribbon', 'paws', 'webfeet', 'hops', 'bubbles', 'petals', 'leaves', 'notes', 'dandelion', 'star', 'heart', 'pixel', 'glints', 'fairydust'], gal: 'trails.html' },
     { key: 'confetti', icon: 'confetti', name: 'Click confetti', sub: 'every click bursts open', variants: CONFETTI, gal: 'confetti.html' },
     { key: 'cursor', icon: 'wand', name: 'Fairy cursor', sub: 'your pointer becomes a wand', variants: WANDS, gal: 'wands.html' },
     { key: 'floaters', icon: 'bloom', name: 'Ambient floaters', sub: 'a gentle weather behind it all', variants: FLOATERS, gal: 'floaters.html' },

@@ -111,6 +111,36 @@ try {
   const need = ['axolotl', 'bear', 'bunny', 'chick', 'corgi', 'fox', 'frog', 'ghost', 'mochi_cat', 'panda'].map(n => `${n}_sleep.svg`).concat('mochi_cat_sad.svg', 'mochi_cat_starry.svg');
   report(need.every(f => svgs.includes(f)), 'the 10 sleep files + mochi_cat sad/starry exist', need.filter(f => !svgs.includes(f)).join(', '));
 
+  // ---- 0b. the buddy style: exactly these 40, each with a sleeping twin in the same crop, and buddy_icons.js holds the same drawings
+  const BUDDIES = ('cat bunny chick frog bear panda fox shiba hamster koala pig capybara penguin sheep axolotl octopus bee dino unicorn strawberry avocado toast ' +
+    'onigiri boba egg mushroom pudding ghost calendar heart star cloud moon sun cactus sprout mug letter bulb robot').split(' ').sort();
+  const EXDIR = path.join(ROOT, TAB, 'examples'), read = f => fs.readFileSync(path.join(EXDIR, f), 'utf8');
+  const awake = fs.readdirSync(EXDIR).map(f => /^buddy_(.+)\.svg$/.exec(f)?.[1]).filter(Boolean).sort(), asleep = svgs.map(f => /^buddy_(.+)_sleep\.svg$/.exec(f)?.[1]).filter(Boolean).sort();
+  report(BUDDIES.length === 40 && awake.join() === BUDDIES.join() && asleep.join() === BUDDIES.join(), 'exactly 40 buddy icons, each with a sleeping twin', `${awake.length} awake, ${asleep.length} asleep`);
+  report(svgs.length === 52, 'examples/moods holds 52 SVGs (12 pixel, 40 buddy)', String(svgs.length));
+  const vb = s => /viewBox="([^"]+)"/.exec(s)[1], jumps = awake.filter(n => vb(read(`buddy_${n}.svg`)) !== vb(read(`moods/buddy_${n}_sleep.svg`)));
+  report(jumps.length === 0, 'awake and asleep share one crop, so the icon does not jump when it falls asleep', jumps.join(', '));
+  const lib = {}; new Function('window', read('buddy_icons.js'))(lib);
+  const stale = BUDDIES.filter(n => lib.CutifyTabBuddies[n]?.awake !== read(`buddy_${n}.svg`) || lib.CutifyTabBuddies[n]?.asleep !== read(`moods/buddy_${n}_sleep.svg`));
+  report(Object.keys(lib.CutifyTabBuddies).length === 40 && stale.length === 0, 'buddy_icons.js matches the 80 SVG files', stale.join(', '));
+  const cropPage = await browser.newPage();
+  const cut = await cropPage.evaluate(async list => {   // drawn at 160 px: paint on the outermost pixels means the crop slices the drawing
+    const bad = [], seen = new Map(), same = [];
+    for (const [n, svg] of list) {
+      const img = new Image(160, 160); img.src = 'data:image/svg+xml,' + encodeURIComponent(svg.replace('<svg ', '<svg width="160" height="160" ')); await img.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: 160, height: 160 }), g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const px = g.getImageData(0, 0, 160, 160).data, a = (x, y) => px[(y * 160 + x) * 4 + 3]; let hit = 0, ink = 0;
+      for (let i = 0; i < 160; i++) hit += (a(i, 0) > 25) + (a(i, 159) > 25) + (a(0, i) > 25) + (a(159, i) > 25);
+      for (let i = 3; i < px.length; i += 4) ink += px[i] > 25;
+      if (hit || ink < 160 * 160 * .35) bad.push(`${n} (${hit} edge pixels, ${Math.round(ink / 256)}% painted)`);
+      const key = c.toDataURL(); if (seen.has(key)) same.push(`${n} = ${seen.get(key)}`); seen.set(key, n);
+    }
+    return { bad, same };
+  }, BUDDIES.flatMap(n => [[n, read(`buddy_${n}.svg`)], [n + '_sleep', read(`moods/buddy_${n}_sleep.svg`)]]));
+  await cropPage.close();
+  report(cut.bad.length === 0, 'no buddy is sliced by its crop, and each fills at least 35% of it', cut.bad.join(', '));
+  report(cut.same.length === 0, 'all 80 buddy drawings differ', cut.same.join(', '));
+
   // ---- 1. the clock: 22:00 asleep, 10:00 awake
   let t = await openAt('default', 22);
   await check('22:00 -> the link href is the sleep file', t.page, SLEEP);
@@ -305,6 +335,8 @@ try {
   report(t.errors.length === 0, 'moods.html: no console errors', t.errors.join(' | '));
   const rows = await t.page.locator('#sleepers .row').count();
   report(rows === 10, `moods.html shows 10 mascots awake vs asleep (${rows})`);
+  const bud = await t.page.locator('#buddies .buddy').count();
+  report(bud === 40, `moods.html shows 40 buddies awake and asleep (${bud})`);
   await t.page.click('button[data-value="sad"]');
   await check('moods.html: the Sad button puts the sad file in the page\'s own tab icon', t.page, SAD);
   await t.page.click('button[data-value="sleep"]');
@@ -313,6 +345,19 @@ try {
   await check('moods.html: "Flip to the next mood" moves on (sleep -> sad)', t.page, SAD);
   await t.page.click('button[data-value="null"]');
   await check('moods.html: "Clock + tab" hands it back to the clock (10:00 awake)', t.page, AWAKE);
+  await t.ctx.close();
+
+  // ---- 11. styles.html and preview.html show the buddy style
+  t = await openAt('default', 10);
+  await t.page.goto(`${ORIGIN}/${TAB}/examples/styles.html`);
+  await t.page.waitForLoadState('load');
+  const st = await t.page.evaluate(() => ({ styles: document.querySelectorAll('.style').length, first: document.querySelector('.style h2').textContent, cast: document.querySelectorAll('#cast .buddy').length, broken: [...document.images].filter(i => !i.naturalWidth).length }));
+  report(st.styles === 8 && st.first === 'Buddy sticker' && st.cast === 40 && st.broken === 0, 'styles.html: 8 styles, buddy first, all 40 buddies, no broken image', JSON.stringify(st));
+  await t.page.goto(`${ORIGIN}/${TAB}/examples/preview.html`);
+  await t.page.selectOption('#buddy', 'buddy_fox.svg');
+  const pv = await t.page.evaluate(() => ({ options: document.querySelectorAll('#buddy option').length, src: [...document.querySelectorAll('.strip img')].every(i => i.src.endsWith('/buddy_fox.svg')) }));
+  report(pv.options === 41 && pv.src, 'preview.html: picking a buddy shows it on every tab colour', JSON.stringify(pv));
+  report(t.errors.length === 0, 'styles.html and preview.html: no console errors', t.errors.join(' | '));
   await t.ctx.close();
 } catch (e) {
   report(false, 'test run crashed', e.stack || String(e));

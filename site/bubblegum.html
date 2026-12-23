@@ -399,8 +399,9 @@ function buildFeatures() {
 
 /* the collection — every picture is drawn by the real module (loadArt); a click puts that design on this page */
 const GALLERY = '../plugins/sparkle-that-page/skills/sparkle-that-page/examples/';
-const COMPANIONS = [['cat', 'mascot', 'cat'], ['bunny', 'mascot', 'bunny'], ['bear', 'mascot', 'bear'], ['frog', 'mascot', 'frog'],
-  ['sprout', 'sprout'], ['rocket', 'rocket'], ['caterpillar', 'caterpillar'], ['moon', 'moon'], ['balloon', 'balloon'], ['ring', 'ring'], ['comet', 'comet']];
+const CLIMBERS = ['cat', 'bunny', 'bear', 'frog', 'koala', 'octopus', 'sloth'];
+const COMPANIONS = [...CLIMBERS.map((c) => [c, 'mascot', c]),
+  ...['boba', 'bookworm', 'snail', 'spider', 'train', 'puffer', 'sprout', 'rocket', 'caterpillar', 'moon', 'balloon', 'ring', 'comet'].map((f) => [f, f])];
 
 async function buildCollection() {
   const [cursor, confetti, floaters, scroll] = await Promise.all([loadArt('cursor'), loadArt('confetti'), loadArt('floaters'), loadArt('scroll')]);

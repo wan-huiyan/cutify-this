@@ -1,8 +1,8 @@
 # Style vocabulary — cutify-that-tab
 
-Seven named styles that survive a 16 px browser tab. Each has a few hard rules and
+Eight named styles that survive a 16 px browser tab. Each has a few hard rules and
 one specimen — **the same cat face in every style**, so you compare style, not
-subject. Open `examples/styles.html` to see all seven on the four Chrome tab
+subject. Open `examples/styles.html` to see all eight on the four Chrome tab
 colours before choosing; a model that only reads a style's *name* draws its
 average impression of it.
 
@@ -11,7 +11,8 @@ below are written so it does.
 
 | Style | Specimen | Feel |
 |---|---|---|
-| [Kawaii pixel](#kawaii-pixel) | `pixel_mochi_cat.svg` | soft, pastel, the house default |
+| [Buddy sticker](#buddy-sticker) | `buddy_cat.svg` | outlined character with a white edge, the default for cute |
+| [Kawaii pixel](#kawaii-pixel) | `pixel_mochi_cat.svg` | soft, pastel, square pixels |
 | [1-bit silhouette](#1-bit-silhouette) | `pixel_cat_silhouette.svg` | quiet, octocat-like, blends with the browser |
 | [Game Boy](#game-boy) | `style_gameboy_cat.svg` | nostalgic, handheld, four greens |
 | [NES outline](#nes-outline) | `style_nes_cat.svg` | arcade, bold, black-outlined sprite |
@@ -19,9 +20,23 @@ below are written so it does.
 | [Chibi blob](#chibi-blob) | `style_chibi_cat.svg` | smooth vector, round, squishy |
 | [Riso two-ink](#riso-two-ink) | `style_riso_cat.svg` | zine / print, two inks overprinting |
 
+## Buddy sticker
+
+- **When:** the default for "make it cute". 40 are ready in `examples/buddy_*.svg`.
+- **Rules:** vector, one square `viewBox` cropped tight; flat fills; one ink colour
+  (`#2b201b`) about 1.1 px wide at 16 px, then a white edge about 0.7 px wide outside
+  it. Eyes 2 px wide and 3 px high, on whole pixels, 2-3 px either side of the
+  middle. One silhouette feature per character (ears, gills, a straw); no feet,
+  steam or thin tails. Put the edge in `<g data-role="edge">` and the drawing in
+  `<g data-role="art">` so the checker can measure the two rings.
+- **Sleeping twin:** same crop, eyes as downward curves, a 4-cell z in the top right
+  corner with its own white edge (the frog's sits lower: its eyes are up there).
+- **16 px trap:** anything thinner than the outline turns grey. Remove a detail
+  before shrinking the face.
+
 ## Kawaii pixel
 
-- **When:** the default for "make it cute"; indie tools, internal apps.
+- **When:** a softer retro look; indie tools, internal apps.
 - **Rules:** 16×16 grid, `crispEdges`; body a Tailwind `*-300` or darker (never
   white or `*-50`); accents 2 shades darker than the body; 1×2 dark eyes set wide;
   1-cell blush under each eye; art inside the 12×12 safe box.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Favicon builder</title>
-<link rel="icon" type="image/svg+xml" id="fav" href="pixel_mochi_cat.svg">
+<link rel="icon" type="image/svg+xml" id="fav" href="buddy_cat.svg">
 <style>
   :root {
     --bg:#faf8f5; --fg:#2b2a28; --mute:#6b675f; --card:#fff; --line:#e4e0d9; --line-strong:#cfc9bf;
@@ -30,7 +30,7 @@
   main { max-width:1120px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 4px; }
   h2 { font-size:14px; font-weight:600; margin:0; }
-  p.sub { margin:0 0 24px; color:var(--mute); max-width:70ch; }
+  p.sub { margin:0 0 16px; color:var(--mute); max-width:70ch; }
   a { color:var(--accent); }
   code, .mono { font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:12px; }
   img.px { image-rendering:pixelated; display:block; }
@@ -50,7 +50,11 @@
   fieldset:last-child { margin-bottom:0; }
   legend { font-size:14px; font-weight:600; padding:0; margin-bottom:8px; }
   .opts { display:grid; gap:6px; }
+  .opts.styles { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   .opts.subjects { grid-template-columns:repeat(3, 1fr); }
+  .opts.subjects.buddies { grid-template-columns:repeat(auto-fill, minmax(68px, 1fr)); }
+  .buddies .card { padding:8px 2px 6px; }
+  .styles .card { height:100%; }
   .opt { position:relative; }
   .opt input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
   .opt .card { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--line);
@@ -60,8 +64,7 @@
   .opt input:focus-visible + .card { outline:2px solid var(--accent); outline-offset:2px; }
   .subjects .card { flex-direction:column; gap:4px; padding:10px 6px 8px; font-size:12px; }
   .thumb { width:32px; height:32px; flex:none; }
-  .style-card b { display:block; font-weight:600; font-size:14px; }
-  .style-card span { display:block; font-size:12px; color:var(--mute); }
+  .style-card span { font-size:14px; line-height:1.3; }
   .note { font-size:12px; color:var(--mute); margin:8px 0 0; }
 
   .swatches { display:flex; flex-wrap:wrap; gap:6px; }
@@ -133,11 +136,14 @@
   summary { cursor:pointer; font-size:12px; color:var(--mute); padding:4px 0; }
   pre { margin:6px 0 0; padding:10px 12px; background:var(--bg); border:1px solid var(--line); border-radius:8px;
         overflow:auto; font-size:12px; line-height:1.45; max-height:220px; white-space:pre; }
-  .limits { font-size:12px; color:var(--mute); margin:14px 0 0; max-width:75ch; }
+  .limits { font-size:12px; color:var(--mute); margin:12px 0 0; max-width:75ch; }
+  .limits p { margin:4px 0 0; }
+  .more { display:flex; flex-wrap:wrap; gap:8px 20px; margin:20px 0 0; }
 
   @media (max-width: 860px) {
     body { padding:20px 16px 40px; }
-    .app { grid-template-columns:minmax(0,1fr); grid-template-areas:"preview" "controls" "export"; }
+    .app { grid-template-columns:minmax(0,1fr); grid-template-areas:"controls" "preview" "export"; }
+    .opts.buddies { max-height:344px; overflow-y:auto; padding:3px; margin:-3px; }   /* four rows, so the tabs stay near */
   }
   @media (max-width: 520px) {
     .tabrow { grid-template-columns:minmax(0,1fr) 88px; grid-template-areas:"where big" "badge big"; gap:6px 12px; }
@@ -158,22 +164,17 @@
 <body>
 <main>
   <h1>Favicon builder</h1>
-  <p class="sub">Pick a subject, a style and a colour. The icon is drawn on a 16×16 grid, shown at real size on the four Chrome tab
-    colours, and checked with the same rule as <code>scripts/check-favicon.py</code>. Style rules:
-    <a href="../references/styles.md">references/styles.md</a> · all seven specimens: <a href="styles.html">styles.html</a> ·
-    test your own file: <a href="preview.html">preview.html</a>.</p>
+  <p class="sub">Pick a character, then copy the SVG.</p>
 
   <div class="app">
     <form class="controls panel" id="controls" aria-label="Favicon options" onsubmit="return false">
       <fieldset>
-        <legend>Subject</legend>
-        <div class="opts subjects" id="subjects"></div>
+        <legend>Style</legend>
+        <div class="opts styles" id="styles"></div>
       </fieldset>
       <fieldset>
-        <legend>Style</legend>
-        <div class="opts" id="styles"></div>
-        <p class="note">Chibi blob is not here: it is vector on a 32-unit grid, so it cannot come from these 16×16 cell maps.
-          Start from <a href="style_chibi_cat.svg">style_chibi_cat.svg</a> instead.</p>
+        <legend>Character</legend>
+        <div class="opts subjects" id="subjects"></div>
       </fieldset>
       <fieldset id="palette-set">
         <legend id="palette-legend">Colour</legend>
@@ -192,16 +193,19 @@
       <p class="verdict" id="verdict" aria-live="polite"></p>
       <ul class="checks" id="checks"></ul>
       <div id="files"></div>
-      <p class="limits">The check is a JavaScript port of the <code>xml</code>, <code>crisp</code>, <code>margin</code> and
-        <code>contrast</code> checks in <code>check-favicon.py</code>, run on the exact SVG you copy. Contrast is CIEDE2000
-        dE ≥ 22.5 against one colour per icon: the tile fill if there is a tile, otherwise the colour covering the most cells.
-        Eyes, outlines and accents are not measured, and the threshold is calibrated on five field results, so treat it as a
-        smoke alarm. The <code>--html</code> link check is not ported.</p>
+      <details class="limits"><summary>What the check covers</summary>
+        <p>It runs the <code>xml</code>, <code>crisp</code>, <code>margin</code>, <code>outline</code> and <code>contrast</code> checks of
+          <code>check-favicon.py</code> on the SVG you copy. Contrast is CIEDE2000 dE ≥ 22.5 against one colour per icon: the tile, or the colour that
+          covers the most cells. A buddy counts the better of its ink outline and white edge. Eyes and accents are not measured, and the
+          threshold comes from five field results, so look at the 16 px tabs too.</p></details>
     </section>
   </div>
+  <p class="more"><a href="styles.html">All eight styles</a> <a href="moods/moods.html">Sleeping icons</a> <a href="preview.html">Test your own file</a>
+    <a href="style_chibi_cat.svg">Chibi blob cat (vector, edit by hand)</a> <a href="../references/styles.md">Style rules</a></p>
   <p class="sr" id="live" aria-live="polite"></p>
 </main>
 
+<script src="buddy_icons.js"></script>
 <script>
 "use strict";
 /* ============================================================== subjects
@@ -313,6 +317,9 @@ const STYLES = [
   { id: "riso", name: "Riso two-ink", feel: "pink and blue inks, 1-cell misregistration",
     fixed: { name: "Fluorescent pink, blue, and their overprint", inks: ["#ff48b0", "#0078bf", "#002284"] } },
 ];
+/* Buddy sticker: the finished vector icons of examples/buddy_*.svg, from buddy_icons.js. Not cell maps, so they stay out of STYLES. */
+const BUDDY = window.CutifyTabBuddies || {}, BUDDIES = Object.keys(BUDDY), isBuddy = id => id === "buddy";
+const title = id => id[0].toUpperCase() + id.slice(1);
 const GB = ["#8cad28", "#6c9421", "#426b29", "#214231"];
 const RISO = { pink: "#ff48b0", blue: "#0078bf", both: "#002284" };
 
@@ -419,7 +426,7 @@ function encode(grid, tile, note, layered) {
 }
 
 /* ============================================================== check (port of check-favicon.py)
-   Ported: xml, crisp, margin, contrast-light / contrast-dark, the tile rule, the 16×16 raster with
+   Ported: xml, crisp, margin, outline, contrast-light / contrast-dark, the tile rule, the 16×16 raster with
    "last painter wins", the largest-fill body pick, gradient stop means, and the exit code (0 / 1 / 3).
    Not ported: --html. Fill resolution handles style="" , <style> .class rules and attributes, like the script. */
 const THRESHOLD = 22.5;
@@ -475,6 +482,45 @@ const decls = s => Object.fromEntries((s || "").split(";").filter(d => d.include
   .map(d => { const i = d.indexOf(":"); return [d.slice(0, i).trim(), d.slice(i + 1).trim()]; }));
 const toNum = v => { const s = v.trim().replace(/[px]+$/, ""); return s === "" || isNaN(Number(s)) ? null : Number(s); };
 const num = (el, n, d = 0) => { const v = el.getAttribute(n); return v === null ? d : toNum(v); };
+
+const GEOMETRY = ["d", "points", "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "x1", "y1", "x2", "y2"], MIN_INK = 0.75, MIN_EDGE = 0.5;
+function shrink(chain) {          // port of shrink(): how much the transforms thin a line, or null
+  let k = 1;
+  for (const t of chain) {
+    if (t.replace(/(\w+)\s*\([^)]*\)[\s,]*/g, "")) return null;
+    for (const [, name, args] of t.matchAll(/(\w+)\s*\(([^)]*)\)/g)) {
+      const v = args.trim().split(/[\s,]+/).map(Number); if (v.some(isNaN)) return null;
+      if (name === "translate" || name === "rotate") continue;
+      if (name === "scale" && v.length < 3) k *= Math.min(...v.map(Math.abs));
+      else if (name === "matrix" && v.length === 6) { const [a, b, c, d] = v, s = a * a + b * b + c * c + d * d; k *= Math.sqrt(Math.max(0, (s - Math.sqrt(Math.max(0, s * s - 4 * (a * d - b * c) ** 2))) / 2)); }
+      else return null;
+    }
+  }
+  return k;
+}
+function findOutline(doc, root, vb, { prop, fillOf, alpha }) {          // port of find_outline(): null, { why } or the two rings
+  const by = r => [...root.querySelectorAll(`[data-role="${r}"]`)], edges = by("edge"), arts = by("art"), order = [...root.children];
+  if (!edges.length) return null;
+  if (edges.length !== 1 || arts.length !== 1) return { why: "needs one edge group and one art group" };
+  const [edge] = edges, [art] = arts;
+  if (!order.includes(edge) || !order.includes(art) || order.indexOf(edge) > order.indexOf(art)) return { why: "the edge group must sit in the root, before the art group" };
+  if (edge.getAttribute("transform") || art.getAttribute("transform")) return { why: "a transform on the edge or art group" };
+  const strokes = group => [...group.querySelectorAll("*")].filter(e => SHAPES.has(e.localName)).map(e => {
+    const chain = []; for (let up = e; up !== group; up = up.parentElement) { const t = (up.getAttribute("transform") || "").trim(); if (t) chain.push(t); }
+    const raw = prop(e, "stroke-width"), w = raw === null ? 1 : raw.trim() === "" || isNaN(Number(raw)) ? null : Number(raw);
+    return { key: JSON.stringify([e.localName, GEOMETRY.map(k => (e.getAttribute(k) || "").trim()), chain]), k: shrink(chain), col: hexNorm(prop(e, "stroke") || ""), w, fill: fillOf(e), a: alpha(e) };
+  });
+  const rings = strokes(edge), widest = new Map();
+  if (!rings.length) return { why: "the edge group is empty" };
+  if (rings.some(r => !r.col || r.w === null || r.a || !(r.fill[0] === "none" || (r.fill[0] === "colors" && r.fill[1].join() === r.col))) || new Set(rings.map(r => r.col)).size !== 1)
+    return { why: "the edge group is not one flat colour" };
+  for (const s of strokes(art)) if (s.col && s.w !== null && !s.a && (!widest.has(s.key) || s.w > widest.get(s.key).w)) widest.set(s.key, s);
+  const twins = rings.map(r => widest.get(r.key)), px = 16 / Math.max(vb[2], vb[3]);
+  if (twins.includes(undefined)) return { why: "an edge shape has no outlined twin in the art" };
+  if (new Set(twins.map(t => t.col)).size !== 1) return { why: "the outline is not one ink colour" };
+  if (rings.some(r => r.k === null)) return { why: "a transform it cannot measure on the outline" };
+  return { edge: rings[0].col, ink: twins[0].col, inkPx: Math.min(...twins.map(t => t.k * t.w * px)), edgePx: Math.min(...rings.map((r, i) => r.k * (r.w - twins[i].w) / 2 * px)) };
+}
 
 function checkOne(text, label, role, rows) {
   const add = (key, status, msg) => rows.push({ file: label, key, status, msg });
@@ -580,6 +626,13 @@ function checkOne(text, label, role, rows) {
     else add("margin", "PASS", "free-floating; nothing in rows/cols 0, 1, 14, 15");
   }
 
+  const ring = findOutline(doc, root, vb, { prop, fillOf, alpha });
+  if (ring && ring.why) add("outline", "UNCHECKED", ring.why);
+  else if (ring) {
+    const ok = ring.inkPx >= MIN_INK && ring.edgePx >= MIN_EDGE;
+    add("outline", ok ? "PASS" : "FAIL", `ink ${ring.ink} at least ${ring.inkPx.toFixed(2)} px, edge ${ring.edge} at least ${ring.edgePx.toFixed(2)} px, at 16 px${ok ? "" : `; needs ${MIN_INK} and ${MIN_EDGE}`}`);
+  }
+
   let body = null, how = "";
   if (tile) {
     if (tile.alpha || tile.fill[0] !== "colors") how = "tile fill not resolvable";
@@ -600,14 +653,15 @@ function checkOne(text, label, role, rows) {
   const sets = role === "dark" ? [["contrast-dark", TABS_DARK]] : [["contrast-light", TABS_LIGHT]];
   if (role === "light") sets.push(["contrast-dark", TABS_DARK]);
   for (const [key, tabs] of sets) {
-    if (!body) { add(key, "UNCHECKED", how); continue; }
-    const per = tabs.map(([name, hex]) => ({ name, hex, de: body.reduce((s, c) => s + de2000(c, hex), 0) / body.length }));
+    const seen = ring && !ring.why ? [ring.edge, ring.ink] : null;      // buddy style: on each tab the better of the two rings counts
+    if (!body && !seen) { add(key, "UNCHECKED", how); continue; }
+    const per = tabs.map(([name, hex]) => ({ name, hex, de: seen ? Math.max(...seen.map(c => de2000(c, hex))) : body.reduce((s, c) => s + de2000(c, hex), 0) / body.length }));
     const low = per.filter(p => p.de < THRESHOLD);
-    const txt = `body ${body.length === 1 ? body[0] : "gradient " + body.join(",")} (${how})`;
+    const txt = seen ? `outline ${seen.join(" / ")} (the better one per tab)` : `body ${body.length === 1 ? body[0] : "gradient " + body.join(",")} (${how})`;
     let status = "PASS", msg = `${txt}; all >= ${THRESHOLD}`;
     if (low.length && key === "contrast-dark" && role === "light") { status = "WARN"; msg = `${txt}; below ${THRESHOLD} on a dark tab: add a dark pair`; }
     else if (low.length) { status = "FAIL"; msg = `${txt}; below ${THRESHOLD} on ${low.map(p => p.name.toLowerCase()).join(", ")}`; }
-    rows.push({ file: label, key, status, msg, per, body: body[0] });
+    rows.push({ file: label, key, status, msg, per, body: (seen || body)[0] });
   }
 }
 function check(light, dark, names = ["favicon.svg", "favicon-dark.svg"]) {
@@ -628,7 +682,7 @@ function check(light, dark, names = ["favicon.svg", "favicon-dark.svg"]) {
 }
 
 /* ============================================================== state + render */
-const state = { subject: "cat", style: "kawaii", pal: {}, custom: "#2dd4bf", pair: false };
+const state = { subject: "cat", style: BUDDIES.length ? "buddy" : "kawaii", buddy: "cat", twin: false, pal: {}, custom: "#2dd4bf", pair: false };
 for (const s of STYLES) if (s.palettes) state.pal[s.id] = s.palettes[0].id;
 
 function hsl(hex) {
@@ -652,7 +706,11 @@ function paletteFor(styleId, palId = state.pal[styleId], custom = state.custom) 
   }
   return st.palettes.find(p => p.id === palId) || st.palettes[0];
 }
-function render({ subject = state.subject, style = state.style, palette, custom = state.custom, pair = state.pair } = {}) {
+function render({ subject = state.subject, style = state.style, palette, custom = state.custom, pair = state.pair, buddy = state.buddy, twin = state.twin } = {}) {
+  if (isBuddy(style)) {
+    if (!BUDDY[buddy]) throw new Error("unknown buddy: " + buddy);
+    return { light: BUDDY[buddy].awake, dark: null, asleep: twin ? BUDDY[buddy].asleep : null, grid: null, tile: null, check: check(BUDDY[buddy].awake, null) };
+  }
   const subj = SUBJECTS.find(s => s.id === subject), st = STYLES.find(s => s.id === style);
   if (!subj || !st) throw new Error("unknown subject or style: " + subject + " / " + style);
   const pal = paletteFor(style, palette ?? state.pal[style], custom);
@@ -691,19 +749,30 @@ function radio(name, value, checked, cardKids, onPick, extraClass = "") {
 }
 function buildControls() {
   const subjects = document.getElementById("subjects"), styles = document.getElementById("styles");
-  subjects.replaceChildren(...SUBJECTS.map(s => radio("subject", s.id, s.id === state.subject,
-    [el("img", { className: "px thumb", alt: "", width: 32, height: 32, dataset: { thumb: "subject:" + s.id } }), el("span", { textContent: s.name })],
-    v => { state.subject = v; update(); })));
-  styles.replaceChildren(...STYLES.map(s => radio("style", s.id, s.id === state.style,
-    [el("img", { className: "px thumb", alt: "", width: 32, height: 32, dataset: { thumb: "style:" + s.id } }),
-     el("span", {}, el("b", { textContent: s.name }), el("span", { textContent: s.feel }))],
-    v => { state.style = v; buildPalette(); update(); }, "style-card")));
+  const thumb = (key, px = true) => el("img", { className: "thumb" + (px ? " px" : ""), alt: "", width: 32, height: 32, dataset: { thumb: key } });
+  const buddy = isBuddy(state.style);
+  subjects.classList.toggle("buddies", buddy);
+  subjects.replaceChildren(...(buddy
+    ? BUDDIES.map(b => radio("buddy", b, b === state.buddy, [thumb("buddy:" + b, false), el("span", { textContent: title(b) })], v => { state.buddy = v; update(); }))
+    : SUBJECTS.map(s => radio("subject", s.id, s.id === state.subject, [thumb("subject:" + s.id), el("span", { textContent: s.name })],
+      v => { state.subject = v; update(); }))));
+  const list = [...(BUDDIES.length ? [{ id: "buddy", name: "Buddy sticker" }] : []), ...STYLES];
+  styles.replaceChildren(...list.map(s => radio("style", s.id, s.id === state.style, [thumb("style:" + s.id, !isBuddy(s.id)), el("span", { textContent: s.name })],
+    v => { state.style = v; buildControls(); document.querySelector(`input[name=style][value=${v}]`).focus({ preventScroll: true }); update(); }, "style-card")));
   buildPalette();
 }
 function chip(colors) { return el("span", { className: "chip", "aria-hidden": "true" }, ...colors.map(c => { const i = el("i"); i.style.background = c; return i; })); }
 function buildPalette() {
-  const st = STYLES.find(s => s.id === state.style), box = document.getElementById("palette");
-  document.getElementById("palette-legend").textContent = st.fixed ? "Colour (fixed by the style)" : "Colour";
+  const st = STYLES.find(s => s.id === state.style), box = document.getElementById("palette"), legend = document.getElementById("palette-legend");
+  if (isBuddy(state.style)) {
+    legend.textContent = "Bedtime";
+    const cb = el("input", { type: "checkbox", id: "twin", checked: state.twin });
+    cb.addEventListener("change", () => { state.twin = cb.checked; update(); });
+    box.replaceChildren(el("label", { className: "toggle", htmlFor: "twin" }, cb, el("span", {}, "Add the sleeping twin",
+      el("small", { textContent: "Shown at night and while the tab is in the background. Needs favicon_mood.js." }))));
+    return;
+  }
+  legend.textContent = st.fixed ? "Colour (fixed by the style)" : "Colour";
   if (st.fixed) { box.replaceChildren(el("div", { className: "fixed" }, chip(st.fixed.inks), el("span", { textContent: st.fixed.name + ": " + st.fixed.inks.join(" ") }))); return; }
   const pick = v => { state.pal[st.id] = v; update(); };
   const opts = st.palettes.map(p => radio("palette", p.id, state.pal[st.id] === p.id,
@@ -734,20 +803,20 @@ const prefersDark = matchMedia("(prefers-color-scheme: dark)");
 let current = null;
 function update() {
   current = render();
-  const { light, dark, check: ck } = current;
+  const { light, dark, asleep, check: ck } = current, buddy = isBuddy(state.style);
   for (const img of document.querySelectorAll("[data-thumb]")) {
     const [kind, id] = img.dataset.thumb.split(":");
     // thumbnails follow the page theme the way <link media> would: a 1-bit pick shows its dark twin on a dark page
-    const r = render(kind === "subject" ? { subject: id, pair: true } : { style: id, pair: true });
+    const r = kind === "buddy" ? { light: BUDDY[id].awake } : render(kind === "subject" ? { subject: id, pair: true } : { style: id, pair: true });
     img.src = url(prefersDark.matches && r.dark ? r.dark : r.light);
   }
   const tabs = document.getElementById("tabs");
   tabs.replaceChildren(...TABS.map(([name, hexv, fg, mode], i) => {
-    const t = ck.tabs[i], src = mode === "dark" && dark ? dark : light;
+    const t = ck.tabs[i], src = mode === "dark" && dark ? dark : asleep && /inactive/.test(name) ? asleep : light;
     const tab = el("div", { className: "tab" }, el("img", { src: url(src), alt: "", width: 16, height: 16 }), "Your App Name");
     const x = svgIcon(ICON.close); x.setAttribute("class", "x"); tab.append(x);
     tab.style.cssText = `background:${hexv};color:${fg}`;
-    const big = el("div", { className: "big" }, el("img", { className: "px", src: url(src), alt: `${name} tab, 64 px enlargement`, width: 64, height: 64 }));
+    const big = el("div", { className: "big" }, el("img", { className: buddy ? "" : "px", src: url(src), alt: `${name} tab, 64 px enlargement`, width: 64, height: 64 }));
     big.style.background = hexv;
     const word = { pass: "Reads", warn: "Fades: add a dark pair", fail: "Fades into the tab", unchecked: "Not checked" }[t.state];
     const badge = el("p", { className: "badge", dataset: { tab: name, state: t.state } }, el("b", { textContent: word }),
@@ -758,7 +827,7 @@ function update() {
 
   const st = STYLES.find(s => s.id === state.style), callout = document.getElementById("callout");
   callout.replaceChildren();
-  if (st.pairable) {
+  if (st && st.pairable) {
     const pal = paletteFor(st.id);
     if (!state.pair) {
       const lows = ck.tabs.filter(t => t.state !== "pass").map(t => t.de.toFixed(1));
@@ -786,7 +855,10 @@ function update() {
   const openFiles = new Set([...document.querySelectorAll("#files details[open]")].map(d => d.dataset.file));
   const files = [["favicon.svg", light, "light"]];
   if (dark) files.push(["favicon-dark.svg", dark, "dark"]);
-  const snippet = dark
+  if (asleep) files.push(["favicon-asleep.svg", asleep, "asleep"]);
+  const snippet = asleep
+    ? `<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1"\n      data-mood-awake="/favicon.svg?v=1" data-mood-sleep="/favicon-asleep.svg?v=1">\n<script src="/favicon_mood.js"><\/script>`
+    : dark
     ? `<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">\n<link rel="icon" type="image/svg+xml" href="/favicon-dark.svg?v=1"\n      media="(prefers-color-scheme: dark)">`
     : `<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">`;
   document.getElementById("files").replaceChildren(...files.map(([name, svg, id], i) => {
@@ -797,14 +869,14 @@ function update() {
     dl.addEventListener("click", () => download(name, svg));
     return el("div", { className: "file" },
       el("div", { className: "name" }, el("code", { textContent: name }),
-        el("small", { textContent: `${new Blob([svg]).size} bytes · 16-unit viewBox · crispEdges` })),
+        el("small", { textContent: `${new Blob([svg]).size} bytes · ${buddy ? "vector" : "16-unit viewBox · crispEdges"}` })),
       el("div", { className: "btns" }, copy, dl),
       el("details", { style: "flex-basis:100%", dataset: { file: name }, open: openFiles.has(name) }, el("summary", { textContent: "Show the code" }), el("pre", { textContent: svg })));
   }), (() => {
     const copy = el("button", { type: "button", id: "copy-html" }); setCopyLabel(copy, "Copy");
     copy.addEventListener("click", () => copyText(copy, snippet, "the link tags", "Copy"));
     return el("div", { className: "file" }, el("div", { className: "name" }, "HTML",
-      el("small", { textContent: dark ? "both links; media goes on the dark one" : "one link; ?v= busts the old cached icon" })),
+      el("small", { textContent: asleep ? "copy moods/favicon_mood.js next to it" : dark ? "both links; media goes on the dark one" : "one link; ?v= busts the old cached icon" })),
       el("div", { className: "btns" }, copy), el("pre", { style: "flex-basis:100%", textContent: snippet }));
   })());
   setFavicon();
@@ -840,10 +912,12 @@ function download(name, svg) {
 window.builder = {
   subjects: SUBJECTS.map(s => s.id), styles: STYLES.map(s => s.id),
   palettes: id => (STYLES.find(s => s.id === id).palettes || []).map(p => p.id),
-  render, check,
+  buddies: BUDDIES, render, check,
   set(o = {}) {
     if (o.subject) state.subject = o.subject;
     if (o.style) state.style = o.style;
+    if (o.buddy) state.buddy = o.buddy;
+    if ("twin" in o) state.twin = !!o.twin;
     if (o.custom) state.custom = o.custom;
     if (o.palette) state.pal[state.style] = o.palette;
     if ("pair" in o) state.pair = !!o.pair;

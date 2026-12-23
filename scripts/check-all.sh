@@ -56,9 +56,10 @@ SPK=plugins/sparkle-that-page/skills/sparkle-that-page
 TERM=plugins/cutify-that-terminal/skills/cutify-that-terminal
 HATCH=plugins/hatch-that-world/skills/hatch-that-world
 POP=plugins/pop-that-readme/skills/pop-that-readme
+BUD=plugins/adopt-that-buddy/skills/adopt-that-buddy
 
 echo "== cutify-that-tab"
-check "tab: check-favicon.py --self-test (17 fixtures, every FAIL/WARN/UNCHECKED path fires)" "$PY" $TAB/scripts/check-favicon.py --self-test
+check "tab: check-favicon.py --self-test (23 fixtures, every FAIL/WARN/UNCHECKED path fires)" "$PY" $TAB/scripts/check-favicon.py --self-test
 
 # Sweep every shipped example. The _dark file is tested as the pair of its light twin, never alone.
 sweep() {
@@ -90,6 +91,7 @@ moods_sweep() { local f n=0 bad=""
   done
   if [ $n -gt 0 ] && [ -z "$bad" ]; then pass "tab: mood favicons, $n files, all PASS"; else fail "tab: mood favicon sweep ($n files)" "$bad"; fi; }
 moods_sweep
+check "tab: buddy icons match their source drawings" node $TAB/scripts/make-buddy-icons.mjs --check
 js_syntax "tab: node --check examples/moods/*.js" $TAB/examples/moods/*.js
 browser_suite "tab: mood favicon browser test" tests/tab_moods_smoke.mjs
 browser_suite "tab: favicon builder browser test" tests/tab_builder_smoke.mjs
@@ -101,6 +103,7 @@ browser_suite "sparkle: headless browser smoke test" tests/sparkle_smoke.mjs
 browser_suite "sparkle: wand cursor test" tests/sparkle_wands_smoke.mjs
 browser_suite "sparkle: wand gallery test" tests/sparkle_wands_gallery_smoke.mjs
 browser_suite "sparkle: twinkling dust test" tests/sparkle_dust_smoke.mjs
+browser_suite "sparkle: pointer trails test" tests/sparkle_trails_smoke.mjs
 browser_suite "sparkle: confetti test" tests/sparkle_confetti_smoke.mjs
 browser_suite "sparkle: floaters test" tests/sparkle_floaters_smoke.mjs
 browser_suite "sparkle: tweak drawer test" tests/sparkle_tweaks_smoke.mjs
@@ -109,6 +112,11 @@ browser_suite "sparkle: slider buddy test" tests/sparkle_buddy_smoke.mjs
 browser_suite "site: Aurora landing page test" tests/site_aurora_smoke.mjs
 browser_suite "site: Bubblegum landing page test" tests/site_bubblegum_smoke.mjs
 browser_suite "site: effect bridge quick-click test" tests/site_bridge_smoke.mjs
+
+echo "== adopt-that-buddy"
+js_syntax "buddy: node --check buddy.js and still.mjs" $BUD/examples/*.js $BUD/scripts/*.mjs
+browser_suite "buddy: page jobs, picker and SVG export test" tests/buddy_adopt_smoke.mjs
+check "buddy: slider_buddy.js carries the same drawings (sync_core.mjs --check)" node scripts/sync_core.mjs --check
 
 echo "== inspire-that-deck"
 browser_suite "deck: element gallery test" tests/deck_gallery_smoke.mjs
@@ -151,6 +159,8 @@ fi
 echo "== pop-that-readme"
 check "pop: record_gif.py --self-test (cursor path starts, ends on target, stays in view, same seed same path)" "$PY" $POP/examples/record_gif.py --self-test
 check "pop: film kit renders every frame of the worked example in node (render.py --check)" "$PY" $POP/examples/film/render.py $POP/examples/film/film.html --check
+js_syntax "pop: node --check pieces/make-banner.mjs" $POP/examples/pieces/*.mjs
+browser_suite "pop: README pieces test" tests/readme_pieces_smoke.mjs
 
 echo "== repo consistency"
 check "repo: marketplace.json valid; versions match plugin.json and SKILL.md" "$PY" tests/repo_consistency.py versions
