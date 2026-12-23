@@ -3,6 +3,20 @@
 Newest first. The skill itself is in `SKILL.md`; diagnosis and field-testing detail is in
 `references/troubleshooting.md`.
 
+## Unreleased
+
+- **Buddy sticker style**, now the recommended default: the 40 characters of `adopt-that-buddy` redrawn for 16 px as
+  `examples/buddy_<name>.svg` (thicker ink, white edge, larger eyes on whole pixels, no tails or feet), each with a
+  sleeping twin in `examples/moods/`. `scripts/make-buddy-icons.mjs` regenerates them.
+- `check-favicon.py` measures outlined stickers (new `outline` check, 4 new fixtures, 21 in all) instead of reporting
+  UNCHECKED. The builder's JavaScript port does the same.
+- **Redrawn pixel mascots**, same filenames: dango, hedgehog, taiyaki, capybara, quokka, puppy, otter, seal, macaron,
+  boba, pudding. Each now has its own silhouette.
+- Builder: opens on the buddies, one sentence before the controls, controls before the preview on phones, and an
+  optional sleeping twin with its markup. `styles.html` shows eight styles and all buddies, `moods.html` every sleeping
+  buddy, `preview.html` a buddy picker.
+- SKILL.md: no longer says "three techniques"; the gradient blobs are described as the older look.
+
 ## v1.14.1 (2026-12-21)
 
 - Description lists what the skill ships now (7 styles, gallery, builder, moods, checker), not only the three techniques.

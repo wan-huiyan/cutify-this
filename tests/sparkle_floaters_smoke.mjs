@@ -1,7 +1,8 @@
 // Headless-browser smoke test for the sparkle-that-page ambient floaters (ambient_floaters.js, drawn on one canvas):
-// all 12 families draw and each moves the way it says (fall / rise / drift / wander / twinkle in place), the old
+// all 22 families draw and each moves the way it says (fall / rise / drift / wander / twinkle in place, and one motion
+// of its own for each of the ten 1.8 families: loop, pulse, swim, gust, flit, visit, eight, hop, orbit, dunk), the old
 // attribute names still work, three depth layers, the 60 cap, every family is visible on white and on #111 (snow live,
-// all 12 measured from preview() at real size; fireflies show a body, clouds stay moonlit on dark), clouds follow a window resize, light/dark follows the
+// all 22 measured from preview() at real size; fireflies show a body, clouds stay moonlit on dark), clouds follow a window resize, light/dark follows the
 // PAGE and repaints live, palettes and --stp-c tokens, reduced motion, destroy() stops every frame request and
 // listener, a strict CSP page works, preview() draws a still picture, no font characters anywhere, and the gallery
 // (floaters.html) and guide (floaters.md) exist and work.
@@ -23,11 +24,49 @@ const ROOT = process.env.SPARKLE_ROOT || path.resolve(path.dirname(fileURLToPath
 const SKILL = path.join(ROOT, 'plugins/sparkle-that-page/skills/sparkle-that-page');
 const FL = process.env.FLOATERS_JS || path.join(SKILL, 'examples/ambient_floaters.js');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sparkle-floaters-'));
-const FAMILIES = ['sakura', 'leaves', 'snowflake', 'bubbles', 'dust', 'fairydust', 'fireflies', 'dandelion', 'lanterns', 'stars', 'clouds', 'hearts'];
+const FAMILIES = ['sakura', 'leaves', 'snowflake', 'bubbles', 'dust', 'fairydust', 'fireflies', 'dandelion', 'lanterns', 'stars', 'clouds', 'hearts',
+  'paperplanes', 'jellyfish', 'goldfish', 'umbrellas', 'butterflies', 'ghosts', 'kites', 'notes', 'planets', 'teabags'];
 const OLD_NAMES = ['sakura', 'leaves', 'snowflake', 'bubbles', 'dust', 'fairydust'];  // the six values 1.1 accepted
 // how each family must move, measured over about a second with 40 items
 const MOTION = { sakura: 'fall', leaves: 'fall', snowflake: 'fall', bubbles: 'rise', dust: 'rise', fairydust: 'rise', lanterns: 'rise', hearts: 'rise',
-  clouds: 'drift', dandelion: 'drift', stars: 'stay', fireflies: 'wander' };
+  clouds: 'drift', dandelion: 'drift', stars: 'stay', fireflies: 'wander',
+  paperplanes: 'loop', jellyfish: 'pulse', goldfish: 'swim', umbrellas: 'gust', butterflies: 'flit', ghosts: 'visit', kites: 'eight', notes: 'hop', planets: 'orbit', teabags: 'dunk' };
+// the 1.8 motions, checked on paths: 40 items read every 100 ms for 16 s. T[i] = [[x, y], ...] with wrap-round jumps cut
+// into separate runs, so a jump is never counted as movement. Each returns [ok, detail].
+const steps = run => run.slice(1).map((q, i) => [q[0] - run[i][0], q[1] - run[i][1]]);
+const spanOf = (runs, a) => Math.max(...runs.map(r => Math.max(...r.map(q => q[a])) - Math.min(...r.map(q => q[a]))));
+const PATHS = {
+  loop: P => {  // travels right, and some turn a whole circle on the way (heading summed step by step)
+    let loops = 0, right = 0, all = 0;
+    for (const runs of P) for (const r of runs) { let turn = 0, most = 0, last = null; for (const [dx, dy] of steps(r)) { all++; if (dx > 0) right++; const h = Math.atan2(dy, dx); if (last !== null) { let d = h - last; d = Math.atan2(Math.sin(d), Math.cos(d)); turn += d; most = Math.max(most, Math.abs(turn)); } last = h; } if (most > 5.5) loops++; }
+    return [loops >= 5 && right / all > 0.75, `planes that looped ${loops}, share of steps to the right ${(right / all).toFixed(2)}`]; },
+  pulse: P => {  // nearly every one both pushes up and sinks back, and the push is the faster
+    let both = 0, net = 0; for (const runs of P) { const v = runs.flatMap(steps).map(d => d[1]), up = -Math.min(...v), down = Math.max(...v); if (up > 1 && down > 0.3 && up > down * 2) both++; net += v.reduce((a, b) => a + b, 0); }
+    return [both >= 36 && net < 0, `pulsing ${both} of 40, net dy ${net.toFixed(0)}`]; },
+  swim: P => {  // some go left, some go right, some turn round, and it is sideways travel
+    let l = 0, r = 0, turned = 0, sx = 0, sy = 0; for (const runs of P) { const d = runs.flatMap(steps), a = d.slice(0, 5).reduce((s, q) => s + q[0], 0); if (a < 0) l++; else r++; if (d.some(q => q[0] > 1) && d.some(q => q[0] < -1)) turned++; for (const q of d) { sx += Math.abs(q[0]); sy += Math.abs(q[1]); } }
+    return [l >= 8 && r >= 8 && turned >= 5 && sx > sy * 2, `left ${l}, right ${r}, turned ${turned}, sideways ${sx.toFixed(0)} against ${sy.toFixed(0)}`]; },
+  gust: P => {  // comes down overall, swings left and right, and a gust lifts it at some point
+    let lift = 0, swing = 0, net = 0; for (const runs of P) { const d = runs.flatMap(steps); if (d.some(q => q[1] < -1)) lift++; if (d.some(q => q[0] > 0.5) && d.some(q => q[0] < -0.5)) swing++; net += d.reduce((a, q) => a + q[1], 0); }
+    return [lift >= 15 && swing >= 36 && net / 40 > 30, `lifted ${lift}, swinging ${swing}, mean dy ${(net / 40).toFixed(0)}`]; },
+  flit: P => {  // bursts and glides: the fastest steps are many times the slow ones; no common direction
+    let bursty = 0, nx = 0, total = 0; for (const runs of P) { const d = runs.flatMap(steps), v = d.map(q => Math.hypot(...q)).sort((a, b) => a - b); if (v[Math.floor(v.length * 0.9)] > 4 * v[Math.floor(v.length * 0.1)]) bursty++; nx += d.reduce((a, q) => a + q[0], 0); total += v.reduce((a, b) => a + b, 0); }
+    return [bursty >= 32 && Math.abs(nx) < total * 0.25 && total / 40 > 60, `bursty ${bursty} of 40, net ${nx.toFixed(0)} of ${total.toFixed(0)}`]; },
+  visit: (P, jumps) => {  // turns up somewhere else, and hardly moves while it is here
+    const slow = P.filter(runs => spanOf(runs, 0) < 60).length; return [jumps >= 30 && slow >= 36, `new places ${jumps}, hovering ${slow} of 40`]; },
+  eight: P => {  // stays by its spot; up and down twice for each time across
+    const turns = (runs, a) => { const v = runs.flatMap(steps).map(q => q[a]); let n = 0; for (let i = 1; i < v.length; i++) if (v[i] * v[i - 1] < 0) n++; return n; };
+    const home = P.filter(r => r.length === 1 && spanOf(r, 0) > 15 && spanOf(r, 0) < 80 && spanOf(r, 1) > 8 && spanOf(r, 1) < 40).length, tx = P.reduce((s, r) => s + turns(r, 0), 0), ty = P.reduce((s, r) => s + turns(r, 1), 0);
+    return [home >= 38 && ty / tx > 1.6 && ty / tx < 2.4, `home ${home} of 40, turns down/across ${(ty / tx).toFixed(2)}`]; },
+  hop: P => {  // to the right only, landing on the same beat: at some samples every note is low together
+    const back = P.flatMap(r => r.flatMap(steps)).filter(q => q[0] < -0.01).length, one = P.filter(r => r.length === 1), low = one.map(r => Math.max(...r[0].map(q => q[1])));
+    const n = one[0][0].length, down = [...Array(n).keys()].filter(i => one.every((r, j) => low[j] - r[0][i][1] < 6)).length, high = [...Array(n).keys()].filter(i => one.every((r, j) => low[j] - r[0][i][1] > 6)).length;
+    return [back === 0 && one.length >= 20 && down >= 5 && high >= 30, `steps back ${back}, whole runs ${one.length}, all down ${down}, all up ${high}`]; },
+  orbit: P => { const d = P.map(r => [spanOf(r, 0), spanOf(r, 1)]); return [d.every(q => q[0] > 2 && q[0] < 110 && q[1] < 9), `widest ${Math.max(...d.map(q => q[0])).toFixed(0)} x ${Math.max(...d.map(q => q[1])).toFixed(0)}`]; },
+  dunk: P => {  // hangs in place, dips more than 8 px, and rests at the top for a good part of the time
+    const ok = P.filter(r => { if (r.length !== 1) return false; const y = r[0].map(q => q[1]), top = Math.min(...y); return spanOf(r, 0) < 12 && Math.max(...y) - top > 8 && y.filter(v => v - top < 0.5).length / y.length > 0.35; }).length;
+    return [ok >= 36, `dunking ${ok} of 40`]; },
+};
 
 const page_ = (attrs, body, head = '', bodyAttr = ' style="margin:0"') => `<!doctype html><html${attrs}><head><meta charset="utf-8"><title>floaters</title>${head}</head><body${bodyAttr}>${body}</body></html>`;
 const SCRIPT = '<script src="/__fl__.js"></script>';
@@ -123,19 +162,25 @@ try {
     return page;
   };
   const state = page => page.evaluate(() => SparkleThatPage.ambientFloaters.state());
+  // reads something inside the page every ms of the paused clock, n times, in one go
+  const record = async (page, fn, ms, n) => {
+    await page.evaluate(([src, ms]) => { const f = (0, eval)(`(${src})`); window.__rec = []; window.__t = setInterval(() => window.__rec.push(f()), ms); }, [fn.toString(), ms]);
+    await page.clock.runFor(ms * n + 20); return page.evaluate(() => { clearInterval(window.__t); return window.__rec; });
+  };
   const frames = async (page, n = 3) => { await page.evaluate(n => new Promise(r => { let i = 0; const f = () => ++i >= n ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }), n); };
 
   // ---- 0. static facts about the file ----
   const src = fs.readFileSync(FL, 'utf8');
   report(!/[^\x00-\x7f]/.test(src) && !/fillText|strokeText|\.font\b|textContent|innerText/.test(src), 'floaters: no font characters, no emoji, no text drawing anywhere in the file (plain ASCII, no fillText / strokeText / font)');
   report(!/<style|style=|innerHTML|insertAdjacentHTML|createElement\(["']style/.test(src), 'floaters: no <style> element and no inline style markup in the file (the canvas is styled through the CSSOM)');
-  report(Buffer.byteLength(src) <= 27648, `floaters: the file stays within its budget of about 27 KB (at most 27,648 bytes; now ${Buffer.byteLength(src)} bytes)`);
+  const CAP = 27648 + 10 * 1850;  // the first 12 families keep the 27,648 bytes they had; each of the ten 1.8 families adds 1,850
+  report(Buffer.byteLength(src) <= CAP, `floaters: the file stays within its budget (27,648 bytes for the first 12 families and 1,850 for each of the ten added in 1.8: ${CAP} bytes; now ${Buffer.byteLength(src)} bytes)`);
   report(/function isDark\(\)/.test(src) && /pageIsDark\(\) in sparkle_trail\.js/.test(src) && /copied from fairy_cursor\.js/.test(src), 'floaters: the isDark() rule is the copied one and the header says where it came from');
 
   // ---- 1. API and the one canvas ----
   let page = await open('f-sakura.html');
   await frames(page, 4);
-  await check('floaters: API exposes the 12 families, a palettes list, start / destroy / active / preview', () => page.evaluate((F) => {
+  await check('floaters: API exposes the 22 families, a palettes list, start / destroy / active / preview', () => page.evaluate((F) => {
     const A = SparkleThatPage.ambientFloaters;
     const ok = JSON.stringify([...A.families].sort()) === JSON.stringify([...F].sort()) && ['start', 'destroy', 'active', 'preview', 'state'].every(k => typeof A[k] === 'function') && A.palettes.join() === 'candy,neon,meadow';
     return [ok, A.families.join()];
@@ -162,7 +207,13 @@ try {
       const p = await px(page), s = await state(page);
       return [p && p.n > 150 && s.count === 40 && s.family === f && page.__errors.length === 0, `pixels ${p && p.n}, count ${s.count}, family ${s.family}, errors ${page.__errors[0] || 'none'}`];
     });
-    await check(`floaters: ${f} moves as ${MOTION[f]}`, async () => {
+    if (PATHS[MOTION[f]]) await check(`floaters: ${f} moves as ${MOTION[f]}`, async () => {
+      const P = [...Array(40)].map(() => [[]]); let jumps = 0;
+      const seen = await record(page, () => SparkleThatPage.ambientFloaters.state().items.map(i => [i.x, i.y]), 100, 160);
+      for (const items of seen) items.forEach(([x, y], j) => { const r = P[j][P[j].length - 1], q = r[r.length - 1]; if (q && Math.hypot(x - q[0], y - q[1]) > 40) { jumps++; P[j].push([[x, y]]); } else r.push([x, y]); });
+      return PATHS[MOTION[f]](P.map(r => r.filter(x => x.length > 1)), jumps);
+    });
+    else await check(`floaters: ${f} moves as ${MOTION[f]}`, async () => {
       const a = await state(page), pa = await px(page); await page.clock.runFor(1100); const b = await state(page);
       const dx = [], dy = [];
       a.items.forEach((it, i) => { const ddx = b.items[i].x - it.x, ddy = b.items[i].y - it.y; if (Math.abs(ddx) < 250 && Math.abs(ddy) < 250) { dx.push(ddx); dy.push(ddy); } });
@@ -175,7 +226,8 @@ try {
       else if (MOTION[f] === 'stay') {  // twinkle in place: nobody leaves its spot, but the picture changes over time
         const alphas = []; for (let i = 0; i < 8; i++) { alphas.push((await px(page)).alpha); await page.clock.runFor(250); }
         const lo = Math.min(...alphas), hi = Math.max(...alphas); ok = maxMove < 9 && (hi - lo) / hi > 0.03; detail += `, brightness range ${(100 * (hi - lo) / hi).toFixed(1)}%`;
-      } else {  // wander: moves in every direction, and blinks
+      } else if (MOTION[f] !== 'wander') return [false, `no check for the motion "${MOTION[f]}"`];
+      else {  // wander: moves in every direction, and blinks
         const alphas = []; for (let i = 0; i < 12; i++) { alphas.push((await px(page)).alpha); await page.clock.runFor(260); }
         const lo = Math.min(...alphas), hi = Math.max(...alphas);
         const why = [mean(dx.map(Math.abs)) > 1.5 || 'mean |dx| not over 1.5', Math.abs(med(dx)) < 6 || '|median dx| not under 6', (hi - lo) / hi > 0.05 || 'blink range not over 5%'].filter(w => w !== true);
@@ -185,6 +237,24 @@ try {
     });
     await page.__ctx.close();
   }
+
+  // a ghost must be invisible at the moment it moves house, and a planet's moon must go round: one item at a time, by pixels
+  page = await open('f-ghosts.html', {}, true, true);
+  await check('floaters: a ghost is fully faded out when it moves to a new place, and solid in between', async () => {
+    await page.evaluate(() => document.documentElement.setAttribute('data-floaters-count', '1')); 
+    const seen = await record(page, () => { const it = SparkleThatPage.ambientFloaters.state().items[0], c = document.querySelector('.stp-floaters'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let a = 0; for (let i = 3; i < d.length; i += 4) a += d[i]; return [it.x, it.y, a]; }, 100, 240);
+    const most = Math.max(...seen.map(q => q[2])), at = seen.flatMap((q, i) => i && Math.hypot(q[0] - seen[i - 1][0], q[1] - seen[i - 1][1]) > 40 ? [[seen[i - 1][2], q[2]]] : []);
+    // nothing at all is drawn in the last picture before the move; the first one after it is up to 100 ms into the fade in
+    return [at.length >= 1 && at.every(q => q[0] === 0 && q[1] < most * 0.1) && most > 20000, `moves ${at.length}, ink before and after each ${JSON.stringify(at)}, most ${most}`];
+  });
+  await page.__ctx.close();
+  page = await open('f-planets.html', {}, true, true);
+  await check("floaters: a planet's moon goes round it (the drawing reaches further left, then further right, of the planet)", async () => {
+    await page.evaluate(() => document.documentElement.setAttribute('data-floaters-count', '1')); 
+    const off = await record(page, () => { const it = SparkleThatPage.ambientFloaters.state().items[0], c = document.querySelector('.stp-floaters'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0, s = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) { n++; s += ((i - 3) / 4) % c.width; } return (s / n - it.x) / it.s; }, 200, 60);
+    const lo = Math.min(...off), hi = Math.max(...off); return [hi - lo > 0.08, `centre of the drawing swings from ${lo.toFixed(3)} to ${hi.toFixed(3)} radii`];
+  });
+  await page.__ctx.close();
 
   // ---- 3. old names, aliases, odd names ----
   for (const n of [...OLD_NAMES, 'snow', 'nonsense', 'constructor', '__proto__', 'toString']) {
@@ -397,21 +467,24 @@ try {
 
   // ---- 13. the guide ----
   let md = ''; try { md = fs.readFileSync(path.join(SKILL, 'references/floaters.md'), 'utf8'); } catch {}
-  report(md.length > 2000 && FAMILIES.every(f => new RegExp('`' + f + '`').test(md)), 'floaters guide: references/floaters.md exists and names all 12 families', `${md.length} bytes`);
+  report(md.length > 2000 && FAMILIES.every(f => new RegExp('`' + f + '`').test(md)), 'floaters guide: references/floaters.md exists and names all 22 families', `${md.length} bytes`);
   const rows = md.split('\n').filter(l => /^\|\s*\[/.test(l) && /https?:\/\//.test(l));
   report(rows.length >= 5 && rows.every(r => /checked 2026-11-11|not checked/i.test(r)), 'floaters guide: every source row says "checked 2026-11-11" or "not checked"', `${rows.length} rows, ${rows.filter(r => !/checked 2026-11-11|not checked/i.test(r)).length} without`);
   report(/## The quality bar/.test(md) && /## Anatomy/.test(md) && /## Adding a family/.test(md) && /## Where to look/.test(md) && /franchise/i.test(md), 'floaters guide: has the quality bar, anatomy, adding a family, where to look and the no-franchise rule');
 
   // ---- 14. the gallery ----
   page = await open(GALLERY);
-  await check('floaters gallery: one card per family (12), each with a light and a dark picture that really has drawn pixels', async () => {
+  await check('floaters gallery: one card per family (22), each with a light and a dark picture that really has drawn pixels', async () => {
     await page.waitForSelector('.card');
     const r = await page.evaluate(() => [...document.querySelectorAll('.card')].map(c => ({ f: c.dataset.family, px: [...c.querySelectorAll('canvas')].map(cv => { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) n++; return n; }) })));
     // a blank picture has 0 solid pixels; the sparse dust picture has about 235 in CI's headless Chromium
-    return [r.length === 12 && r.every(c => c.px.length === 2 && c.px.every(n => n > 120)) && page.__errors.length === 0, r.map(c => c.f + ':' + c.px).join(' ') + ' errors ' + page.__errors.join(';')];
+    return [r.length === 22 && r.every(c => c.px.length === 2 && c.px.every(n => n > 120)) && page.__errors.length === 0, r.map(c => c.f + ':' + c.px).join(' ') + ' errors ' + page.__errors.join(';')];
   });
+  await check('floaters gallery: the number written on the page and in its description is the real one, and every card has its own line of text', () => page.evaluate(() => {
+    const n = SparkleThatPage.ambientFloaters.families.length, t = document.getElementById('count').textContent, m = document.querySelector('meta[name="description"]').content, b = [...document.querySelectorAll('.card .brief')].map(e => e.textContent.trim());
+    return [t === String(n) && m.includes(n + ' families') && b.length === n && b.every(x => x.length > 20) && new Set(b).size === n, `families ${n}, page says ${t}, empty lines ${b.filter(x => !x).length}`]; }));
   await check('floaters gallery: cards are not buttons that hold buttons — each card has one real <button> that chooses it (aria-pressed), and no role="button" anywhere', () => page.evaluate(() => {
-    const cards = [...document.querySelectorAll('.card')], ok = cards.length === 12 && cards.every(c => !c.hasAttribute('role') && !c.hasAttribute('aria-pressed') && !c.hasAttribute('tabindex') && c.querySelector('button.pick[aria-pressed]'))
+    const cards = [...document.querySelectorAll('.card')], ok = cards.length === 22 && cards.every(c => !c.hasAttribute('role') && !c.hasAttribute('aria-pressed') && !c.hasAttribute('tabindex') && c.querySelector('button.pick[aria-pressed]'))
       && document.querySelectorAll('[role="button"]').length === 0;
     return [ok, `${cards.length} cards, role=button ${document.querySelectorAll('[role="button"]').length}, picks ${document.querySelectorAll('button.pick').length}`]; }));
   await check('floaters gallery: the card\'s button makes that family the page\'s live floaters, shows "Now floating: it", marks only that card', async () => {

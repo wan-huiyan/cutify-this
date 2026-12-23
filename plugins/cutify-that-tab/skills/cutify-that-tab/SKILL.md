@@ -4,27 +4,26 @@ description: |
   Add a cute, hand-authored SVG favicon to a web app — the tiny icon that
   shows in the browser tab. Use when the user asks to add a favicon, browser
   tab icon, tab logo, page icon, site icon, or "cute thing in the tab," or
-  says the current tab shows a blank/default square. Three techniques: (A)
-  emoji-as-favicon via inline SVG data URI, zero assets; (B) gradient mascot
-  blob, a soft blob with a face from circles and a curved smile; (C) 16×16
-  pixel-art sticker on an integer grid with shape-rendering="crispEdges".
-  Ships 78 starters (56 pixel mascots, 22 emotion blobs) in 7 styles (kawaii
-  pixel, 1-bit silhouette, Game Boy, NES outline, die-cut sticker, chibi blob,
-  riso two-ink), a style gallery, a favicon builder, sleepy mood icons, a
-  tab-size preview, and check-favicon.py, which fails an icon that vanishes on
-  any of Chrome's four tab colours. Covers the `<link rel="icon">` recipe,
-  the dark-mode pair and cache-busting. Skip for a corporate or photographic
-  logo.
+  says the current tab shows a blank/default square. Ships 118 starters: 40
+  buddies (outlined characters with a white sticker edge, the default for
+  cute), 56 pixel mascots and 22 older gradient blobs, in 8 styles (buddy
+  sticker, kawaii pixel, 1-bit silhouette, Game Boy, NES outline, die-cut
+  sticker, chibi blob, riso two-ink), plus emoji-as-favicon with no file at
+  all. Includes a style gallery, a favicon builder, a sleeping twin for every
+  buddy, a tab-size preview, and check-favicon.py, which fails an icon that
+  vanishes on any of Chrome's four tab colours. Covers the `<link rel="icon">`
+  recipe, the dark-mode pair and cache-busting. Skip for a corporate or
+  photographic logo.
 author: Huiyan Wan
 version: 1.14.1
 date: 2026-10-28
 ---
 
-# Cutify That Tab ✨
+# Cutify That Tab
 
-Put something cute in the browser tab. Three techniques, all SVG, all
-hand-authorable in one file: a gradient blob, a 16×16 pixel-art mascot, or
-just an emoji. Spend ten minutes making the tab delightful.
+Put something cute in the browser tab, as one SVG file. Start from a buddy
+(`examples/buddy_<name>.svg`) unless the user wants something else: copy the
+file, add one `<link>`, done.
 
 ## Problem
 
@@ -42,41 +41,52 @@ a polished brand mark, photographic logo, or multi-platform icon pack
 
 ## Solution
 
-### Step 1 — pick the technique (vibe-driven)
+### Step 1 — pick the technique
 
-Pick before authoring (switching mid-way is wasted work). When in doubt,
-show options A-C with renders (AskUserQuestion preview); don't pick on first ask.
-
-| # | Technique | Effort | When to pick it |
+| | Technique | Effort | When to pick it |
 |---|---|---|---|
-| **A** | **Emoji favicon** | 0 min — one `<link>` tag | Instant-cute, zero asset files, OK with the OS's emoji font (differs on Mac / Windows / Linux). Examples: 🦊 🦦 🍡 🌈 🪼 🐸 🌷 |
-| **B** | **Gradient mascot blob** | 5-10 min | App has a brand gradient and the favicon should rhyme with it. Soft, friendly. ~12 SVG elements. |
-| **C** | **16×16 pixel-art sticker** | 10-15 min | Indie / "internal tool with personality" vibe. Pixel-perfect at native tab size. ~10 `<rect>` elements. |
+| **D** | **Buddy sticker** (default) | 1 min: copy a file | "Make it cute". 40 characters with an ink outline and a white edge, so they read on light and dark tabs without a second file. |
+| **C** | **16×16 pixel art** | 1 min to copy, 10-15 to draw | Retro or indie feel, or a mascot of your own drawn cell by cell. |
+| **A** | **Emoji favicon** | 0 min: one `<link>` tag | No asset file wanted. Looks different on Mac, Windows and Linux. |
+| **B** | **Gradient blob** | 5-10 min | The older look: a face on a gradient square. It reads as a generic app icon, and most of the 22 differ only in colour and expression, which 16 px hides. Pick it only when the user asks for it or the icon must carry a brand gradient. |
 
-**Then explore styles before drawing the final icon** (skip if the user already
-named a style or mascot). Without this, every project gets the same pink cat.
+**Show choices before the final icon** (skip if the user already named a style
+or mascot). Without this, every project gets the same cat.
 
-1. Open `examples/styles.html`: seven styles from `references/styles.md` (kawaii
-   pixel, 1-bit silhouette, Game Boy, NES outline, die-cut sticker, chibi blob,
-   riso two-ink), the same cat in each, on all four tab colours.
-2. Draw 6 rough candidates across at least 3 styles. Choose styles with a real
-   random draw, not habit, then add one the brief clearly suggests:
-   `python3 -c "import random; print(random.sample(['kawaii pixel','1-bit silhouette','game boy','nes outline','die-cut sticker','chibi blob','riso two-ink'], 3))"`
-3. Run `scripts/check-favicon.py` on each; drop any that FAIL.
-4. Show the 3 most different (in `examples/preview.html` or AskUserQuestion
-   previews) and let the user pick. Record their choice, in their words, as a
-   comment in the SVG.
+1. Pick 3 buddies that fit the product, not just the cat (`letter` for mail,
+   `calendar` for booking, `sprout` for a new project), and add one icon in a
+   different style if the brief suggests it. `examples/styles.html` shows the
+   same cat in all eight styles, then all 40 buddies; rules for each style are
+   in `references/styles.md`.
+2. Run `scripts/check-favicon.py` on each; drop any that FAIL.
+3. Show them at 16 px (`examples/preview.html`, or AskUserQuestion previews) and
+   let the user pick. Record the choice, in their words, as a comment in the SVG.
 
-Want something outside the seven? `references/styles.md` lists sources to study
-(with checked licences) and the styles that don't survive 16 px.
-
-**Or build it:** open `examples/builder.html` (works from `file://`). Pick a subject, style and colour; it draws the
-16×16 SVG, shows it at real size on the four tab colours, and badges each one with the same dE ≥ 22.5 rule as
-`scripts/check-favicon.py` (a JavaScript port that measures one body colour per icon, like the script). For 1-bit
-silhouettes it offers the dark pair. Copy or download the SVG, then still run `scripts/check-favicon.py` on the
-file you ship. Chibi blob is vector, so draw it by hand from `style_chibi_cat.svg`.
+**Or use the builder:** `examples/builder.html` (works from `file://`). Pick a style
+and a character; it shows the icon at real size on the four tab colours with a
+JavaScript port of `scripts/check-favicon.py`, and gives the SVG and the `<link>` to
+copy, with the sleeping twin or the 1-bit dark pair if wanted. Still run
+`scripts/check-favicon.py` on the file you ship.
 
 ### Step 2 — author the SVG
+
+#### D · Buddy sticker (default)
+
+Copy `examples/buddy_<name>.svg`: cat, bunny, chick, frog, bear, panda, fox, shiba,
+hamster, koala, pig, capybara, penguin, sheep, axolotl, octopus, bee, dino, unicorn,
+strawberry, avocado, toast, onigiri, boba, egg, mushroom, pudding, ghost, calendar,
+heart, star, cloud, moon, sun, cactus, sprout, mug, letter, bulb, robot.
+
+To match a brand, change the body fill and leave the ink and the white edge alone.
+Drawing a new one: two groups, `<g data-role="edge">` then `<g data-role="art">`; every
+outlined shape in the art is repeated in the edge group with a wider white stroke.
+Ink at least 0.75 px and edge at least 0.5 px at 16 px; the checker measures both.
+Smallest details at a true 16 px: `sheep`, `axolotl`, `robot` and `bee`. Prefer the
+others when most users are on 1x screens.
+
+They are the characters of `adopt-that-buddy`, redrawn for 16 px by
+`scripts/make-buddy-icons.mjs` (needs the whole cutify-this repo; the icons do not).
+For a buddy with a mood or a hat at 32 px and up, use that skill's `still.mjs`.
 
 #### A · Emoji (zero file)
 
@@ -90,7 +100,7 @@ Inline the emoji as a `<text>` element in a data URI on the `<link>`:
 viewBox with room for descenders. **Single quotes around `href=`** so the SVG
 can use double quotes. Swap emojis by changing one character.
 
-#### B · Gradient mascot blob
+#### B · Gradient mascot blob (older look)
 
 Reuses the app's brand gradient via `<linearGradient>`. Eyes are two
 `<circle>`s, the smile is a quadratic `<path>`:
@@ -275,7 +285,7 @@ size** (~14-16px wide), not the enlarged SVG.
 1. Open the page in a tab. Cute? Legible? Or muddy/clipped?
 2. Muddy: forgot `shape-rendering="crispEdges"` on pixel art? Clipped: pull the
    artwork 1-2px in from each viewBox edge.
-3. Text illegible: bump font-weight to 800-900, drop a letter, or switch to B/C.
+3. Text illegible: bump font-weight to 800-900, drop a letter, or switch to a buddy or pixel art.
 4. Mascot partly invisible on a grey or cream tab? →
    `references/troubleshooting.md#silhouette-vanished-into-the-tab-background-r1-to-r4`
 
@@ -290,7 +300,9 @@ show at tab size). Two bundled tools:
   body-vs-tab colour difference (CIEDE2000 >= 22.5; WCAG ratio cannot tell pale
   pink from grey) and `?v=`. Exit 0 = pass, **1 = FAIL**, **3 = UNCHECKED** (a
   check could not run, e.g. paths/circles with no tile: not a pass); WARNs
-  (1-cell margin, light icon on dark tabs) do not change it. `--self-test` proves
+  (1-cell margin, light icon on dark tabs) do not change it. A buddy-style file is
+  judged on its two rings: on each tab the better of ink and edge must pass. That
+  proves the outline shows, not that the face is readable, so still look. `--self-test` proves
   the FAIL paths still fire.
 
 A flat dark-`<body>` preview misses tab-edge blending and bodies that vanish on a
@@ -302,9 +314,8 @@ colours, the tab-strip mock HTML and the manual preview loop:
 
 Optional, after the icon exists. The mascot falls asleep at night and while the tab is in the background; the page can
 also show it sad (an error) or starry-eyed (a success). Files and demo: `examples/moods/` (`moods.html` shows every
-mascot awake vs asleep on the four tab colours; open it straight from disk (double-click or `open`), which loads all 192 images. Do not
-serve it with `python3 -m http.server`: that server is single-threaded and resets connections when the page asks for
-that many images at once).
+mascot awake and asleep; open it straight from disk. Do not serve it with `python3 -m http.server`: that server is
+single-threaded and resets connections when a page asks for hundreds of images at once).
 
 ```html
 <link rel="icon" type="image/svg+xml" href="/static/mochi_cat.svg"
@@ -323,14 +334,15 @@ that many images at once).
 - **With `sparkle-that-page`'s `tab_title_peekaboo.js`:** its away icon wins while the tab is hidden, and the mood icon
   comes back when the tab is visible again. Mechanism: while hidden, the mood script leaves a link whose `href` somebody else
   changed. Script load order does not matter; an explicit `set('sad')` still shows while hidden.
-- **Making the sleep file:** copy the awake starter, keep the body and palette, close the eyes as 3-cell curves (ends one
+- **Making the sleep file** (pixel art): copy the awake starter, keep the body and palette, close the eyes as 3-cell curves (ends one
   row above the middle cell, every cell 1 high), and add a 3x3 `z` (top bar leaning right, centre cell, bottom bar leaning
   left; a plain bar-stem-bar reads as an `I`). Put the `z` in free air if the mascot has a free corner (indigo-400
   `#818cf8` reads on light and dark tabs), otherwise on the body in a darker or lighter shade of its own colour. A tile
   mascot keeps the `z` inside the tile. Run `scripts/check-favicon.py` on it like any other icon.
-- **Shipped:** sleep files for mochi cat, bunny, bear, frog, fox, chick, panda, corgi, axolotl and ghost, plus a sad and a
+- **Shipped:** `buddy_<name>_sleep.svg` for all 40 buddies, in the same crop as the awake file so the icon does not jump;
+  pixel sleep files for mochi cat, bunny, bear, frog, fox, chick, panda, corgi, axolotl and ghost, plus a sad and a
   starry mochi cat. No nightcaps: the `z` already uses the free space. The awake icon is the starter in `examples/`
-  (`../pixel_<name>.svg`), not a copy, so copy both files into your project.
+  (`../buddy_<name>.svg` or `../pixel_<name>.svg`), not a copy, so copy both files into your project.
 - Tab icons do not animate: the swap runs on `visibilitychange` and once a minute for the clock.
 
 ## Verification
@@ -347,9 +359,9 @@ that many images at once).
       not check, so look at `examples/preview.html` yourself)
 
 ## Example
-"The tab is empty, can we put a cute logo on it?" → show options A/B/C with
-previews → user picks "C: mochi-cat" → write `static/favicon.svg` (10 rects) →
-add the `<link>` to the template → serve; force-refresh. ~10 minutes.
+"The tab is empty, can we put a cute logo on it?" → show three buddies at
+16 px → user picks the fox → copy `buddy_fox.svg` to `static/favicon.svg` →
+add the `<link>` to the template → serve; force-refresh.
 
 ## Notes
 
@@ -361,7 +373,7 @@ PNG fallback if you have users there, next to the SVG link:
 **Common gotchas**
 - **`<text>` in SVG favicons uses the system font**, not webfonts (they load
   after the favicon): `-apple-system, system-ui, sans-serif`. Emojis likewise
-  render in the OS's emoji font; if consistency matters, use Technique B/C.
+  render in the OS's emoji font; if consistency matters, use a buddy or pixel art.
 - **`width=` / `height=` on the SVG root are optional** when `viewBox` is set;
   the browser scales to the tab's native size (14-32px). Don't hardcode.
 - **Dark tab bars don't auto-invert favicons.** Use the two-file `<link media>`
@@ -374,14 +386,14 @@ PNG fallback if you have users there, next to the SVG link:
 
 ## Examples directory
 
-`examples/` ships 78 starter SVGs (13-25 lines each; copy, then change colours
-and grid positions); `README.md` has thumbnails. Plus 5 **style specimens**
-(`style_gameboy_cat`, `style_nes_cat`, `style_diecut_cat`, `style_chibi_cat`,
-`style_riso_cat`) and `styles.html`, which shows all seven styles side by side.
-`examples/moods/` (see Moods above) ships 12 more SVGs (10 sleep variants, a sad and a starry mochi cat),
-`favicon_mood.js` and `moods.html`. They live in the subfolder, so the 78 count above is unchanged.
+`examples/` ships 118 starter SVGs: 40 buddies (listed under D above), 56 pixel mascots and
+22 gradient blobs. Plus 5 **style specimens** (`style_gameboy_cat`, `style_nes_cat`,
+`style_diecut_cat`, `style_chibi_cat`, `style_riso_cat`) and `styles.html`.
+`examples/moods/` ships 52 more SVGs (40 sleeping buddies, 10 sleeping pixel mascots, a sad and a
+starry mochi cat), `favicon_mood.js` and `moods.html`. `buddy_icons.js` is the buddies as strings, for the
+pages here; an app does not need it.
 
-**Gradient blobs (Option B — 22 emotion variants):** `blob_brand_grad.svg` happy, sunset gradient ·
+**Gradient blobs (Option B, the older look, 22):** `blob_brand_grad.svg` happy, sunset gradient ·
 `blob_mint.svg` wink, mint→cyan · `blob_heart_eyes.svg` in love · `blob_smug.svg` smug / smirk ·
 `blob_surprise.svg` gasping (O mouth) · `blob_starry.svg` amazed / starry-eyed ·
 `blob_kissy.svg` kissy + blush · `blob_wide_eye.svg` anime / big-eyed ·
@@ -410,7 +422,7 @@ and grid positions); `README.md` has thumbnails. Plus 5 **style specimens**
 
 ## See also
 
-`references/styles.md` (seven 16 px styles, sources to study) ·
+`references/styles.md` (eight 16 px styles, sources to study) ·
 `references/troubleshooting.md` (R1-R4 diagnosis, two files, two-margin rule, tab
 colours, preview loop) · `CHANGELOG.md` · `frontend-design` (broader UI design) ·
 `claude-design-handoff-bundle` (implementing a designer's specific mark)

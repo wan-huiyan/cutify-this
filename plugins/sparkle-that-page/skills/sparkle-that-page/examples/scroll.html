@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every scroll companion — sparkle-that-page</title>
-<meta name="description" content="Every scroll companion in sparkle-that-page: climbing cat, bunny, bear and frog, a sprout, a rocket, a caterpillar, a moon and a balloon, each in four states, on light and dark pages. Click one and scroll to watch it travel.">
+<meta name="description" content="Every scroll companion in sparkle-that-page: seven pixel climbers, a boba cup that empties, a bookworm, a snail, a spider, a train, a pufferfish, a sprout, a rocket, a caterpillar, a moon and a balloon, each in four states, on light and dark pages. Click one and scroll to watch it travel.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2140' d='M3 2h2v1H3zM11 2h2v1h-2zM2 3h1v2H2zM13 3h1v2h-1zM2 5h12v9H2z'/%3E%3Cpath fill='%23fff' d='M3 3h2v2H3zM11 3h2v2h-2zM3 5h10v8H3z'/%3E%3Cpath fill='%231f2937' d='M5 8h1v2H5zM10 8h1v2h-1zM7 11h2v1H7z'/%3E%3Cpath fill='%23f472b6' d='M4 11h1v1H4zM11 11h1v1h-1z'/%3E%3C/svg%3E">
 <!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html -->
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
@@ -33,7 +33,7 @@
   .wear { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
   .wear .pic { width:40px; height:40px; flex:none; display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .wear .pic svg { max-width:40px; max-height:40px; width:auto; height:auto; }
-  .wear .k { display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); line-height:1.2; }
+  .wear .k { display:block; font-size:12px; color:var(--mute); line-height:1.2; }
   .wear b { display:block; font-size:15px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .toggle { flex:none; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:6px 12px 6px 8px; border-radius:999px;
             border:1px solid var(--line); background:var(--chip); color:var(--fg); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
@@ -110,7 +110,7 @@
 <main>
   <a class="back" href="./demo.html">← back to the live demo</a>
   <h1>Every scroll companion</h1>
-  <p class="sub">Nine little companions that show how far down the page you are, plus the two classics. Click a card and that one joins this page: scroll slowly to see it move, flick fast to see it hold on, and reach the bottom to see it cheer.</p>
+  <p class="sub">Eighteen little companions that show how far down the page you are, plus the two classics. Click a card and that one joins this page: scroll slowly to see it move, flick fast to see it hold on, and reach the bottom to see it cheer.</p>
   <p class="sub">Each card shows the four states the companion goes through, drawn by the same <code>SparkleThatPage.scrollIndicator.svg()</code> the live one uses, then the same four at their real size on a white page and on a dark one.</p>
   <p class="hint" id="hint" hidden></p>
   <ul class="chips" id="chips" aria-label="Jump to a group"></ul>
@@ -118,17 +118,17 @@
 
   <section class="room">
     <h2>Keep scrolling</h2>
-    <p>The companion you picked is travelling with you. A slow scroll gets the "moving" pose and a gentle sway. A quick flick of the wheel or a swipe gets "holding on": a worried face, wind lines and a little shiver, until you stop.</p>
+    <p>The companion you picked is travelling with you. A slow scroll gets the "moving" pose and a gentle sway. A quick flick of the wheel or a swipe gets "holding on": a worried face, wind lines and a little shiver, until you stop. The snail hides in its shell and the pufferfish puffs up.</p>
     <p>None of this blocks a click: the companion and its dotted rail let every click pass through to the page underneath.</p>
   </section>
   <section class="room tall">
     <h2>Almost there</h2>
-    <p>Progress is honest: 0 at the top of the page, 1 at the very bottom. The climber's place on its rail, the rocket's height, the caterpillar's distance, the sprout's leaves and the moon's phase all read that one number.</p>
+    <p>Progress is honest: 0 at the top of the page, 1 at the very bottom. The climber's place on its rail, the rocket's height, the snail's trail, the tea left in the cup, the bookworm's pile and the moon's phase all read that one number.</p>
     <p>Try the dark switch at the top while you scroll: the companion repaints straight away, with a light outline that stays readable on a dark page.</p>
   </section>
   <section class="room tall">
     <h2>The end</h2>
-    <p>This is the bottom of the page. Your companion should be cheering now: arms up, sparkles, a happy face, and one little hop. Scroll up a bit and back down to see it again.</p>
+    <p>This is the bottom of the page. Your companion should be cheering now: a happy face, one little hop, and something of its own, such as a strawberry, a graduation cap or a treasure chest. Scroll up a bit and back down to see it again.</p>
   </section>
   <footer>Add one to your page: put the attributes from a card on <code>&lt;html&gt;</code> and load <code>scroll_indicator.js</code>. How to draw a new companion: <a href="../references/scroll-mascots.md">references/scroll-mascots.md</a>.</footer>
 </main>
@@ -146,7 +146,17 @@
       { f: "mascot", m: "cat", name: "Cat", what: "White with pink ears. The default, and a close redraw of the 1.x mascot." },
       { f: "mascot", m: "bunny", name: "Bunny", what: "Peach, with tall pink-lined ears." },
       { f: "mascot", m: "bear", name: "Bear", what: "Honey brown, with a cream muzzle and round ears." },
-      { f: "mascot", m: "frog", name: "Frog", what: "Lime green, with its eyes on two bumps." } ] },
+      { f: "mascot", m: "frog", name: "Frog", what: "Lime green, with its eyes on two bumps." },
+      { f: "mascot", m: "koala", name: "Koala", what: "Grey, with big side ears and a big nose." },
+      { f: "mascot", m: "octopus", name: "Octopus", what: "Coral, on curly arms. It hugs the rail when you flick fast." },
+      { f: "mascot", m: "sloth", name: "Sloth", what: "Hangs by one long arm, and by two when you hurry it." } ] },
+    { id: "scenes", title: "Little scenes", brief: "Smooth drawings with an ink outline, in the style of the adopt-that-buddy characters. Each one tells a small story from the top of the page to the bottom.", looks: [
+      { f: "boba", name: "Boba", what: "A full cup in the corner. The tea goes down as you read, the pearls leave one by one, and it is empty at the end.", strip: true },
+      { f: "bookworm", name: "Bookworm", what: "One book at the top of the page, five at the bottom, and then a graduation cap.", strip: true },
+      { f: "snail", name: "Snail", what: "Leaves a trail along the bottom edge as long as the way it has come. Hides in its shell on a fast scroll, and finds a strawberry." },
+      { f: "spider", name: "Spider", what: "Lets itself down on its own thread, in eight socks, and picks a daisy at the end." },
+      { f: "train", name: "Train", what: "Runs on a track along the bottom edge with a chick in the wagon. Puffs harder when you scroll." },
+      { f: "puffer", name: "Pufferfish", what: "Sinks down the rail to a treasure chest. A fast scroll makes it puff up." } ] },
     { id: "growers", title: "Growers", brief: "These stay in the corner and change instead of travelling: the page's progress is how much they have grown or filled.", looks: [
       { f: "sprout", name: "Sprout", what: "A pot with a face. The stem grows and a leaf unfolds at each step; it flowers at the bottom.", strip: true },
       { f: "moon", name: "Moon", what: "Sleepy and new at the top, full and beaming at the bottom.", strip: true } ] },
@@ -154,7 +164,7 @@
       { f: "rocket", name: "Rocket", what: "Rises up the rail, roars on a fast scroll, and lands on a little moon at the end." },
       { f: "balloon", name: "Balloon", what: "Floats up the rail on its string and bobs at the top." },
       { f: "caterpillar", name: "Caterpillar", what: "Crawls left to right along the bottom edge, and finds a leaf at the end." } ] },
-    { id: "classics", title: "The classics", brief: "The two from 1.x, now with dark-page colours: they flip the same classes, so you can style them yourself.", looks: [
+    { id: "classics", title: "The classics", brief: "The two from version 1. They flip the same classes, so you can style them yourself.", looks: [
       { f: "ring", name: "Ring", what: "A filling percentage ring, bottom-right, with a gentle idle bob." },
       { f: "comet", name: "Comet", what: "A thin bar along the top with a star for a head." } ] }
   ];

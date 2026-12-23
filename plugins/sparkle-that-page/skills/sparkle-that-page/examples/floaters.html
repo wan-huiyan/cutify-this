@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every floater - sparkle-that-page</title>
-<meta name="description" content="Every ambient floater in sparkle-that-page: 12 families drawn as paths, on light and dark pages. Click one to make it float on this page.">
+<meta name="description" content="Every ambient floater in sparkle-that-page: 22 families drawn as paths, on light and dark pages. Click one to make it float on this page.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 88C8 55 14 14 38 14C46 14 50 20 50 26C50 20 54 14 62 14C86 14 92 55 50 88Z' fill='%23f472b6'/%3E%3C/svg%3E">
 <!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html and wands.html -->
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
@@ -43,14 +43,14 @@
   main { position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:28px 16px 64px; }  /* above the floaters canvas (z-index 0), as the guide says */
   h1 { font-size:clamp(26px,5vw,36px); line-height:1.15; letter-spacing:-.01em; margin:0 0 8px; }
   .sub { margin:0 0 6px; max-width:62ch; color:var(--mute); }
-  .sub code { color:var(--fg); }
+  .sub code { color:var(--fg); overflow-wrap:anywhere; }
   .back { display:inline-block; margin:0 0 14px; font-size:13px; }
   .hint { margin:10px 0 0; padding:8px 12px; border:1px dashed var(--line); border-radius:10px; color:var(--mute); font-size:13px; max-width:62ch; }
   .cards { display:grid; grid-template-columns:1fr; gap:14px; margin-top:22px; }
   @media (min-width:700px)  { .cards { grid-template-columns:repeat(2,1fr); } }
   @media (min-width:1000px) { .cards { grid-template-columns:repeat(3,1fr); } }
 
-  .card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 14px 12px; cursor:pointer; transition:border-color .12s, box-shadow .12s; }
+  .card { position:relative; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 14px 12px; cursor:pointer; transition:border-color .12s, box-shadow .12s; }
   .card:hover { border-color:var(--accent); }
   .card.is-on { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
   .card h2 { margin:0 0 2px; font-size:17px; line-height:1.3; display:flex; align-items:center; gap:8px; }
@@ -61,11 +61,11 @@
   [data-theme="dark"] .pick[aria-pressed="true"] { color:#2a1020; }
   .brief { margin:0 0 10px; color:var(--mute); font-size:13.5px; }
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .sw { position:relative; border-radius:10px; border:1px solid var(--sw-line); overflow:hidden; }
+  .sw { min-width:0; border-radius:10px; border:1px solid var(--sw-line); overflow:hidden; }
   .sw.light { background:var(--sw-light); color:#6b6475; }
   .sw.dark { background:var(--sw-dark); color:#b9aed6; }
   .sw canvas { display:block; width:100%; height:130px; }
-  .tag { position:absolute; left:8px; bottom:4px; font-size:11px; }
+  .tag { display:block; padding:0 8px 5px; font-size:11px; }
   .pal { display:flex; gap:6px; margin-top:10px; }
   .pal button { min-height:30px; padding:3px 12px; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--fg); font:inherit; font-size:12.5px; cursor:pointer; }
   .pal button[aria-pressed="true"] { border-color:var(--accent); font-weight:700; }
@@ -89,8 +89,8 @@
 <main>
   <a class="back" href="./demo.html">&larr; back to the live demo</a>
   <h1>Every floater</h1>
-  <p class="sub">12 families, each drawn as shapes (no font characters), each with its own way of moving. Click a card and that family floats on this page, so you can watch how it moves. Every picture is drawn by the same <code>SparkleThatPage.ambientFloaters.preview()</code> the effect uses.</p>
-  <p class="sub">Each card shows the family on a light page (left) and a dark page (right). Use the switch above to turn this whole page dark and watch the floaters change colour as they fall.</p>
+  <p class="sub"><span id="count">22</span> families, each drawn as shapes (no font characters), each with its own way of moving. Click a card and that family floats on this page, so you can watch how it moves. Every picture is drawn by the same <code>SparkleThatPage.ambientFloaters.preview()</code> the effect uses.</p>
+  <p class="sub">Each card shows the family on a light page (left) and a dark page (right). Use the switch above to turn this whole page dark and watch the floaters change colour as they move.</p>
   <p class="hint" id="hint" hidden></p>
   <div class="cards" id="out"></div>
   <footer>Add one to your page: put <code>data-floaters</code> on <code>&lt;html&gt;</code> and load <code>ambient_floaters.js</code>. How to draw a new family: <a href="../references/floaters.md"><code>references/floaters.md</code></a>.</footer>
@@ -105,17 +105,27 @@
   var out = document.getElementById("out");
   var BRIEF = {
     sakura: "Cherry blossoms and loose petals, tumbling down on a slow zigzag.",
-    leaves: "Little leaves in green and autumn colours that swing as they fall.",
-    snowflake: "Six-armed flakes and soft round ones. Blue-grey on a light page so it shows on white.",
+    leaves: "Little leaves and ginkgo fans in green and autumn colours that swing as they fall.",
+    snowflake: "Six-armed flakes, some feathery and some with round tips. Blue-grey on a light page so it shows on white.",
     bubbles: "Shiny soap bubbles that wobble as they float up.",
-    dust: "Four-point sparkles that twinkle and drift. Takes a palette.",
-    fairydust: "Soft glowing motes, some with a tiny sparkle. Takes a palette.",
+    dust: "Small sugar stars and clusters of dots that twinkle and drift. Takes a palette.",
+    fairydust: "Tiny stars on the rise, each leaving a wobbly trail of specks. Takes a palette.",
     fireflies: "Little bugs that wander and blink. Made for dark pages, still visible on light ones.",
     dandelion: "Seeds under their parachutes, riding the wind sideways.",
     lanterns: "Paper lanterns that glow as they rise.",
     stars: "Plump stars that twinkle in place.",
     clouds: "Puffy clouds, some asleep, drifting slowly across.",
-    hearts: "Heart balloons that bob up on their strings."
+    hearts: "Heart balloons that bob up on their strings.",
+    paperplanes: "Folded planes gliding across with a dotted trail. Now and then one loops the loop.",
+    jellyfish: "They push themselves up, then sink back a little before the next push.",
+    goldfish: "Round fish swimming both ways. Sometimes one changes its mind and turns back.",
+    umbrellas: "Open umbrellas swinging down, until a gust lifts them up again.",
+    butterflies: "A burst of flapping, then a glide, in no particular direction.",
+    ghosts: "They fade in, hover for a while, fade out and turn up somewhere else.",
+    kites: "Kites flying a slow figure of eight, with bows rippling on their tails.",
+    notes: "Music notes hopping along, all on the same beat.",
+    planets: "Small planets, some ringed and asleep, each with a moon going round it.",
+    teabags: "Tea bags hanging from the top of the page. Two dunks, then a rest."
   };
   function el(tag, props) {
     var e = document.createElement(tag), i;

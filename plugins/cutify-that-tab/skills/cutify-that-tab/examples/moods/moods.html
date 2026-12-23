@@ -39,6 +39,10 @@
   .big { display:flex; flex-direction:column; align-items:center; gap:2px; width:84px; padding:6px 0 4px;
          border-radius:6px; border:1px solid rgba(128,128,128,.35); font:11px system-ui, sans-serif; }
   .big img { width:64px; height:64px; image-rendering:pixelated; }
+  .cast { display:grid; grid-template-columns:repeat(auto-fill, minmax(148px, 1fr)); gap:10px; }
+  .buddy { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); margin:0; }
+  .buddy figcaption { padding:6px 10px; font-size:12px; }
+  .buddy .on { display:flex; align-items:center; justify-content:space-around; padding:8px; }
   .live { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
   .live .btns { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
   button { font:inherit; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:var(--btn); color:var(--fg); cursor:pointer; }
@@ -60,20 +64,20 @@
 <body>
 <main>
   <h1>Tab icon moods</h1>
-  <p class="sub">Each mascot awake and asleep, at 16 px in a tab and as a 64 px pixelated enlargement, on the four Chrome
-    tab colours. Wiring and rules: <code>favicon_mood.js</code>, and the "Moods" section of <code>SKILL.md</code>.</p>
+  <p class="sub">The icon sleeps at night and while you are in another tab. Wiring: <code>favicon_mood.js</code>.</p>
 
   <section class="live">
     <strong>This page's own tab icon</strong>
-    <p class="sub" style="margin:2px 0 0">It sleeps between 18:00 and 07:00 and whenever you are in another tab. The buttons
-      are a page-state override: <code>CutifyTab.mood.set(...)</code>.</p>
+    <p class="sub" style="margin:2px 0 0">Bedtime is 18:00 to 07:00. The buttons override it with <code>CutifyTab.mood.set(...)</code>.</p>
     <div class="btns" id="btns"></div>
     <div class="readout" id="readout"></div>
   </section>
 
-  <h2 class="sec">Awake and asleep</h2>
-  <p class="sub">The sleep file keeps the starter's body and palette. The eyes become 3-cell curves and a small z appears, in the free
-    air when there is some, otherwise on the body.</p>
+  <h2 class="sec" id="buddies-h"></h2>
+  <div class="cast" id="buddies"></div>
+
+  <h2 class="sec">Pixel mascots</h2>
+  <p class="sub">Awake and asleep, at 16 px in a tab and enlarged to 64 px.</p>
   <div class="scroll"><div class="grid">
     <div class="head" id="head1"></div>
     <div id="sleepers"></div>
@@ -88,6 +92,7 @@
   </div></div>
 </main>
 <script src="favicon_mood.js"></script>
+<script src="../buddy_icons.js"></script>
 <script>
 const TABS = [
   ["Light active",   "#f0eee9", "#1f1f1f"],
@@ -122,6 +127,18 @@ function row(title, note, icons) {
 const head = id => document.getElementById(id).append(el("span"), ...TABS.map(([n, hex]) =>
   el("span", {}, n + " ", el("code", { textContent: hex }))));
 head("head1"); head("head2");
+
+// every buddy awake and asleep, at 16 and 48 px, on a light and a dark tab colour
+const names = Object.keys(window.CutifyTabBuddies);
+document.getElementById("buddies-h").textContent = `${names.length} buddies, awake and asleep`;
+for (const n of names) {
+  const on = i => {
+    const pic = (src, px, alt) => el("img", { src, alt, width: px, height: px });
+    const d = el("div", { className: "on" }, pic(`../buddy_${n}.svg`, 16, ""), pic(`../buddy_${n}.svg`, 48, n + " awake"), pic(`buddy_${n}_sleep.svg`, 48, n + " asleep"), pic(`buddy_${n}_sleep.svg`, 16, ""));
+    d.style.background = TABS[i][1]; return d;
+  };
+  document.getElementById("buddies").append(el("figure", { className: "buddy" }, on(0), on(2), el("figcaption", { textContent: n })));
+}
 
 const hasTile = { panda: "tile" };
 for (const m of MASCOTS) {

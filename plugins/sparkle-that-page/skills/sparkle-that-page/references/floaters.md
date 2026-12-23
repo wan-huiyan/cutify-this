@@ -36,8 +36,12 @@ A family is done when every line here is true. Check the last three by looking a
 - **Looked at at real size, on both pages.** Render the family at the size it floats (front items are 12 to 40 px
   across) on `#fffdf9` and on `#1c1633`. Squint: can you name it from its outline? The gallery's `preview()` is made
   for exactly this.
-- **Different from its siblings in shape and in movement.** Dust (four-point sparkles, drifting) and stars (plump
+- **Different from its siblings in shape and in movement.** Dust (sugar stars and dots, drifting) and stars (plump
   five-point, twinkling in place) are both "sparkly", so they differ in shape and in what they do.
+- **Two outline styles, one per family.** The first twelve have a thin edge in a deeper shade of their own colour
+  (`edge()`). The ten added in 1.8 follow the buddies: a warm ink outline (`#2b201b`, `ink()`), flat colour, one small
+  highlight, and a tiny face where a face belongs. On a dark page the ink outline disappears and the fill does the
+  work, so a loose line there (a tail, a string, feelers) needs a light colour (`k`), or it disappears too.
 - **Quiet.** Back-layer items never exceed alpha 0.5, with one exception: clouds on a dark page (see their row below).
   Nothing flashes faster than about once a second.
 
@@ -53,7 +57,10 @@ Each entry in `FAM` has the same few parts:
 | `ad` | Optional: on a dark page, the three layers' opacity instead of 0.5 / 0.75 / 1 (clouds use 0.85 / 0.92 / 1). |
 | `init(p, w, h)` | Optional: extra starting values. Stars and clouds remember where they started (`bx`, `by`). |
 | `mv(p, k, w, h, t)` | Moves one item. `k` is the time since the last frame in 60 Hz frames, so speed is the same on every screen. Wrap the item round when it leaves (`fall`, `rise`, `torus`). With `k = 0` it must not move the item at all: `preview()` calls it that way to set a pose. |
-| `dr(c, p)` | Draws one item. The canvas is already moved, turned and scaled to the item. Use `edge()` for a filled shape with an edge, `A()` to set opacity, `disc()` for circles. |
+| `ex` | For the inked families: how far the drawing reaches from its middle, in units. A see-through item made of several overlapping parts is then drawn solid on a small spare canvas and faded as one picture, so the parts do not show through each other. Too small a number cuts the drawing off at the edge. |
+| `pre(c, p)` | Optional: draws under the item without its turn (a plane's trail, a tea bag's string). |
+| `p.o` | Optional, set by `mv`: this item's own opacity (ghosts fade in and out). |
+| `dr(c, p)` | Draws one item. The canvas is already moved, turned and scaled to the item. Use `edge()` for a filled shape with an edge, `ink()` for the ink outline, `cord()` for an inked tube, `smile()` for a face (it skips the small back layer), `A()` to set opacity, `disc()` for circles. |
 
 Every item has the same fields: `ph` (a random phase), `w` (how fast the phase runs), `rot`, `v` (a coin flip for
 variety: a single petal instead of a blossom), `q` (its speed, set by its depth layer), `ci` (which colour).
@@ -64,17 +71,27 @@ Colours are looked up when drawn, not when made, so a light and dark flip repain
 | Family | Motion | One-line brief | The trap |
 |---|---|---|---|
 | `sakura` | falls, zigzags, flips | Five-petal blossoms with a notched tip, and loose petals. | Petals squash flat as they flip; keep the flip no thinner than half width or the blossom turns to a line. |
-| `leaves` | falls, swings like a pendulum | Leaves with a midrib and veins, green and autumn colours. | Leaf green on a dark page needs the lift, or it looks like mud. |
-| `snowflake` | falls slowly, sways | Six-armed flakes and soft round ones. Blue-grey on light pages. | White snow is invisible on a white page. Use a blue-grey and a soft wide edge; the test checks the contrast. |
+| `leaves` | falls, swings like a pendulum | Broad leaves with veins and ginkgo fans on a stalk, green and autumn colours. | A thin leaf that turns edge-on is a sliver: never squash it below about 0.7. Leaf green on a dark page needs the lift, or it looks like mud. |
+| `snowflake` | falls slowly, sways | Six-armed flakes, some feathery, some with a ball on each arm. Blue-grey on light pages. | A soft round disc reads as a dot on a map, not as snow. White snow is invisible on a white page. Use a blue-grey and a soft wide edge; the test checks the contrast. |
 | `bubbles` | rises, wobbles | Tinted circles with a white glint. | The white glint is invisible on a pale fill; tint the inside a little so it shows. |
-| `dust` | floats, twinkles | Four-point sparkles with curved sides. | Straight sides read as diamonds. Use curves that bow inward. |
-| `fairydust` | rises in a wobble, glows | Soft motes with a halo; a tiny sparkle in some. | The halo is flat circles, not blur. On a light page a halo at full strength looks like a stain. |
+| `dust` | floats, twinkles | Small sugar stars with blunt tips, and clusters of three dots. | A thin, sharp four-point sparkle is the stock picture for "AI". Keep the tips round and the middle plump, and let the dots carry half of it. |
+| `fairydust` | rises in a wobble | A tiny star with a trail of shrinking specks under it. | The trail is what tells it from `dust`. It used to be a dot in rings, which read as a target, and as a stain on a light page. A halo only under `neon`. |
 | `fireflies` | wanders, blinks | A tiny bug: head with feelers, a body, two soft wings swept back, a glowing tail end. | Dark ink on a light page and a light warm body (`#8f7f58`) on a dark one: a dark body on a dark page vanishes and leaves a glowing dot with ears. Keep the glow round the tail, not the whole bug. The test checks the body shows on `#111`. |
 | `dandelion` | drifts sideways on the wind | A seed under a fan of fine lines with dots at the ends. | The fan lines are thin: below about 10 px they turn grey, so this family starts at 11 px. |
 | `lanterns` | rises, glows, sways | A paper lantern with caps, ribs and a short tassel. | A long tassel looks like legs. Keep it short and curled. |
 | `stars` | twinkles in place | Plump five-point stars with rounded corners and a glint. | Sharp points vanish at small sizes. Inner radius at least half the outer one, and round the joins. |
 | `clouds` | drifts slowly, bobs | A puffy cloud; the bigger ones are asleep, with blush. | The face has to stay inside the body. On a dark page white at half alpha turns into grey storm clouds: use a soft blue fill at 0.85, a near-white rim, and keep the back layers almost as bright as the front (`ad`), so they look moonlit. Keep them level (a tilted cloud looks thrown). The test checks the dimmest tenth of cloud pixels on `#111` still reaches 5:1. |
 | `hearts` | rises like balloons | A heart with a glint, a knot and a wavy string. | The string is the charm; leave it out and it is just a heart. |
+| `paperplanes` | glides across, sometimes loops | A folded plane in pastel paper with a dotted trail. | Three flat planes, the middle one darker: that fold is what makes it paper. The trail is the plane's real path, so it curls when the plane loops. |
+| `jellyfish` | pushes up, sinks back | A dome with a scalloped rim, four tentacles, a face. | Squash the dome on the push, or it slides up like a bubble. Tentacles are tubes: one line vanishes on a dark page. |
+| `goldfish` | swims both ways, turns round | A round body, a big two-lobed tail, one large eye. | Mirror it to swim left; turning it by half a circle puts it on its back. Never let the turn squash it thinner than a quarter. |
+| `umbrellas` | swings down, a gust lifts it | An open umbrella, one pale panel, a hooked handle. | The hook must stay thick, or at small sizes it is a mushroom. |
+| `butterflies` | flits in bursts, then glides | Two pairs of wings with a spot, seen from above. | Wings fold by width; keep at least 0.4, or it blinks into a line. |
+| `ghosts` | fades in, hovers, fades out, turns up elsewhere | A sheet ghost with short arms, smiling or saying "oh". | Tint the sheet: pure white is lost on a white page. It moves house only at zero opacity; the test checks that. |
+| `kites` | flies a figure of eight | A four-panel diamond with bows on a rippling tail. | The tail is the charm and the motion: it follows the swing a little late. |
+| `notes` | hops along on one beat | A single note or a joined pair, in colour. | Stroke the whole outline first and fill on top, so head and stem are one shape. All notes share the beat; out of step they look like dust. |
+| `planets` | hovers while a moon goes round | A ringed planet asleep, or a cratered one awake. | The moon passes low, under the face. In the small back layer every planet has its ring, because without it a planet is a dot. |
+| `teabags` | hangs from the top edge, dunks twice, rests | A bag with a level of tea, a string and a heart tag. | Without the tag on the string it reads as a luggage label. |
 
 `snow` is accepted as another name for `snowflake`. An unknown name, and names every JS object has (`constructor`,
 `__proto__`), draw `sakura` rather than failing.
@@ -86,9 +103,11 @@ Colours are looked up when drawn, not when made, so a light and dark flip repain
 2. Add the entry to `FAM` with `sz`, `l`, `d`, `mv` and `dr`. Copy the nearest sibling.
 3. Open `examples/floaters.html`: the new card appears by itself. Look at it on the light and the dark swatch, then click it and
    watch it move on the live page. Look at it in both themes.
-4. Add the family name, and the way it should move, to `tests/sparkle_floaters_smoke.mjs` (`MOTION`). It checks the
+4. Add the family name, and the way it should move, to `tests/sparkle_floaters_smoke.mjs` (`MOTION`). A
+   new way of moving needs its own check in `PATHS`; a word with no check fails. It checks the
    family draws, moves the way you say, and is visible on `#fff` and on `#111` (it measures every family by itself).
-5. Keep the file within about 27 KB (the test fails above 27,648 bytes). If it is over, the palette lists and the
+5. Keep the file within its budget: 27,648 bytes for the first twelve families and 1,850 for each of the ten added in
+   1.8, so 46,148 (the test fails above that). A new family may add 1,850 to it, in the test, and no more. If it is over, the palette lists and the
    comments are the first place to look.
 
 ## Where to look (study, don't copy)
@@ -110,6 +129,6 @@ unless the row says otherwise.
 
 ## Don't recreate a named franchise's thing
 
-Describe the **style**, never the **item**. Floaters are made of nature and party things (petals, lanterns, clouds,
-balloons), so this rarely comes up. Don't name a family, a palette or a comment after a show, character or game, and
+Describe the **style**, never the **item**. Floaters are made of nature, party and pocket things (petals, lanterns, clouds,
+balloons, kites, tea bags), so this rarely comes up. Don't name a family, a palette or a comment after a show, character or game, and
 don't draw a recognisable character as a cloud or a balloon.

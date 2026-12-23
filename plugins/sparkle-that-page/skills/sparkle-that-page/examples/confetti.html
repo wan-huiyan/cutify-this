@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every confetti — sparkle-that-page</title>
-<meta name="description" content="Every click-confetti piece in sparkle-that-page: 13 families, 3 palettes each, on light and dark pages, in four motions. Click a card to fire it.">
+<meta name="description" content="Every click-confetti piece in sparkle-that-page: 27 families, 3 palettes each, on light and dark pages, in seven motions. Click a card to fire it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'%3E%3Cpath fill='%23f472b6' d='M0 .85C-1.2 .1-.95-.75-.45-.75C-.2-.75 0-.55 0-.35C0-.55 .2-.75 .45-.75C.95-.75 1.2 .1 0 .85Z'/%3E%3C/svg%3E">
 <!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html -->
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
@@ -30,7 +30,8 @@
   .top { position:sticky; top:0; z-index:10; background:var(--bar); border-bottom:1px solid var(--line); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
   .top-in { max-width:1080px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   .motions { display:flex; gap:4px; flex:1; min-width:0; flex-wrap:wrap; align-items:center; }
-  .motions .k { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); margin-right:4px; }
+  .motions .k { font-size:13px; color:var(--mute); margin-right:4px; }
+  @media (max-width:699px) { .motions { flex-wrap:nowrap; overflow-x:auto; } .motions button { flex:none; } }  /* one row that scrolls sideways, so the bar stays low on a phone */
   .motions button { min-height:36px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--fg); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
   .motions button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
   [data-theme="dark"] .motions button[aria-pressed="true"] { color:#2a1020; }
@@ -69,7 +70,7 @@
   .stage canvas, .sw canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
   .tag { position:absolute; left:8px; bottom:4px; font-size:11px; color:var(--mute); }
   .sw-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
-  .sw { position:relative; height:56px; border-radius:10px; border:1px solid var(--sw-line); }
+  .sw { position:relative; height:66px; border-radius:10px; border:1px solid var(--sw-line); }
   .sw.light { background:var(--sw-light); color:#6b6475; }
   .sw.dark  { background:var(--sw-dark); color:#b9aed6; }
   .sw .tag { left:0; right:0; text-align:center; color:inherit; bottom:2px; }
@@ -93,7 +94,7 @@
 <main>
   <a class="back" href="./demo.html">← back to the live demo</a><a class="back" href="../references/confetti.md">how to draw a new family</a>
   <h1>Every confetti</h1>
-  <p class="sub">13 families, 3 palettes each. <strong>Click or tap a card</strong> and that confetti fires from where you clicked, in the motion chosen above. Every still picture is drawn by the same <code>SparkleThatPage.clickConfetti.draw()</code> the effect uses.</p>
+  <p class="sub">27 families, 3 palettes each. <strong>Click or tap a card</strong> and that confetti fires from where you clicked, in the motion chosen above. Every still picture is drawn by the same <code>SparkleThatPage.clickConfetti.draw()</code> the effect uses.</p>
   <p class="sub">The two small panels on each card are a light page and a dark page: every palette has a version for each, and the outline switches with them. The big panel follows this page.</p>
   <p class="hint" id="hint" hidden></p>
   <ul class="chips" id="chips" aria-label="Jump to a family"></ul>
@@ -117,13 +118,28 @@
     sprinkles: "Cake sprinkles: short fat capsules that tumble.",
     petal: "Notched blossom petals that sway down slowly.",
     leaf: "Veined leaves that turn as they float: spring, autumn and forest.",
-    snow: "Six-armed snowflakes. Blue-grey on light pages so they show on white.",
+    snow: "Six-armed snowflakes: blue, blue-grey or mauve, dark enough on light pages to show on white.",
     bubble: "Soap bubbles that drift up, then pop into a ring and droplets.",
     note: "Music notes: single and beamed pairs.",
     paw: "Paw prints: one pad and four toe beans.",
-    pixel: "8-bit: hearts, squares, plus signs and diamonds on a pixel grid."
+    pixel: "8-bit: hearts, squares, plus signs and diamonds on a pixel grid.",
+    cookie: "A chocolate chip cookie with a bite out of it. Dark cookies get white chips.",
+    strawberry: "A strawberry with a leafy cap and pale seeds. It rocks and never lands upside down.",
+    cherry: "Two cherries on one stem, with a leaf.",
+    mushroom: "A spotted cap on a pale stem, with a tiny face.",
+    bonbon: "A striped sweet in a twisted wrapper. It tumbles end over end.",
+    fish: "A round little fish that swims the way it is thrown.",
+    letter: "A sealed envelope with a heart. For a message sent.",
+    crown: "Three points, three pearls and a red band.",
+    plane: "A paper plane that points the way it flies and turns one loop.",
+    tulip: "A three-pointed bloom on a stem with two leaves.",
+    cloud: "A small cloud with a face. It hangs in the air instead of falling.",
+    ladybird: "A spotted ladybird that flies head first.",
+    duck: "A bath duck with an orange beak. It stays upright.",
+    butterfly: "It flaps its wings and flutters where it is."
   };
-  var MOTION_NOTE = { burst: "thrown out in a ring", fountain: "shoot up, then fall", rain: "fall from the top of the screen", pop: "a ring and a few pieces" };
+  var MOTION_NOTE = { burst: "thrown out in a ring", fountain: "shoot up, then fall", rain: "fall from the top of the screen", pop: "a ring and a few pieces",
+    parachute: "hop up, open a canopy, float down", swirl: "three arms wind outward", cannons: "one from each bottom corner of the screen" };
   function el(tag, props) {
     var e = document.createElement(tag), i;
     for (var k in (props || {})) e[k] = props[k];
@@ -164,7 +180,7 @@
     c.cv.width = w * dpr; c.cv.height = h * dpr;
     var g = c.cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     var dk = c.fixed == null ? isDark() : c.fixed, i;
-    for (i = 0; i < c.n; i++) API.draw(g, c.f, c.p, dk, w * (i + 0.5) / c.n, h / 2 - (c.n > 4 ? 6 : 0), c.size, i);
+    for (i = 0; i < c.n; i++) API.draw(g, c.f, c.p, dk, w * (i + 0.5) / c.n, h / 2 - (c.n > 4 ? 6 : 9), c.size, i);
   }
   function redrawAll() { canvases.forEach(redraw); }
   function canvas(f, p, n, size, fixed) { var c = { cv: el("canvas"), f: f, p: p, n: n, size: size, fixed: fixed }; c.cv.setAttribute("aria-hidden", "true"); canvases.push(c); return c.cv; }

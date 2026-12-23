@@ -15,6 +15,7 @@
   main { max-width:1040px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 4px; }
   p.sub { margin:0 0 20px; color:var(--mute); }
+  p.sub a { color:var(--link); }
   .head, .style { display:grid; grid-template-columns:190px repeat(4, 1fr); gap:14px; align-items:start; }
   .head { padding:0 16px 6px; font-size:12px; color:var(--mute); }
   .head code { font-weight:400; }
@@ -30,6 +31,11 @@
   .big { display:flex; align-items:center; justify-content:center; width:88px; height:88px; margin-top:8px;
          border-radius:6px; border:1px solid rgba(128,128,128,.35); }
   .big img { width:64px; height:64px; image-rendering:pixelated; }
+  .cast { display:grid; grid-template-columns:repeat(auto-fill, minmax(148px, 1fr)); gap:10px; }
+  .buddy { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); margin:0; }
+  .buddy figcaption { padding:6px 10px; font-size:12px; }
+  .buddy .on { display:flex; align-items:center; justify-content:space-around; padding:8px; }
+  h2.sec { font-size:16px; margin:28px 0 10px; }
   .cap { display:none; font-size:12px; color:var(--mute); margin-bottom:4px; }
   /* Phones and narrow windows: two tab colours per row, each labelled, instead of a 947px-wide row */
   @media (max-width:800px) {
@@ -44,12 +50,14 @@
 </head>
 <body>
 <main>
-  <h1>One cat, seven styles</h1>
-  <p class="sub">Each icon at 16 px in a tab, plus a 64 px pixelated enlargement, on the four Chrome tab colours.
-    Rules for each style: <code>references/styles.md</code>.</p>
+  <h1>One cat, eight styles</h1>
+  <p class="sub">Each icon at 16 px in a tab and at 64 px, on the four Chrome tab colours. <a href="builder.html">Make one in the builder</a>.</p>
   <div class="head" id="head"></div>
   <div id="out"></div>
+  <h2 class="sec" id="cast-h"></h2>
+  <div class="cast" id="cast"></div>
 </main>
+<script src="buddy_icons.js"></script>
 <script>
 const TABS = [
   ["Light active",   "#f0eee9", "#1f1f1f"],
@@ -58,7 +66,8 @@ const TABS = [
   ["Dark inactive",  "#2f3033", "#bdc1c6"],
 ];
 const STYLES = [
-  ["Kawaii pixel",     "pixel_mochi_cat.svg",     "kawaii-pixel",     "soft, pastel, the house default", ""],
+  ["Buddy sticker",    "buddy_cat.svg",           "buddy-sticker",    "the default for cute: ink outline, white edge", ""],
+  ["Kawaii pixel",     "pixel_mochi_cat.svg",     "kawaii-pixel",     "soft, pastel, square pixels", ""],
   ["1-bit silhouette", "pixel_cat_silhouette.svg","1-bit-silhouette", "quiet, octocat-like, blends with the browser",
    "Light file only. Charcoal vanishes on dark tabs, so ship the dark pair."],
   ["Game Boy",         "style_gameboy_cat.svg",   "game-boy",         "nostalgic, handheld, four greens", ""],
@@ -87,6 +96,13 @@ for (const [name, file, anchor, feel, note] of STYLES) {
     row.append(el("div", {}, el("div", { className: "cap", textContent: tabName }), el("div", { className: "bar" }, tab), big));
   }
   out.append(row);
+}
+// every buddy at 16, 32 and 64 px on a light and a dark tab colour
+const names = Object.keys(window.CutifyTabBuddies);
+document.getElementById("cast-h").textContent = `All ${names.length} buddies`;
+for (const n of names) {
+  const on = i => { const d = el("div", { className: "on" }, ...[16, 32, 64].map(px => el("img", { src: `buddy_${n}.svg`, alt: "", width: px, height: px }))); d.style.background = TABS[i][1]; return d; };
+  document.getElementById("cast").append(el("figure", { className: "buddy" }, on(0), on(2), el("figcaption", { textContent: n })));
 }
 </script>
 </body>

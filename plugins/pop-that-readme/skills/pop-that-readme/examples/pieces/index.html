@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README pieces</title>
+<meta name="description" content="Drawn dividers, badges and banners for a GitHub README, as plain SVG files.">
+<link rel="icon" href="badges/cat-approved.svg">
+<style>
+:root{--bg:#f6ece6;--ink:#3b2a38;--muted:#6b5867;--card:#fffaf5;--rule:#ead8d0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1720;--ink:#f3e9ef;--muted:#c4b3bf;--card:#2a2230;--rule:#41354a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 ui-rounded,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 8px}
+h2{font-size:28px;margin:48px 0 2px}
+p{margin:0 0 16px;color:var(--muted);max-width:640px}a{color:inherit}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+li{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden;min-width:0}
+.on>div{padding:14px 16px}.l{background:#fff}.d{background:#0d1117}
+img{display:block;max-width:100%;height:auto}.dividers img,.banners img{width:100%}
+.badges{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.badges .on>div{display:grid;place-items:center;height:56px;padding:0}
+.banners{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 8px 6px 16px}
+h3{font-size:16px;margin:0}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible{outline:3px solid #7c5cd6;outline-offset:-3px}
+</style>
+</head>
+<body>
+<main>
+<h1>README pieces</h1>
+<p>Drawn SVG files for a GitHub README, shown on light and dark.</p>
+<h2>Dividers</h2>
+<p>One between two sections is plenty.</p>
+<ul class="dividers">
+<li id="bunting"><div class="on"><div class="l"><img src="dividers/bunting.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/bunting.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Bunting</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/bunting.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for bunting">Copy</button></div></li>
+<li id="cat-walk"><div class="on"><div class="l"><img src="dividers/cat-walk.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/cat-walk.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Cat walk</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/cat-walk.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for cat walk">Copy</button></div></li>
+<li id="ducks-in-a-row"><div class="on"><div class="l"><img src="dividers/ducks-in-a-row.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/ducks-in-a-row.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Ducks in a row</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/ducks-in-a-row.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for ducks in a row">Copy</button></div></li>
+<li id="paper-plane"><div class="on"><div class="l"><img src="dividers/paper-plane.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/paper-plane.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Paper plane</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/paper-plane.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for paper plane">Copy</button></div></li>
+<li id="sleepy-bunny"><div class="on"><div class="l"><img src="dividers/sleepy-bunny.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/sleepy-bunny.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Sleepy bunny</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/sleepy-bunny.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for sleepy bunny">Copy</button></div></li>
+<li id="snail"><div class="on"><div class="l"><img src="dividers/snail.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/snail.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Snail</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/snail.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for snail">Copy</button></div></li>
+<li id="tea-string"><div class="on"><div class="l"><img src="dividers/tea-string.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/tea-string.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Tea string</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/tea-string.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for tea string">Copy</button></div></li>
+<li id="toy-train"><div class="on"><div class="l"><img src="dividers/toy-train.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/toy-train.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Toy train</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/toy-train.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for toy train">Copy</button></div></li>
+<li id="vine"><div class="on"><div class="l"><img src="dividers/vine.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/vine.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Vine</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/vine.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for vine">Copy</button></div></li>
+<li id="washing-line"><div class="on"><div class="l"><img src="dividers/washing-line.svg" width="800" height="72" loading="lazy" alt=""></div><div class="d"><img src="dividers/washing-line.svg" width="800" height="72" loading="lazy" alt=""></div></div><div class="cap"><h3>Washing line</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/washing-line.svg&quot; width=&quot;100%&quot; alt=&quot;&quot;>" aria-label="Copy the code for washing line">Copy</button></div></li>
+</ul>
+<h2>Badges</h2>
+<p>Only claim what is true of your project.</p>
+<ul class="badges">
+<li id="built-after-dark"><div class="on"><div class="l"><img src="badges/built-after-dark.svg" width="131" height="24" loading="lazy" alt="Built after dark"></div><div class="d"><img src="badges/built-after-dark.svg" width="131" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Built after dark</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/built-after-dark.svg&quot; height=&quot;24&quot; alt=&quot;Built after dark&quot;>" aria-label="Copy the code for built after dark">Copy</button></div></li>
+<li id="calm-motion"><div class="on"><div class="l"><img src="badges/calm-motion.svg" width="114" height="24" loading="lazy" alt="Calm motion"></div><div class="d"><img src="badges/calm-motion.svg" width="114" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Calm motion</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/calm-motion.svg&quot; height=&quot;24&quot; alt=&quot;Calm motion&quot;>" aria-label="Copy the code for calm motion">Copy</button></div></li>
+<li id="cat-approved"><div class="on"><div class="l"><img src="badges/cat-approved.svg" width="119" height="24" loading="lazy" alt="Cat approved"></div><div class="d"><img src="badges/cat-approved.svg" width="119" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Cat approved</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/cat-approved.svg&quot; height=&quot;24&quot; alt=&quot;Cat approved&quot;>" aria-label="Copy the code for cat approved">Copy</button></div></li>
+<li id="docs-inside"><div class="on"><div class="l"><img src="badges/docs-inside.svg" width="107" height="24" loading="lazy" alt="Docs inside"></div><div class="d"><img src="badges/docs-inside.svg" width="107" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Docs inside</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/docs-inside.svg&quot; height=&quot;24&quot; alt=&quot;Docs inside&quot;>" aria-label="Copy the code for docs inside">Copy</button></div></li>
+<li id="good-first-issue"><div class="on"><div class="l"><img src="badges/good-first-issue.svg" width="131" height="24" loading="lazy" alt="Good first issue"></div><div class="d"><img src="badges/good-first-issue.svg" width="131" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Good first issue</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/good-first-issue.svg&quot; height=&quot;24&quot; alt=&quot;Good first issue&quot;>" aria-label="Copy the code for good first issue">Copy</button></div></li>
+<li id="keyboard-friendly"><div class="on"><div class="l"><img src="badges/keyboard-friendly.svg" width="148" height="24" loading="lazy" alt="Keyboard friendly"></div><div class="d"><img src="badges/keyboard-friendly.svg" width="148" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Keyboard friendly</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/keyboard-friendly.svg&quot; height=&quot;24&quot; alt=&quot;Keyboard friendly&quot;>" aria-label="Copy the code for keyboard friendly">Copy</button></div></li>
+<li id="no-dependencies"><div class="on"><div class="l"><img src="badges/no-dependencies.svg" width="141" height="24" loading="lazy" alt="No dependencies"></div><div class="d"><img src="badges/no-dependencies.svg" width="141" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>No dependencies</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/no-dependencies.svg&quot; height=&quot;24&quot; alt=&quot;No dependencies&quot;>" aria-label="Copy the code for no dependencies">Copy</button></div></li>
+<li id="prs-welcome"><div class="on"><div class="l"><img src="badges/prs-welcome.svg" width="121" height="24" loading="lazy" alt="PRs welcome"></div><div class="d"><img src="badges/prs-welcome.svg" width="121" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>PRs welcome</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/prs-welcome.svg&quot; height=&quot;24&quot; alt=&quot;PRs welcome&quot;>" aria-label="Copy the code for prs welcome">Copy</button></div></li>
+<li id="still-baking"><div class="on"><div class="l"><img src="badges/still-baking.svg" width="108" height="24" loading="lazy" alt="Still baking"></div><div class="d"><img src="badges/still-baking.svg" width="108" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Still baking</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/still-baking.svg&quot; height=&quot;24&quot; alt=&quot;Still baking&quot;>" aria-label="Copy the code for still baking">Copy</button></div></li>
+<li id="works-offline"><div class="on"><div class="l"><img src="badges/works-offline.svg" width="120" height="24" loading="lazy" alt="Works offline"></div><div class="d"><img src="badges/works-offline.svg" width="120" height="24" loading="lazy" alt=""></div></div><div class="cap"><h3>Works offline</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/works-offline.svg&quot; height=&quot;24&quot; alt=&quot;Works offline&quot;>" aria-label="Copy the code for works offline">Copy</button></div></li>
+</ul>
+<h2>Banners</h2>
+<p><a href="https://github.com/wan-huiyan/cutify-this/tree/main/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces#put-your-name-on-a-banner">Put your name on one</a> with a small script.</p>
+<ul class="banners">
+<li id="bee-meadow"><div class="on"><div class="l"><img src="banners/bee-meadow.svg" width="1200" height="300" loading="lazy" alt="Your project: One line about what it does"></div><div class="d"><img src="banners/bee-meadow.svg" width="1200" height="300" loading="lazy" alt=""></div></div><div class="cap"><h3>Bee meadow</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/bee-meadow.svg&quot; width=&quot;100%&quot; alt=&quot;Your project: one line about what it does&quot;>" aria-label="Copy the code for bee meadow">Copy</button></div></li>
+<li id="capybara-bath"><div class="on"><div class="l"><img src="banners/capybara-bath.svg" width="1200" height="300" loading="lazy" alt="Your project: One line about what it does"></div><div class="d"><img src="banners/capybara-bath.svg" width="1200" height="300" loading="lazy" alt=""></div></div><div class="cap"><h3>Capybara bath</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/capybara-bath.svg&quot; width=&quot;100%&quot; alt=&quot;Your project: one line about what it does&quot;>" aria-label="Copy the code for capybara bath">Copy</button></div></li>
+<li id="cat-window"><div class="on"><div class="l"><img src="banners/cat-window.svg" width="1200" height="300" loading="lazy" alt="Your project: One line about what it does"></div><div class="d"><img src="banners/cat-window.svg" width="1200" height="300" loading="lazy" alt=""></div></div><div class="cap"><h3>Cat window</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/cat-window.svg&quot; width=&quot;100%&quot; alt=&quot;Your project: one line about what it does&quot;>" aria-label="Copy the code for cat window">Copy</button></div></li>
+<li id="frog-pond"><div class="on"><div class="l"><img src="banners/frog-pond.svg" width="1200" height="300" loading="lazy" alt="Your project: One line about what it does"></div><div class="d"><img src="banners/frog-pond.svg" width="1200" height="300" loading="lazy" alt=""></div></div><div class="cap"><h3>Frog pond</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/frog-pond.svg&quot; width=&quot;100%&quot; alt=&quot;Your project: one line about what it does&quot;>" aria-label="Copy the code for frog pond">Copy</button></div></li>
+<li id="mug-desk"><div class="on"><div class="l"><img src="banners/mug-desk.svg" width="1200" height="300" loading="lazy" alt="Your project: One line about what it does"></div><div class="d"><img src="banners/mug-desk.svg" width="1200" height="300" loading="lazy" alt=""></div></div><div class="cap"><h3>Mug desk</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/mug-desk.svg&quot; width=&quot;100%&quot; alt=&quot;Your project: one line about what it does&quot;>" aria-label="Copy the code for mug desk">Copy</button></div></li>
+<li id="penguin-fishing"><div class="on"><div class="l"><img src="banners/penguin-fishing.svg" width="1200" height="300" loading="lazy" alt="Your project: One line about what it does"></div><div class="d"><img src="banners/penguin-fishing.svg" width="1200" height="300" loading="lazy" alt=""></div></div><div class="cap"><h3>Penguin fishing</h3><button type="button" data-copy="&lt;img src=&quot;docs/readme/penguin-fishing.svg&quot; width=&quot;100%&quot; alt=&quot;Your project: one line about what it does&quot;>" aria-label="Copy the code for penguin fishing">Copy</button></div></li>
+</ul>
+</main>
+<script>
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const say = t => { b.textContent = t; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
+  const old = () => { const a = document.createElement('textarea'); a.value = b.dataset.copy; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); b.focus(); say(ok ? 'Copied' : 'Not copied'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(() => say('Copied'), old); else old();
+});
+</script>
+</body>
+</html>
