@@ -69,7 +69,7 @@ const STYLES = [
   ["Buddy sticker",    "buddy_cat.svg",           "buddy-sticker",    "the default for cute: ink outline, white edge", ""],
   ["Kawaii pixel",     "pixel_mochi_cat.svg",     "kawaii-pixel",     "soft, pastel, square pixels", ""],
   ["1-bit silhouette", "pixel_cat_silhouette.svg","1-bit-silhouette", "quiet, octocat-like, blends with the browser",
-   "Light file only. Charcoal vanishes on dark tabs, so ship the dark pair."],
+   "Two files: charcoal vanishes on dark tabs, so a light twin takes over there."],
   ["Game Boy",         "style_gameboy_cat.svg",   "game-boy",         "nostalgic, handheld, four greens", ""],
   ["NES outline",      "style_nes_cat.svg",       "nes-outline",      "arcade, bold, black-outlined sprite", ""],
   ["Die-cut sticker",  "style_diecut_cat.svg",    "die-cut-sticker",  "laptop-sticker, white cut border", ""],
@@ -88,7 +88,8 @@ for (const [name, file, anchor, feel, note] of STYLES) {
   row.append(el("div", {}, el("h2", { textContent: name }), el("p", { textContent: feel + (note ? ". " + note : "") }),
     el("a", { href: "../references/styles.md#" + anchor, textContent: "rules →" })));
   for (const [tabName, hex, fg] of TABS) {
-    const icon = () => el("img", { src: file, alt: name });
+    const src = /silhouette/.test(file) && tabName.startsWith("Dark") ? file.replace(".svg", "_dark.svg") : file;
+    const icon = () => el("img", { src, alt: name });
     const tab = el("div", { className: "tab" }, icon(), "Your App Name");
     tab.style.cssText = `background:${hex};color:${fg}`;
     const big = el("div", { className: "big" }, icon());

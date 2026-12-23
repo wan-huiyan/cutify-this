@@ -12,6 +12,8 @@ Newest first. The skill itself is in `SKILL.md`; diagnosis and field-testing det
   UNCHECKED. The builder's JavaScript port does the same.
 - **Redrawn pixel mascots**, same filenames: dango, hedgehog, taiyaki, capybara, quokka, puppy, otter, seal, macaron,
   boba, pudding. Each now has its own silhouette.
+- `pixel_mochi_cat` and its moods have pointed ears (square ones read as a pig). `pixel_shy_cat` is redrawn the same way. The cat, bunny and cloud silhouettes
+  gained `_dark` twins, because charcoal vanishes on a dark tab.
 - Builder: opens on the buddies, one sentence before the controls, controls before the preview on phones, and an
   optional sleeping twin with its markup. `styles.html` shows eight styles and all buddies, `moods.html` every sleeping
   buddy, `preview.html` a buddy picker.

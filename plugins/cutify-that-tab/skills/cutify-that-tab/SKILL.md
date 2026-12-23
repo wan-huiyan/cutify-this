@@ -418,7 +418,8 @@ pages here; an app does not need it.
 *Ghosts (4):* `pixel_ghost`, `pixel_ghost_tile` (C-variant 1, dark tile),
 `pixel_ghost_silhouette` (C-variant 2, single-color cut-out), `pixel_ghost_silhouette_dark` (dark-mode pair).
 *Silhouettes (5):* `pixel_cat_silhouette`, `pixel_bunny_silhouette`, `pixel_heart_silhouette`,
-`pixel_star_silhouette`, `pixel_cloud_silhouette`.
+`pixel_star_silhouette`, `pixel_cloud_silhouette`. The cat, bunny and cloud also ship a
+`_dark` twin; wire both files, since charcoal vanishes on a dark tab.
 
 ## See also
 
