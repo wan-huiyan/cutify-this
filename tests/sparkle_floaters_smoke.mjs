@@ -174,7 +174,7 @@ try {
   report(!/[^\x00-\x7f]/.test(src) && !/fillText|strokeText|\.font\b|textContent|innerText/.test(src), 'floaters: no font characters, no emoji, no text drawing anywhere in the file (plain ASCII, no fillText / strokeText / font)');
   report(!/<style|style=|innerHTML|insertAdjacentHTML|createElement\(["']style/.test(src), 'floaters: no <style> element and no inline style markup in the file (the canvas is styled through the CSSOM)');
   const CAP = 27648 + 10 * 1850;  // the first 12 families keep the 27,648 bytes they had; each of the ten 1.8 families adds 1,850
-  report(Buffer.byteLength(src) <= CAP, `floaters: the file stays within its budget (27,648 bytes for the first 12 families and 1,850 for each of the ten added in 1.8: ${CAP} bytes; now ${Buffer.byteLength(src)} bytes)`);
+  report(Buffer.byteLength(src) <= CAP, `floaters: the file stays within its budget (27,648 bytes for the first 12 families and 1,850 for each of the ten added in 1.7: ${CAP} bytes; now ${Buffer.byteLength(src)} bytes)`);
   report(/function isDark\(\)/.test(src) && /pageIsDark\(\) in sparkle_trail\.js/.test(src) && /copied from fairy_cursor\.js/.test(src), 'floaters: the isDark() rule is the copied one and the header says where it came from');
 
   // ---- 1. API and the one canvas ----

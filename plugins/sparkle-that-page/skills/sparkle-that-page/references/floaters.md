@@ -39,7 +39,7 @@ A family is done when every line here is true. Check the last three by looking a
 - **Different from its siblings in shape and in movement.** Dust (sugar stars and dots, drifting) and stars (plump
   five-point, twinkling in place) are both "sparkly", so they differ in shape and in what they do.
 - **Two outline styles, one per family.** The first twelve have a thin edge in a deeper shade of their own colour
-  (`edge()`). The ten added in 1.8 follow the buddies: a warm ink outline (`#2b201b`, `ink()`), flat colour, one small
+  (`edge()`). The ten added in 1.7 follow the buddies: a warm ink outline (`#2b201b`, `ink()`), flat colour, one small
   highlight, and a tiny face where a face belongs. On a dark page the ink outline disappears and the fill does the
   work, so a loose line there (a tail, a string, feelers) needs a light colour (`k`), or it disappears too.
 - **Quiet.** Back-layer items never exceed alpha 0.5, with one exception: clouds on a dark page (see their row below).
@@ -107,7 +107,7 @@ Colours are looked up when drawn, not when made, so a light and dark flip repain
    new way of moving needs its own check in `PATHS`; a word with no check fails. It checks the
    family draws, moves the way you say, and is visible on `#fff` and on `#111` (it measures every family by itself).
 5. Keep the file within its budget: 27,648 bytes for the first twelve families and 1,850 for each of the ten added in
-   1.8, so 46,148 (the test fails above that). A new family may add 1,850 to it, in the test, and no more. If it is over, the palette lists and the
+   1.7, so 46,148 (the test fails above that). A new family may add 1,850 to it, in the test, and no more. If it is over, the palette lists and the
    comments are the first place to look.
 
 ## Where to look (study, don't copy)

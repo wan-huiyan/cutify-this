@@ -1,5 +1,5 @@
 // Headless-browser smoke test for the Bubblegum landing page's collection section (site/bubblegum.html):
-// four shelves (11 wands, 13 confetti, 12 floaters, 11 scroll friends) drawn by the real effect modules, each item a
+// four shelves (23 wands, 27 confetti, 22 floaters, 20 scroll friends) drawn by the real effect modules, each item a
 // button that puts its design on the page, a "see all" link to each gallery, no sideways scroll at 375 px, and the
 // page's own load-time effects (trail, confetti, scroll cat, tab) still start.
 // Run: node tests/site_bubblegum_smoke.mjs
@@ -41,7 +41,7 @@ async function open(width) {
   page.on('pageerror', (e) => page.__errors.push(String(e.message || e)));
   page.__ctx = ctx;
   await page.goto(URL_);
-  await page.waitForFunction(() => document.querySelectorAll('.bg-item').length >= 47, null, { timeout: 8000 }).catch(() => {});
+  await page.waitForFunction(() => document.querySelectorAll('.bg-item').length >= 92, null, { timeout: 8000 }).catch(() => {});
   await sleep(400);
   return page;
 }
@@ -53,17 +53,17 @@ const pressed = (page, sel) => page.$$eval(sel, (bs) => bs.filter((b) => b.getAt
 try {
   let page = await open(1280);
 
-  await check('shelves hold 11 wands, 13 confetti, 12 floaters and 11 scroll friends', async () => {
+  await check('shelves hold 23 wands, 27 confetti, 22 floaters and 20 scroll friends', async () => {
     const n = {};
     for (const k of ['wands', 'confetti', 'floaters', 'scroll']) n[k] = await page.$$eval(SH(k), (b) => b.length);
-    return [n.wands === 11 && n.confetti === 13 && n.floaters === 12 && n.scroll === 11, JSON.stringify(n)];
+    return [n.wands === 23 && n.confetti === 27 && n.floaters === 22 && n.scroll === 20, JSON.stringify(n)];
   });
   await check('every item is a real <button> with an aria-label and an aria-pressed value', () => page.$$eval('.bg-item', (bs) => {
     const bad = bs.filter((b) => b.tagName !== 'BUTTON' || !b.getAttribute('aria-label') || !/^(true|false)$/.test(b.getAttribute('aria-pressed')));
-    return [bs.length === 47 && !bad.length, bad.length + ' bad of ' + bs.length];
+    return [bs.length === 92 && !bad.length, bad.length + ' bad of ' + bs.length];
   }));
   await check('each shelf heading shows its count and a see-all link', () => page.$$eval('.bg-shelf-head', (hs) => {
-    const want = [['Wands', 11], ['Confetti', 13], ['Floaters', 12], ['Scroll friends', 11]];
+    const want = [['Wands', 23], ['Confetti', 27], ['Floaters', 22], ['Scroll friends', 20]];
     const got = hs.map((h) => [h.querySelector('h3').firstChild.textContent, +h.querySelector('h3 span').textContent, h.querySelector('a').textContent]);
     const ok = want.every((w, i) => got[i] && got[i][0] === w[0] && got[i][1] === w[1] && got[i][2].includes('see all ' + w[1]));
     return [ok, JSON.stringify(got)];
@@ -75,7 +75,7 @@ try {
   await check('every confetti and floaters picture has drawn pixels (floor 20, a blank canvas is 0)', async () => {
     const r = await page.$$eval('[data-shelf="confetti"] canvas, [data-shelf="floaters"] canvas', (cs, src) => { const f = eval(src); return cs.map((c) => f(c)); }, COUNT);
     const low = r.filter((n) => n < 20);
-    return [r.length === 25 && !low.length, `${r.length} canvases, lowest ${Math.min(...r)}`];
+    return [r.length === 49 && !low.length, `${r.length} canvases, lowest ${Math.min(...r)}`];
   });
 
   await check('wand click: <html data-wand> follows, aria-pressed moves to that wand only', async () => {
@@ -151,7 +151,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(URL_);
-    await p.waitForFunction(() => document.querySelectorAll('.bg-item').length >= 47, null, { timeout: 8000 }).catch(() => {});
+    await p.waitForFunction(() => document.querySelectorAll('.bg-item').length >= 92, null, { timeout: 8000 }).catch(() => {});
     await sleep(300);
     const b = p.locator(SH('floaters') + '[aria-label="Floaters: sakura"]');
     await b.scrollIntoViewIfNeeded(); await b.click(); await sleep(600);
@@ -196,7 +196,7 @@ try {
   }));
   await check('375 px wide: the shelves are all there and every item stays inside the window', () => page.evaluate(() => {
     const bs = [...document.querySelectorAll('.bg-item')], out = bs.filter((b) => { const r = b.getBoundingClientRect(); return r.right > innerWidth + 0.5 || r.left < -0.5; });
-    return [bs.length === 47 && !out.length, bs.length + ' items, ' + out.length + ' outside'];
+    return [bs.length === 92 && !out.length, bs.length + ' items, ' + out.length + ' outside'];
   }));
   await check('no page errors at 375', async () => [page.__errors.length === 0, page.__errors.join(' | ')]);
   await page.__ctx.close();

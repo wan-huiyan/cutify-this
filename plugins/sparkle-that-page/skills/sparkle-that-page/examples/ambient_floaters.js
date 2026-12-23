@@ -1,4 +1,4 @@
-/* ambient_floaters.js - sparkle-that-page 1.8: a slow layer of drifting things behind your content, on ONE canvas.
+/* ambient_floaters.js - sparkle-that-page 1.7: a slow layer of drifting things behind your content, on ONE canvas.
  * Use: <script src="ambient_floaters.js"></script>   (starts on load)   Pick one: <html data-floaters="sakura">
  *   sakura | leaves | snowflake (or "snow") | bubbles | dust | fairydust | fireflies | dandelion | lanterns | stars |
  *   clouds | hearts | paperplanes | jellyfish | goldfish | umbrellas | butterflies | ghosts | kites | notes | planets |

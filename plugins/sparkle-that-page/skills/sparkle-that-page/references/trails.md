@@ -43,7 +43,7 @@ See them all: open `examples/trails.html`. It draws every trail on a light and a
 | Dust | `sparkle` `star` `heart` | Two per spawn, tossed and gone in under a second. | These were font characters until each system drew them its own way. |
 | Dust | `pixel` | Pixel sparkles and hearts. | No turning and no shrinking: a rotated pixel is not a pixel. |
 | Dust | `fairydust` | Tiny soft dots. | Weak on light pages. Use `glints` instead. |
-| Dust | `glints` | Fine dust and thin twinkling stars, separate light and dark colours. | See the comment at the top of `sparkle_trail.js`. |
+| Dust | `glints` | Fine dust and thin twinkling stars, separate light and dark colours. | See "How glints works" below. |
 
 ## Colour
 
@@ -75,3 +75,32 @@ See them all: open `examples/trails.html`. It draws every trail on a light and a
 `SparkleThatPage.sparkleTrail.svg(name, dark, i)` returns drawing `i` of a trail as an SVG string, and `.pieces(name)` says
 how many there are. For followers the last drawing is what they leave behind them, if anything. Both work on touch and
 with reduced motion.
+
+## How glints works
+
+- **`data-trail="glints"` — two-grain fairy dust.** Each spawn drops one tiny round **mote** and one
+  thin four-point **glint** (a small inline SVG star). Glints **twinkle**: scale and opacity swell and
+  dim about every quarter of a second while they drift down slowly, then fade (the grains carry
+  `data-grain="mote"` / `"glint"`). It stays DOM-span based, in the same pool, loop and idle-rest as the
+  other variants (the pool is 36 glints + 44 motes = the same cap of 80), so it keeps the
+  "only `transform`/`opacity` animate" rule and the existing tests; a click bursts ten grains. The
+  palette follows the **page's lightness**: pale gold / pink / lilac with a soft glow on dark pages, deeper
+  gold / pink / violet with **no glow at all** (crisp) on light pages. Precedence, first match wins:
+  1. `--stp-c1…c6` set by the page (e.g. from `cute_chrome.css`): used on both light and dark pages.
+  2. otherwise the built-in light or dark glints palette. `data-palette` is **ignored** by this variant
+     (that name picks a colour set, this variant picks by lightness; set the tokens to brand it).
+
+  How "light or dark" is decided, in this order (every step can answer): `data-theme="dark"` / `"light"`
+  on `<html>` (any other value, e.g. `cupcake`, is skipped); else the computed background of `<body>`,
+  then `<html>`, the first that is at least half opaque (luminance below mid-grey = dark); else, for a
+  page with no background of its own, `prefers-color-scheme: dark` **and** a `color-scheme` that
+  includes `dark`. The system setting alone is not enough: a light page opened on a dark system is
+  still a light page. It is re-read every time the loop wakes from rest, so a theme flip
+  (`sky_switch.js`, a toggle) shows on the next move with no observer to clean up. A background that is
+  only an image or gradient reads as "no background": set `data-theme` there.
+  No shimmer while the pointer rests, so an untouched page still makes zero frame callbacks.
+  **Strict CSP:** glints are safe under `style-src 'self'` (no `'unsafe-inline'`). Every style is set
+  through the CSSOM (`el.style…`), which that policy allows, and the glint's inline SVG carries no
+  `style=""` attribute. A test serves it with that policy and asserts 0 `securitypolicyviolation`
+  events and 0 console errors. (An earlier build put `style="display:block"` inside the SVG markup,
+  and a strict CSP logged 36 "Applying inline style violates…" errors at start.)

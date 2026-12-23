@@ -386,6 +386,10 @@ not be a static SVG.
   claim means, not what is drawn. Link the badge to a page that explains the claim.
 - **Check it:** render at 1x and 3x on white and `#0d1117` before shipping.
 
+Before drawing one, look in `examples/pieces/` (gallery: `index.html`): 10 dividers, 10 badges and 6 banners, all
+animated gently and still under reduced motion. `node examples/pieces/make-banner.mjs frog-pond "Name" --line "What it
+does" --out docs/readme/banner.svg` puts your project's name on a banner. One banner and one kind of divider per README.
+
 Examples in `examples/badges/`: `robot-vouched.svg`, `human-peeked.svg`,
 `fuelled-by-tea.svg`, and `examples/badges/README.md` (how to copy and recolour).
 
@@ -472,6 +476,7 @@ git clone https://github.com/OWNER/REPO ~/.claude/skills/REPO
 - `hero_examples.md` — the ASCII box hero + a worked pixel-SVG hero (the fallback), copy-and-edit.
 - `film/` — the demo-film kit (`kit.js`, `render.py`, Outfit fonts with their OFL licence) and a worked 53-second film (`film.html`, the clone-an-imposter demo). See step 5b of the intro animation.
 - `record_gif.py` — records a page or deck as a looping README GIF under a size budget, with a poster PNG and a drawn pointer for click steps (`--self-test` checks its path maths offline).
+- `pieces/` — 10 dividers, 10 badges, 6 banners, a gallery and `make-banner.mjs`.
 - `badges/` — three hand-drawn status-badge SVGs (robot, girl peeking over a wall, teacup) + how-to.
 
 ## See also
@@ -483,6 +488,7 @@ git clone https://github.com/OWNER/REPO ~/.claude/skills/REPO
 
 ## Changelog
 
+- **v1.7.0** (2026-12-23) — 26 drawn pieces in `examples/pieces/`: dividers, badges, and banners that take your project's name.
 - **v1.6.0** (2026-11-26) — A demo film as the other way to build the intro animation
   (step 5b): the skill ships `examples/film/` (a frame-by-frame SVG film kit, a render
   script that checks every frame in node, renders stills, an MP4 and a GIF under a size

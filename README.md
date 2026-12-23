@@ -50,13 +50,13 @@ done
 
 | | Skill | Say this to Claude | You get | Try it |
 |---|---|---|---|---|
-| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (cursor, trail, confetti, stamp, slider buddies, sounds, secret word, sky switch…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/site/aurora.html) |
-| 🎀 | [**cutify-that-tab**](#-cutify-that-tab--a-cute-favicon-that-survives-the-tab) | "put something cute in the browser tab" | 1 SVG favicon from 78 starters in 7 styles, checked against 4 Chrome tab colours; a builder; icons that sleep at night | [builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [style gallery](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) |
+| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (23 wands, 20 trails, 27 confetti, 22 floaters, 20 scroll companions, slider buddies, a stamp, sounds…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/site/aurora.html) |
+| 🎀 | [**cutify-that-tab**](#-cutify-that-tab--a-cute-favicon-that-survives-the-tab) | "put something cute in the browser tab" | 1 SVG favicon from 118 starters in 8 styles, checked against 4 Chrome tab colours; a builder; icons that sleep at night | [builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [style gallery](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) |
 | 🐾 | [**adopt-that-buddy**](#-adopt-that-buddy--a-character-with-a-job) | "add a little animal to this page" | 40 drawn characters with 15 moods, clothes and props, for empty states, forms, cards and toasts; or as a plain SVG | [dress one](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) |
 | 🐛 | [**hatch-that-world**](#-hatch-that-world--your-app-as-a-little-world) | "make this dashboard cute, like the morning brief" | your data drawn as a scene, switchable worlds, a mascot with moods | [morning-fairy](https://github.com/wan-huiyan/morning-fairy) |
-| 🎟️ | [**inspire-that-deck**](#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template) | "make my slides cute" | principles plus 12 deck elements shown working (tape, polaroids, a stamp, a pixel mascot, an XP bar…), each with when it fits and when to skip it | [gallery](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) |
+| 🎟️ | [**inspire-that-deck**](#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template) | "make my slides cute" | principles plus 27 deck elements shown working (tape, a stamp, an XP bar, a penguin holding your number, a jar that fills…), each with when it fits and when to skip it | [gallery](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) |
 | ⌨️ | [**cutify-that-terminal**](#️-cutify-that-terminal--a-cute-terminal-that-provably-renders) | "make my terminal prettier" | a theme, a rounded Nerd Font, a Starship prompt, and a check for `?` boxes | macOS + zsh |
-| 🪄 | [**pop-that-readme**](#-pop-that-readme--a-readme-that-pops) | "give my README a glow-up" | an 11-section front page in this house style, with a fill-in template | this page |
+| 🪄 | [**pop-that-readme**](#-pop-that-readme--a-readme-that-pops) | "give my README a glow-up" | an 11-section front page in this house style, a fill-in template, and 26 drawn dividers, badges and banners | this page |
 
 🪱 **wiggle-that-diagram** (captioned explainer animations for slide decks and reports) now lives in its own repo,
 [wan-huiyan/wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram).
@@ -65,7 +65,7 @@ done
 <table>
 <tr>
 <td width="33%" align="center"><a href="#-sparkle-that-page--cute-page-effects"><img src="docs/readme/sparkle-stamp.png" alt="A PAID! rubber stamp landing on a pink button with a burst of hearts"/></a><br/><sub><b>sparkle-that-page</b>: a stamp and a burst for the big moments</sub></td>
-<td width="33%" align="center"><a href="#-cutify-that-tab--a-cute-favicon-that-survives-the-tab"><img src="docs/readme/tab-builder.png" alt="The favicon builder with an NES-outline frog shown in four browser tab colours, each marked Reads"/></a><br/><sub><b>cutify-that-tab</b>: build a tab icon and see it pass on all 4 tab colours</sub></td>
+<td width="33%" align="center"><a href="#-cutify-that-tab--a-cute-favicon-that-survives-the-tab"><img src="docs/readme/tab-builder.png" alt="The favicon builder with an orange cat sticker shown in four browser tab colours, each marked Reads"/></a><br/><sub><b>cutify-that-tab</b>: build a tab icon and see it pass on all 4 tab colours</sub></td>
 <td width="33%" align="center"><a href="#-hatch-that-world--your-app-as-a-little-world"><img src="https://raw.githubusercontent.com/wan-huiyan/morning-fairy/main/docs/mascot-ticket.gif" alt="The morning brief's ticket mascot clicked five ways: a grin, heart eyes, surprise, a wink, then dizzy after five quick clicks, hopping each time as hearts or stars float up"/></a><br/><sub><b>hatch-that-world</b>: your app as a little world, with a mascot that has moods (morning-fairy)</sub></td>
 </tr>
 <tr>
@@ -81,20 +81,20 @@ Every picture here was drawn by the skills' own code, not mocked up. Click one t
 
 <table>
 <tr>
-<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html"><img src="docs/readme/site-aurora-collection.png" alt="The Aurora landing page's collection on a dark page, under the heading Pick a look, wear it now: eleven wand cursors (star, magical, wizard, garden, cosmic, candy, crystal, moon, ocean, lollipop, pixel) and thirteen kinds of confetti (shapes, hearts, stars, paper, ribbon, sprinkles, petals, leaves, snowflakes, bubbles, music notes, paw prints, pixels), each on its own tile"/></a></td>
-<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/site/bubblegum.html"><img src="docs/readme/site-bubblegum-collection.png" alt="The Bubblegum landing page's collection on a light pink page, under the heading Pick your sparkle. Wear it right now.: a Wands card with eleven wands and a Confetti card with thirteen kinds of confetti, each with a count badge and a see-all link"/></a></td>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html"><img src="docs/readme/site-aurora-collection.png" alt="The Aurora landing page's collection on a dark page: 23 wand cursors, from a gold star to a cat's paw, a pencil and a dumpling in chopsticks, then 27 kinds of confetti, from hearts to cookies, ducks and letters, then the first of 22 floaters, each on its own tile"/></a></td>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/site/bubblegum.html"><img src="docs/readme/site-bubblegum-collection.png" alt="The Bubblegum landing page's collection on a light pink page, under the heading Pick your sparkle. Wear it right now.: a card with 23 wands and a card with 27 kinds of confetti, each with a count badge and a see-all link"/></a></td>
 </tr>
 <tr>
-<td><sub><b>Aurora</b>, the dark landing page: all 47 designs on four shelves (wands, confetti, floaters, scroll companions). Tap one and it takes over the page.</sub></td>
-<td><sub><b>Bubblegum</b>, the bright one: the same 47, drawn for a light page.</sub></td>
+<td><sub><b>Aurora</b>, the dark landing page: all 92 designs on four shelves (wands, confetti, floaters, scroll companions). Tap one and it takes over the page.</sub></td>
+<td><sub><b>Bubblegum</b>, the bright one: the same 92, drawn for a light page.</sub></td>
 </tr>
 <tr>
 <td><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html"><img src="docs/readme/sparkle-confetti-motions.gif" alt="On a plain cream page, hearts, stars, leaves, paw prints, music notes and ribbons burst out in rings, shoot up in fountains, rain down from the top and pop in small clusters, then the page clears"/></a></td>
 <td><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html"><img src="docs/readme/sparkle-floaters.gif" alt="On a dark page, glowing paper lanterns drift up, then blinking fireflies wander, then sakura blossoms and petals tumble down, then heart balloons rise on their strings"/></a></td>
 </tr>
 <tr>
-<td><sub><b>Confetti</b> in its four motions: burst, fountain, rain and pop, with six of the 13 kinds.</sub></td>
-<td><sub><b>Floaters</b> on a dark page: lanterns, fireflies, sakura and heart balloons, four of the 12.</sub></td>
+<td><sub><b>Confetti</b> in four of its seven motions: burst, fountain, rain and pop, with six of the 27 kinds.</sub></td>
+<td><sub><b>Floaters</b> on a dark page: lanterns, fireflies, sakura and heart balloons, four of the 22.</sub></td>
 </tr>
 <tr>
 <td><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html"><img src="docs/readme/sparkle-scroll-companion.gif" alt="A pixel frog on a dotted rail at the right edge of the scroll gallery climbs down its rail as the page scrolls slowly, clings on during a fast flick, cheers at the very bottom, then returns to the top"/></a></td>
@@ -105,7 +105,7 @@ Every picture here was drawn by the skills' own code, not mocked up. Click one t
 <td><sub>The top of <b>Bubblegum</b>: a carousel of the effects, with the cat scroll buddy already on its rail.</sub></td>
 </tr>
 <tr>
-<td><a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html"><img src="docs/readme/tab-moods.png" alt="The mochi cat favicon awake and asleep, in tab chips and 64 px enlargements on the four Chrome tab colours; asleep has closed eyes and a small z"/></a></td>
+<td><a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html"><img src="docs/readme/tab-moods.png" alt="Twelve buddy tab icons awake and asleep on light and dark tabs: cat, bunny, chick, frog, bear, panda, fox, shiba, hamster, koala, pig and capybara; asleep they have closed eyes and a small z"/></a></td>
 <td><a href="https://wan-huiyan.github.io/wiggle-that-diagram/films.html"><img src="https://raw.githubusercontent.com/wan-huiyan/wiggle-that-diagram/main/demos/films/bike-share.gif" alt="Why the station docks run empty: a city from above at 9:00 on a weekday, three train stations with rows of bike docks, station 1's docks all empty outlines, and two blocks of office docks across a river tagged full. The caption reads: Bikes ride one way: offices fill, stations empty."/></a></td>
 </tr>
 <tr>
@@ -114,7 +114,7 @@ Every picture here was drawn by the skills' own code, not mocked up. Click one t
 </tr>
 </table>
 
-**Every gallery:** [11 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [13 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [12 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [11 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [8 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [7 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [10 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
+**Every gallery:** [23 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [20 trails](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html) · [27 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [22 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [20 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [40 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [8 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [27 deck elements](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) · [26 README pieces](https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [10 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
 
 ## 🌱 Used in the wild
 
@@ -174,24 +174,29 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 </table>
 
 <p align="center">
-  <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html"><img src="docs/readme/sparkle-wands.png" width="880" alt="Eleven wand cursors in a row, each glowing as it does over a link: star, magical crescent with a heart gem, wizard staff with an orb, garden flower, cosmic star with a ring, striped candy heart, crystal, sleepy moon, ocean shell with a pearl, lollipop and a pixel star, shown once on a white page and once on a dark page"/></a>
-  <br/><sub>All 11 wand families, as they glow over a link, on a light page and a dark page. Each comes in 3 palettes, and the outline flips to suit the page. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html">Try every wand as your cursor →</a></sub>
+  <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html"><img src="docs/readme/sparkle-trails.gif" width="760" alt="A mouse pointer crosses the page in waves, followed in turn by three ducklings in a row, a running ginger kitten, a small train puffing smoke, a line of paw prints, drifting petals, and a ball of yarn unrolling its thread"/></a>
+  <br/><sub><b>New: something follows your mouse.</b> Ducklings, a kitten that falls asleep when you stop, a train, paw prints, petals, yarn: six of the 20 trails. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html">Try them all →</a></sub>
 </p>
 
 <p align="center">
-  <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html"><img src="docs/readme/sparkle-confetti-floaters-scroll.png" width="880" alt="Three rows drawn on a white page and again on a dark page: 13 kinds of confetti (hearts, stars, paper, ribbons, sprinkles, petals, leaves, snowflakes, bubbles, music notes, paw prints, pixels), 12 kinds of floaters (blossoms, leaves, snow, bubbles, sparkles, fireflies, dandelion seeds, lanterns, stars, sleepy clouds, heart balloons), and 9 pixel scroll companions (a cat, bunny, bear and frog, a sprout in a pot, a rocket, a caterpillar, a moon and a balloon)"/></a>
-  <br/><sub>Every confetti, floater and scroll companion, drawn by the effects themselves on a light page and a dark page. See them move: <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html">confetti</a> · <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html">floaters</a> · <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html">scroll companions</a></sub>
+  <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html"><img src="docs/readme/sparkle-wands.png" width="880" alt="23 wand cursors as they look over a link, on a white page and on a dark page: star, magical, wizard, garden, cosmic, candy, crystal, moon, ocean, lollipop, pixel, a cat's paw, a scribbling pencil, a paintbrush, a butterfly net, a bubble wand, dango, a dumpling in chopsticks, a fishing rod, a mushroom, a bitten ice pop, a dandelion and a honey dipper with a bee"/></a>
+  <br/><sub>All 23 wand families, as they look over a link, on a light page and a dark page. Each comes in 3 palettes, and the outline flips to suit the page. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html">Try every wand as your cursor →</a></sub>
+</p>
+
+<p align="center">
+  <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html"><img src="docs/readme/sparkle-confetti-floaters-scroll.png" width="880" alt="27 kinds of confetti on a light page (hearts, stars, paper, cookies, strawberries, fish, letters, crowns, paper planes, ducks, butterflies and more), 22 kinds of floaters on a dark page (blossoms, lanterns, clouds, jellyfish, goldfish, umbrellas, ghosts, kites, planets, tea bags and more), and 18 scroll companions on a light page (seven pixel climbers, a sprout, rocket, caterpillar, moon, balloon, boba cup, bookworm, snail, spider, train and pufferfish)"/></a>
+  <br/><sub>Every confetti, floater and scroll companion, drawn by the effects themselves. See them move: <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html">confetti</a> · <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html">floaters</a> · <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html">scroll companions</a></sub>
 </p>
 
 | | Effect | File | Variants (`data-*`) |
 |---|---|---|---|
-| 🪄 | Fairy-wand cursor | `fairy_cursor.js` | `data-wand` = star · magical · wizard · garden · cosmic · candy · crystal · moon · ocean · lollipop · pixel; `data-wand-palette` picks 1 of 3 each; follows light and dark pages ([see all 33](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html)) |
-| ✨ | Sparkle trail | `sparkle_trail.js` | `data-trail` = sparkle · star · heart · pixel · fairydust · glints (twinkling, light and dark); `data-trail-density="storm"` for the dense version |
-| 📜 | Scroll buddy | `scroll_indicator.js` | `data-scroll` = ring · comet · mascot (a cat, bunny, bear or frog climber) · sprout · rocket · caterpillar · moon · balloon; each one moves, holds on during a fast scroll and cheers at the bottom ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html)) |
+| 🪄 | Fairy-wand cursor | `fairy_cursor.js` | `data-wand` = star · magical · wizard · garden · cosmic · candy · crystal · moon · ocean · lollipop · pixel · paw · pencil · paintbrush · net · bubble · dango · dumpling · fishing · mushroom · icepop · dandelion · honey; `data-wand-palette` picks 1 of 3 each; follows light and dark pages ([see all 69](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html)) |
+| ✨ | Sparkle trail | `sparkle_trail.js` | `data-trail` = ducklings · train · kitten · plane · yarn · ribbon (follow you) · paws · webfeet · hops (left behind) · bubbles · petals · leaves · notes · dandelion (drift) · sparkle · star · heart · pixel · glints ([try them](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html)); `data-trail-density="storm"` for the dense version |
+| 📜 | Scroll buddy | `scroll_indicator.js` | `data-scroll` = ring · comet · mascot (a cat, bunny, bear, frog, koala, octopus or sloth climber) · sprout · rocket · caterpillar · moon · balloon · boba · bookworm · snail · spider · train · puffer; each one moves, holds on during a fast scroll and cheers at the bottom ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html)) |
 | 🐱 | Slider buddy | `slider_buddy.js` | `data-buddy` = any of the 40 characters in adopt-that-buddy, on an `<input type="range">` or a `<progress>`; `data-buddy-moods="sad,hmm,happy,party"`, `data-buddy-wear="crown"` ([drag them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html)) |
 | 👀 | Tab-title peekaboo | `tab_title_peekaboo.js` | `data-peekaboo-msg`, `data-peekaboo-favicon` |
-| 🎉 | Click confetti | `click_confetti.js` | `data-confetti` = heart · star · confetti · paper · ribbon · sprinkles · petal · leaf · snow · bubble · note · paw · pixel; 3 palettes each; `data-confetti-motion` = burst · fountain · rain · pop ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html)) |
-| 🌸 | Ambient floaters | `ambient_floaters.js` | `data-floaters` = sakura · leaves · snowflake · bubbles · dust · fairydust · fireflies · dandelion · lanterns · stars · clouds · hearts, in three depth layers ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html)) |
+| 🎉 | Click confetti | `click_confetti.js` | `data-confetti` = heart · star · confetti · paper · ribbon · sprinkles · petal · leaf · snow · bubble · note · paw · pixel · cookie · strawberry · cherry · mushroom · bonbon · fish · letter · crown · plane · tulip · cloud · ladybird · duck · butterfly; 3 palettes each; `data-confetti-motion` = burst · fountain · rain · pop · parachute · swirl · cannons ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html)) |
+| 🌸 | Ambient floaters | `ambient_floaters.js` | `data-floaters` = sakura · leaves · snowflake · bubbles · dust · fairydust · fireflies · dandelion · lanterns · stars · clouds · hearts · paperplanes · jellyfish · goldfish · umbrellas · butterflies · ghosts · kites · notes · planets · teabags, in three depth layers ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html)) |
 | 🎀 | Cute chrome | `cute_chrome.css` | `.stp-wobble`, `.stp-spinner`, pastel selection and scrollbar |
 | ✅ | Stamp | `click_confetti.js` | `data-stamp="Done!"` on any button; the attribute's value is the stamp text |
 | 🔔 | Cute sounds | `cute_sounds.js` | a speaker toggle (or your own `data-sound-toggle`); one voice per palette: candy soft square, neon sine, meadow triangle |
@@ -208,7 +213,7 @@ from Emil Kowalski's [animate](https://github.com/emilkowalski/skills) skill):
 |---|---|---|
 | 🎯 | Confetti fires only on `[data-celebrate]` buttons by default; `data-confetti-on="*"` makes every click burst | A burst on every click of an all-day tool stops being a treat |
 | 🌬️ | The trail is sparse by default (a sparkle every 24 px of movement) | A storm is for landing pages, not tools |
-| ♿ | With reduced motion on, confetti becomes one small heart that fades in place; the trail and floaters stay off | "Fewer and gentler", not nothing |
+| ♿ | With reduced motion on, confetti becomes one small piece that fades in place; the trail and floaters stay off | "Fewer and gentler", not nothing |
 | 🖱️ | Pointer effects do nothing on touch screens; overlays never block a click or a scroll | Effects never get in the way |
 | 🔬 | Confetti is sharp on Retina screens and runs at the same speed on 60 Hz and 120 Hz displays | Physics is time-based, the canvas matches the screen's pixel density |
 | 🔇 | Sounds are off until the visitor presses the speaker; nothing audio-related loads before that click | Nobody wants a page that beeps uninvited |
@@ -261,8 +266,8 @@ One file, nothing to load. The skill also says when to leave them out: one buddy
 ## 🎀 cutify-that-tab — a cute favicon that survives the tab
 
 <p align="center">
-  <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html"><img src="docs/readme/styles.png" width="820" alt="One pixel cat drawn in seven favicon styles, each shown at 16 px in light and dark browser tabs plus a 64 px enlargement."/></a>
-  <br/><sub>One cat, seven styles, each in a real tab chip on Chrome's four tab colours. <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html">Open the gallery →</a></sub>
+  <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html"><img src="docs/readme/styles.png" width="820" alt="One cat drawn in eight favicon styles, each shown at 16 px in light and dark browser tabs plus a 64 px enlargement."/></a>
+  <br/><sub>One cat, eight styles, each in a real tab chip on Chrome's four tab colours. <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html">Open the gallery →</a></sub>
 </p>
 
 One SVG file in the browser tab, instead of the 12-file pack a favicon generator gives you. Chrome, Edge and Firefox have supported
@@ -270,12 +275,12 @@ One SVG file in the browser tab, instead of the 12-file pack a favicon generator
 
 | | Feature | The specifics |
 |---|---|---|
-| 🐾 | **78 starters** | 56 pixel-art mascots (animals, sweets, nature, ghosts, silhouettes) and 22 emotion blobs; 13–25 lines each |
-| 🎨 | **7 styles** | kawaii pixel, 1-bit silhouette, Game Boy, NES outline, die-cut sticker, chibi blob, riso two-ink: each with rules written to survive 16 px |
+| 🐾 | **118 starters** | 40 drawn buddies with an ink outline and a white edge, 56 pixel-art mascots, and 22 emotion blobs |
+| 🎨 | **8 styles** | buddy sticker, kawaii pixel, 1-bit silhouette, Game Boy, NES outline, die-cut sticker, chibi blob, riso two-ink: each with rules written to survive 16 px |
 | 🎲 | **Explores before it draws** | 6 candidates across at least 3 styles (picked by a real random draw, so not always the pink cat); you choose from the 3 most different |
-| ✅ | **A checker that can fail** | `check-favicon.py` scores the icon against Chrome's 4 tab colours, its edge margin and crisp edges: PASS, FAIL or UNCHECKED, with a 17-case self-test. None of the 78 starters fails it |
-| 🛠️ | **A favicon builder** | `builder.html`: pick a subject (6) × style (6) × colour, see it at real size on all 4 tab colours with a live pass/fail from the same rule as the checker, then copy or download the SVG |
-| 😴 | **Icons that sleep** | `examples/moods/`: a sleep face for 10 mascots, plus sad and starry for the cat; `favicon_mood.js` puts the icon to sleep after bedtime and while the tab is in the background, and shows page state with `CutifyTab.mood.set('sad')` |
+| ✅ | **A checker that can fail** | `check-favicon.py` scores the icon against Chrome's 4 tab colours, its edge margin and crisp edges: PASS, FAIL or UNCHECKED, with a 21-case self-test. None of the 118 starters fails it |
+| 🛠️ | **A favicon builder** | `builder.html`: pick one of 40 buddies, or a pixel subject (6) × style (6) × colour, see it at real size on all 4 tab colours with a live pass/fail from the same rule as the checker, then copy or download the SVG |
+| 😴 | **Icons that sleep** | `examples/moods/`: a sleep face for all 40 buddies and 10 pixel mascots, plus sad and starry for the cat; `favicon_mood.js` puts the icon to sleep after bedtime and while the tab is in the background, and shows page state with `CutifyTab.mood.set('sad')` |
 | 🔍 | **Tab-size preview** | `preview.html` shows your icon at 16, 32 and 64 px in a real tab chip on all 4 colours, light and dark files side by side |
 | 🌗 | **Dark mode that works in Chrome** | Two files and two `<link media>` tags; Chrome ignores `@media` inside a favicon SVG |
 | ♻️ | **Replacing an icon?** | Bump `?v=2` on the link. Browsers cache favicons by URL, and a hard refresh won't clear it |
@@ -283,12 +288,12 @@ One SVG file in the browser tab, instead of the 12-file pack a favicon generator
 
 <table>
 <tr>
-<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html"><img src="docs/readme/tab-builder.png" alt="The favicon builder: subject buttons (cat, bunny, bear, frog, ghost, chick), a style list, and an NES-outline frog shown at real size in four browser tabs, each marked Reads with its colour difference"/></a></td>
-<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html"><img src="docs/readme/tab-moods.png" alt="The mochi cat favicon awake and asleep, in tab chips and 64 px enlargements on the four Chrome tab colours; asleep has closed eyes and a small z"/></a></td>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html"><img src="docs/readme/tab-builder.png" alt="The favicon builder: a style list, a grid of characters (cat, bunny, chick, frog, bear and more), and the cat sticker shown at real size in four browser tabs, each marked Reads with its colour difference"/></a></td>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html"><img src="docs/readme/tab-moods.png" alt="Twelve buddy tab icons awake and asleep on light and dark tabs: cat, bunny, chick, frog, bear, panda, fox, shiba, hamster, koala, pig and capybara; asleep they have closed eyes and a small z"/></a></td>
 </tr>
 <tr>
-<td><sub><b>The builder.</b> Subject × style × colour, checked live on all four tab colours. <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html">Try it →</a></sub></td>
-<td><sub><b>Bedtime.</b> After 6 pm, and whenever you're on another tab, the icon closes its eyes. <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html">See all 10 →</a></sub></td>
+<td><sub><b>The builder.</b> Pick a character, or a pixel subject × style × colour, checked live on all four tab colours. <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html">Try it →</a></sub></td>
+<td><sub><b>Bedtime.</b> After 6 pm, and whenever you're on another tab, the icon closes its eyes. <a href="https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html">See them all →</a></sub></td>
 </tr>
 </table>
 
@@ -300,7 +305,50 @@ You:    the NES one
 Claude: [writes static/favicon.svg, wires the <link>, checks it on all 4 tab colours] Done. It passes on all four.
 ```
 
-<details><summary>🖼️ All 78 starters</summary>
+<details><summary>🖼️ All 118 starters</summary>
+
+<p align="center">
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_avocado.svg" width="48" height="48" alt="avocado"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_axolotl.svg" width="48" height="48" alt="axolotl"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_bear.svg" width="48" height="48" alt="bear"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_bee.svg" width="48" height="48" alt="bee"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_boba.svg" width="48" height="48" alt="boba"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_bulb.svg" width="48" height="48" alt="bulb"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_bunny.svg" width="48" height="48" alt="bunny"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_cactus.svg" width="48" height="48" alt="cactus"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_calendar.svg" width="48" height="48" alt="calendar"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_capybara.svg" width="48" height="48" alt="capybara"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_cat.svg" width="48" height="48" alt="cat"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_chick.svg" width="48" height="48" alt="chick"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_cloud.svg" width="48" height="48" alt="cloud"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_dino.svg" width="48" height="48" alt="dino"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_egg.svg" width="48" height="48" alt="egg"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_fox.svg" width="48" height="48" alt="fox"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_frog.svg" width="48" height="48" alt="frog"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_ghost.svg" width="48" height="48" alt="ghost"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_hamster.svg" width="48" height="48" alt="hamster"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_heart.svg" width="48" height="48" alt="heart"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_koala.svg" width="48" height="48" alt="koala"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_letter.svg" width="48" height="48" alt="letter"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_moon.svg" width="48" height="48" alt="moon"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_mug.svg" width="48" height="48" alt="mug"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_mushroom.svg" width="48" height="48" alt="mushroom"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_octopus.svg" width="48" height="48" alt="octopus"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_onigiri.svg" width="48" height="48" alt="onigiri"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_panda.svg" width="48" height="48" alt="panda"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_penguin.svg" width="48" height="48" alt="penguin"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_pig.svg" width="48" height="48" alt="pig"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_pudding.svg" width="48" height="48" alt="pudding"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_robot.svg" width="48" height="48" alt="robot"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_sheep.svg" width="48" height="48" alt="sheep"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_shiba.svg" width="48" height="48" alt="shiba"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_sprout.svg" width="48" height="48" alt="sprout"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_star.svg" width="48" height="48" alt="star"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_strawberry.svg" width="48" height="48" alt="strawberry"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_sun.svg" width="48" height="48" alt="sun"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_toast.svg" width="48" height="48" alt="toast"/>
+  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_unicorn.svg" width="48" height="48" alt="unicorn"/>
+</p>
 
 <p align="center">
 <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/pixel_acorn.svg" width="48" height="48" alt="acorn" style="image-rendering:pixelated"/>
@@ -440,12 +488,12 @@ Needs Node, Playwright and Chrome for the scripts. Pairs with sparkle-that-page 
 ## 🎟️ inspire-that-deck — ideas for a cute deck, not a template
 
 <p align="center">
-  <a href="https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html"><img src="docs/readme/deck-gallery.png" width="760" alt="Six deck elements: a card held by washi tape, a pinned polaroid of a cake, an Agreed stamp on a decision card, a pixel dialogue box, a pixel XP bar at 3 of 5 takeaways, and an open treasure chest revealing a scroll"/></a>
-  <br/><sub>Six of the twelve pieces. Every word is made up (a weekend bake sale). <a href="https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html">Open the gallery →</a></sub>
+  <a href="https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html"><img src="docs/readme/deck-gallery.png" width="760" alt="The Buddies set, nine deck elements: a penguin holding a sign that says 90 visitors, a queue of chicks where one chick is 30 visitors, a frog on a path with stops, worried toast before and party toast after, a capybara with a quote, a weather report, a sleeping bunny for parked work, a show of hands, and a jar filling up to £140 of £200"/></a>
+  <br/><sub>Nine of the 27 pieces. Every word is made up (a weekend bake sale). <a href="https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html">Open the gallery →</a></sub>
 </p>
 
 A mood board for your AI, not a deck to fill in. It gives the principles for choosing a cute element, and a live
-gallery of single pieces from two styles, each shown working on its own. Your agent builds the deck from **your**
+gallery of single pieces in three sets, each shown working on its own. Your agent builds the deck from **your**
 content, then borrows a piece only where a slide has a moment it fits.
 
 | | Feature | The specifics |
@@ -526,6 +574,13 @@ The skill behind *this* page. It gives Claude a recipe and a fill-in template fo
   <br/><sub>The three example badges, hand-drawn SVG, 1–1.5 KB each. A picture can't go red, so tests and coverage stay live badges.</sub>
 </p>
 
+<p align="center">
+  <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/dividers/toy-train.svg" width="640" alt="A toy train pulling a chick, a frog and a bear along a track"/><br/>
+  <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/dividers/washing-line.svg" width="640" alt="Socks, shirts, mittens and a hat on a washing line"/><br/>
+  <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/banners/capybara-bath.svg" width="560" alt="A banner: a capybara with an orange on its head, dozing in a hot spring beside the words Your project"/><br/>
+  <sub><b>New: 26 drawn pieces</b>: 10 dividers, 10 badges, and 6 banners that take your project's name. They move gently and hold still under reduced motion. <a href="https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html">See them all →</a></sub>
+</p>
+
 ```text
 You:    give my README a glow-up, it's a wall of text
 Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feature table,
@@ -542,22 +597,22 @@ bash scripts/check-all.sh
 
 One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 643 checks:
 
-- **Favicons:** the checker's 17-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
+- **Favicons:** the checker's 21-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).
-- **Mood favicons:** all 12 pass the checker, and a browser test (79 checks) fakes the clock and a hidden tab to
+- **Mood favicons:** all 52 pass the checker, and a browser test (89 checks) fakes the clock and a hidden tab to
   prove the icon sleeps at bedtime, wakes at 07:00, and lets a page-state face win.
-- **Builder:** a browser test (33 checks) shows the page's pass/fail agrees with `check-favicon.py` on all 132
-  builder icons and on 108 shipped files and fixtures, and that copy and download give the right file.
+- **Builder:** a browser test (38 checks) shows the page's pass/fail agrees with `check-favicon.py` on all 132
+  builder icons and on 192 shipped files and fixtures, and that copy and download give the right file.
 - **Sparkle:** a real Chromium clicks, types and scrolls around the demo and checks 70 things, among them: confetti
   only on celebrate buttons by default; the trail's animation loop stops when idle; the stamp lands and follows its
   button; no sound system exists before the speaker is pressed; the secret word works on the page but not in a text
   box; the theme is set before the first paint; and reduced motion makes everything calmer. Each check was shown to
   fail when its feature is broken.
-- **Wands and dust:** all 33 wands render with the click point on the gem; the outline follows the page (a white site
+- **Wands and dust:** all 69 wands render with the click point on the gem; the outline follows the page (a white site
   in dark mode still gets dark ink); a page's own wand art is never overwritten; the twinkling dust stays quiet
   under a strict Content-Security-Policy.
 - **Confetti, floaters and scroll companions (257 checks):** every family and palette is drawn as a shape, never a font
-  character, and stays visible on a white page and a dark one; each follows the page's theme live; the four confetti
+  character, and stays visible on a white page and a dark one; each follows the page's theme live; the seven confetti
   motions and the floaters' depth layers move the way they say; the scroll companions track progress and hold on
   during a fast scroll; and the old names still work. Each check was shown to fail when its feature is broken.
 - **Slider buddies (29 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
@@ -565,8 +620,10 @@ One script runs every check, on every push and pull request (the **tests** badge
 - **Landing pages (55 checks):** both landing pages offer every family and draw the whole collection with the real
   effects; a tap puts that design on the page; the shelves really appear when scrolled to; a double-click or five
   quick taps leave one copy of each effect running, not several; and nothing scrolls sideways on a phone.
-- **Deck gallery (17 checks):** all 12 pieces carry their three notes; the XP bar, checklist and chest answer a click
+- **Deck gallery (31 checks):** all 27 pieces carry their three notes; the XP bar, checklist and chest answer a click
   and a keyboard; nothing animates with reduced motion on; no emoji inside a picture; no sideways scroll on a phone.
+- **Pointer trails (56 checks):** every trail draws on light and dark, followers stay clear of the pointer, and nothing runs while the mouse rests.
+- **README pieces (22 checks):** every divider, badge and banner loads, moves, stops under reduced motion, and takes your name.
 - **Syntax:** every shipped script parses (JavaScript, Python, bash, zsh).
 - **Repo:** marketplace versions match each plugin, skill names match, and every link in this README points at a real
   file.

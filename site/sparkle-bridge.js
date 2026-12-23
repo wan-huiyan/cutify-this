@@ -22,23 +22,18 @@ export const EFFECTS_DIR = new URL(
  * Variant maps translate the prototype's variant names to the modules' real ones. */
 export const EFFECT_SPECS = {
   trail:    { file: 'sparkle_trail.js',      win: 'sparkleTrail',    attr: 'trail',
-              variants: { sparkle: 'sparkle', star: 'star', heart: 'heart', pixel: 'pixel', fairydust: 'fairydust', glints: 'glints' } },
+              variants: { sparkle: 'sparkle', star: 'star', heart: 'heart', pixel: 'pixel', fairydust: 'fairydust', glints: 'glints', paws: 'paws', webfeet: 'webfeet', hops: 'hops', bubbles: 'bubbles', petals: 'petals', leaves: 'leaves', notes: 'notes', dandelion: 'dandelion', ducklings: 'ducklings', train: 'train', kitten: 'kitten', plane: 'plane', yarn: 'yarn', ribbon: 'ribbon' } },
   confetti: { file: 'click_confetti.js',     win: 'clickConfetti',   attr: 'confetti',
-              variants: { confetti: 'confetti', heart: 'heart', star: 'star', paper: 'paper', ribbon: 'ribbon', sprinkles: 'sprinkles',
-                          petal: 'petal', leaf: 'leaf', snow: 'snow', bubble: 'bubble', note: 'note', paw: 'paw', pixel: 'pixel' } },
+              variants: { heart: 'heart', star: 'star', confetti: 'confetti', paper: 'paper', ribbon: 'ribbon', sprinkles: 'sprinkles', petal: 'petal', leaf: 'leaf', snow: 'snow', bubble: 'bubble', note: 'note', paw: 'paw', pixel: 'pixel', cookie: 'cookie', strawberry: 'strawberry', cherry: 'cherry', mushroom: 'mushroom', bonbon: 'bonbon', fish: 'fish', letter: 'letter', crown: 'crown', plane: 'plane', tulip: 'tulip', cloud: 'cloud', ladybird: 'ladybird', duck: 'duck', butterfly: 'butterfly' } },
   cursor:   { file: 'fairy_cursor.js',       win: 'fairyCursor',     attr: 'wand',
-              variants: { star: 'star', heart: 'heart', magical: 'magical', wizard: 'wizard', garden: 'garden', cosmic: 'cosmic', candy: 'candy',
-                          crystal: 'crystal', moon: 'moon', ocean: 'ocean', lollipop: 'lollipop', pixel: 'pixel' } },
+              variants: { heart: 'heart', star: 'star', magical: 'magical', wizard: 'wizard', garden: 'garden', cosmic: 'cosmic', candy: 'candy', crystal: 'crystal', moon: 'moon', ocean: 'ocean', lollipop: 'lollipop', pixel: 'pixel', paw: 'paw', pencil: 'pencil', paintbrush: 'paintbrush', net: 'net', bubble: 'bubble', dango: 'dango', dumpling: 'dumpling', fishing: 'fishing', mushroom: 'mushroom', icepop: 'icepop', dandelion: 'dandelion', honey: 'honey' } },
   // "stars" meant the dust sparkles before 1.4 added a real stars family; "dust" is that old look now
   floaters: { file: 'ambient_floaters.js',   win: 'ambientFloaters', attr: 'floaters',
-              variants: { dust: 'dust', sakura: 'sakura', snow: 'snowflake', snowflake: 'snowflake', bubbles: 'bubbles', leaves: 'leaves',
-                          fairydust: 'fairydust', fireflies: 'fireflies', dandelion: 'dandelion', lanterns: 'lanterns', stars: 'stars',
-                          clouds: 'clouds', hearts: 'hearts' } },
-  // the four climbers are data-scroll="mascot" plus data-scroll-mascot (see `climbers`)
+              variants: { snow: 'snowflake', sakura: 'sakura', leaves: 'leaves', snowflake: 'snowflake', bubbles: 'bubbles', dust: 'dust', fairydust: 'fairydust', fireflies: 'fireflies', dandelion: 'dandelion', lanterns: 'lanterns', stars: 'stars', clouds: 'clouds', hearts: 'hearts', paperplanes: 'paperplanes', jellyfish: 'jellyfish', goldfish: 'goldfish', umbrellas: 'umbrellas', butterflies: 'butterflies', ghosts: 'ghosts', kites: 'kites', notes: 'notes', planets: 'planets', teabags: 'teabags' } },
+  // the climbers are data-scroll="mascot" plus data-scroll-mascot (see `climbers`)
   scroll:   { file: 'scroll_indicator.js',   win: 'scrollIndicator', attr: 'scroll',
-              variants: { cat: 'mascot', bunny: 'mascot', bear: 'mascot', frog: 'mascot', sprout: 'sprout', rocket: 'rocket',
-                          caterpillar: 'caterpillar', moon: 'moon', balloon: 'balloon', ring: 'ring', comet: 'comet' },
-              climbers: { cat: 'cat', bunny: 'bunny', bear: 'bear', frog: 'frog' } },
+              variants: { cat: 'mascot', bunny: 'mascot', bear: 'mascot', frog: 'mascot', koala: 'mascot', octopus: 'mascot', sloth: 'mascot', ring: 'ring', comet: 'comet', sprout: 'sprout', rocket: 'rocket', caterpillar: 'caterpillar', moon: 'moon', balloon: 'balloon', boba: 'boba', bookworm: 'bookworm', snail: 'snail', spider: 'spider', train: 'train', puffer: 'puffer' },
+              climbers: { cat: 'cat', bunny: 'bunny', bear: 'bear', frog: 'frog', koala: 'koala', octopus: 'octopus', sloth: 'sloth' } },
   tab:      { file: 'tab_title_peekaboo.js', win: 'tabPeekaboo',
               moods: { shy:    ['come back! 🥺', '🥺'],
                        love:   ['miss you 💕', '💕'],

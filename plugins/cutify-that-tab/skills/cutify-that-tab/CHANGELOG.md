@@ -3,7 +3,7 @@
 Newest first. The skill itself is in `SKILL.md`; diagnosis and field-testing detail is in
 `references/troubleshooting.md`.
 
-## Unreleased
+## v1.15.0 (2026-12-23)
 
 - **Buddy sticker style**, now the recommended default: the 40 characters of `adopt-that-buddy` redrawn for 16 px as
   `examples/buddy_<name>.svg` (thicker ink, white edge, larger eyes on whole pixels, no tails or feet), each with a
