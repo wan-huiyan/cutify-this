@@ -484,6 +484,20 @@ const toNum = v => { const s = v.trim().replace(/[px]+$/, ""); return s === "" |
 const num = (el, n, d = 0) => { const v = el.getAttribute(n); return v === null ? d : toNum(v); };
 
 const GEOMETRY = ["d", "points", "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "x1", "y1", "x2", "y2"], MIN_INK = 0.75, MIN_EDGE = 0.5;
+function shrink(chain) {          // port of shrink(): how much the transforms thin a line, or null
+  let k = 1;
+  for (const t of chain) {
+    if (t.replace(/(\w+)\s*\([^)]*\)[\s,]*/g, "")) return null;
+    for (const [, name, args] of t.matchAll(/(\w+)\s*\(([^)]*)\)/g)) {
+      const v = args.trim().split(/[\s,]+/).map(Number); if (v.some(isNaN)) return null;
+      if (name === "translate" || name === "rotate") continue;
+      if (name === "scale" && v.length < 3) k *= Math.min(...v.map(Math.abs));
+      else if (name === "matrix" && v.length === 6) { const [a, b, c, d] = v, s = a * a + b * b + c * c + d * d; k *= Math.sqrt(Math.max(0, (s - Math.sqrt(Math.max(0, s * s - 4 * (a * d - b * c) ** 2))) / 2)); }
+      else return null;
+    }
+  }
+  return k;
+}
 function findOutline(doc, root, vb, { prop, fillOf, alpha }) {          // port of find_outline(): null, { why } or the two rings
   const by = r => [...root.querySelectorAll(`[data-role="${r}"]`)], edges = by("edge"), arts = by("art"), order = [...root.children];
   if (!edges.length) return null;
@@ -494,7 +508,7 @@ function findOutline(doc, root, vb, { prop, fillOf, alpha }) {          // port 
   const strokes = group => [...group.querySelectorAll("*")].filter(e => SHAPES.has(e.localName)).map(e => {
     const chain = []; for (let up = e; up !== group; up = up.parentElement) { const t = (up.getAttribute("transform") || "").trim(); if (t) chain.push(t); }
     const raw = prop(e, "stroke-width"), w = raw === null ? 1 : raw.trim() === "" || isNaN(Number(raw)) ? null : Number(raw);
-    return { key: JSON.stringify([e.localName, GEOMETRY.map(k => (e.getAttribute(k) || "").trim()), chain]), col: hexNorm(prop(e, "stroke") || ""), w, fill: fillOf(e), a: alpha(e) };
+    return { key: JSON.stringify([e.localName, GEOMETRY.map(k => (e.getAttribute(k) || "").trim()), chain]), k: shrink(chain), col: hexNorm(prop(e, "stroke") || ""), w, fill: fillOf(e), a: alpha(e) };
   });
   const rings = strokes(edge), widest = new Map();
   if (!rings.length) return { why: "the edge group is empty" };
@@ -504,7 +518,8 @@ function findOutline(doc, root, vb, { prop, fillOf, alpha }) {          // port 
   const twins = rings.map(r => widest.get(r.key)), px = 16 / Math.max(vb[2], vb[3]);
   if (twins.includes(undefined)) return { why: "an edge shape has no outlined twin in the art" };
   if (new Set(twins.map(t => t.col)).size !== 1) return { why: "the outline is not one ink colour" };
-  return { edge: rings[0].col, ink: twins[0].col, inkPx: Math.min(...twins.map(t => t.w * px)), edgePx: Math.min(...rings.map((r, i) => (r.w - twins[i].w) / 2 * px)) };
+  if (rings.some(r => r.k === null)) return { why: "a transform it cannot measure on the outline" };
+  return { edge: rings[0].col, ink: twins[0].col, inkPx: Math.min(...twins.map(t => t.k * t.w * px)), edgePx: Math.min(...rings.map((r, i) => r.k * (r.w - twins[i].w) / 2 * px)) };
 }
 
 function checkOne(text, label, role, rows) {

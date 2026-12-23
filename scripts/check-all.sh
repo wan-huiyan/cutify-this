@@ -59,7 +59,7 @@ POP=plugins/pop-that-readme/skills/pop-that-readme
 BUD=plugins/adopt-that-buddy/skills/adopt-that-buddy
 
 echo "== cutify-that-tab"
-check "tab: check-favicon.py --self-test (21 fixtures, every FAIL/WARN/UNCHECKED path fires)" "$PY" $TAB/scripts/check-favicon.py --self-test
+check "tab: check-favicon.py --self-test (23 fixtures, every FAIL/WARN/UNCHECKED path fires)" "$PY" $TAB/scripts/check-favicon.py --self-test
 
 # Sweep every shipped example. The _dark file is tested as the pair of its light twin, never alone.
 sweep() {

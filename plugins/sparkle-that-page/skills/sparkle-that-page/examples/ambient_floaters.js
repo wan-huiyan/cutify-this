@@ -288,7 +288,7 @@ var FAM = {
     c.lineWidth = 0.26; c.strokeStyle = INK; c.beginPath(); c.moveTo(0, -0.34); c.lineTo(0, 0.5); c.stroke(); }
   },
   ghosts: {
-  sz: [14, 19], ex: 1.3, l: ["#e3dafa", "#d6ecf7", "#fbdde6"], d: ["#fbf8ff", "#effaff", "#fff3f7"],
+  sz: [14, 19], ex: 1.3, l: ["#d5c7f6", "#bfe0f2", "#f9c9d7"], d: ["#fbf8ff", "#effaff", "#fff3f7"],
   init: function (p) { p.lf = R(); p.o = 0; },
   mv: function (p, k, w, h) { var m = p.s * 2; p.ph += p.w * 1.4 * k; p.lf += k * p.w / 11;  // lf: one visit, 0 to 1 (6 to 12 s)
     if (p.lf >= 1) { p.lf -= 1; p.x = m + R() * (w - 2 * m); p.y = m + R() * (h - 2 * m); }  // gone; the next visit is somewhere else

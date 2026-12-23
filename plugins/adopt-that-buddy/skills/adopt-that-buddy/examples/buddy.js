@@ -148,20 +148,21 @@
     sign: limb('M0 6V-9', '#d9a878', 2) + w2('M-15-27H15Q17-27 17-25V-11Q17-9 15-9H-15Q-17-9-17-11V-25Q-17-27-15-27Z', '#fffaf5')          // data-says puts up to 6 letters on it
   };
   function wearing(L, list, says) {
-    const [gap, y] = L.eye, put = (x, yy, d, c = '') => `<g transform="translate(${x} ${yy})"><g class="by-wear ${c}">${d}</g></g>`; let front = '', hold = '', back = '';
+    const [gap, y] = L.eye, put = (x, yy, d, c = '') => `<g transform="translate(${x} ${yy})"><g class="by-wear ${c}">${d}</g></g>`; let front = '', hold = '', back = '', low = 0;
     for (const n of list) {
       if (Object.hasOwn(HOLD, n)) {
         hold += put(L.arm === 0 ? 50 : 54, 45, HOLD[n] + (n === 'sign' && says ? `<text x="0" y="-14.5" text-anchor="middle" font-family="ui-rounded,Nunito,system-ui,sans-serif" font-weight="800" font-size="9" fill="${INK}">${String(says).slice(0, 6).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</text>` : ''), 'by-hold'); continue; }
       const W = Object.hasOwn(WEAR, n) && WEAR[n]; if (!W) continue;
       if (W.at === 'head') front += put(32, (L.hat || L.top) + 2, L.hatk ? `<g transform="scale(${L.hatk})">${W.d}</g>` : W.d, 'by-hat');
       if (W.at === 'side') front += put(32 + (L.side || 13), (L.hat || L.top) + 4, `<g transform="rotate(16)">${W.d}</g>`);
+      if (n === 'scarf' || n === 'bell') low = Math.max(low, Math.min(50, L.mouth + 8.5) + (n === 'bell' ? 10.5 : 17));          // these hang below the feet
       if (W.at === 'neck') front += put(32, Math.min(50, L.mouth + 8.5), `<g transform="scale(${L.neck || 1} 1)">${W.d}</g>`);
       if (n === 'glasses') front += [-1, 1].map(s => `<circle cx="${32 + s * gap}" cy="${y}" r="${Math.min(7, gap - 1)}" fill="#fff" fill-opacity=".12" stroke="${INK}" stroke-width="2.2"/>`).join('') + st(`M${32 - Math.max(1, gap - 7)} ${y - 1}Q32 ${y - 3} ${32 + Math.max(1, gap - 7)} ${y - 1}`, INK, 2.2);
       if (n === 'shades') front += shades(L);
       if (n === 'hearts') front += [-1, 1].map(s => `<path d="${HEART}" transform="translate(${32 + s * gap} ${y}) scale(1.75)" fill="#ee6c8a" fill-opacity=".9" stroke="${INK}" stroke-width="1.2"/>`).join('') + st(`M${32 - gap + 7} ${y - 3}H${32 + gap - 7}`, INK, 2);
       if (W.at === 'ears') { const h = L.half || 22, t = L.hat || L.top; back += st(`M${32 - h} ${y}C${32 - h} ${t - 12} ${32 + h} ${t - 12} ${32 + h} ${y}`, INK, 6.4) + st(`M${32 - h} ${y}C${32 - h} ${t - 12} ${32 + h} ${t - 12} ${32 + h} ${y}`, '#ee6c8a', 2.8); front += [-1, 1].map(s => eo(32 + s * h, y, 4.6, 7.4, '#ee6c8a', 2.4)).join(''); }
     }
-    return { front, hold, back };
+    return { front, hold, back, low };
   }
   const shades = L => { const [g, y] = L.eye, w = Math.min(7.5, g - .5); return [-1, 1].map(s => o(`M${32 + s * g - w} ${y - 4}H${32 + s * g + w}V${y}Q${32 + s * g + w} ${y + 5.5} ${32 + s * g} ${y + 5.5}T${32 + s * g - w} ${y}Z`, '#3a3040', 2)).join('') + st(`M${32 - g} ${y - 3.6}H${32 + g}`, INK, 2.4) + [-1, 1].map(s => st(`M${32 + s * g - 3} ${y - 1}l2.5-1.5`, '#fff', 1.6)).join(''); };
   const MOODS = ['sleepy', 'happy', 'focus', 'hmm', 'worried', 'sad', 'wow', 'love', 'party', 'whee', 'dizzy', 'wink', 'shy', 'grumpy', 'cool'];
@@ -304,10 +305,10 @@
     return `<svg xmlns="${NS}" viewBox="${box.join(' ')}" width="${size}" height="${size}"${title ? ` role="img" aria-label="${title}"` : ''}>${rim}${all}</svg>`;
   }
   // a square that holds the whole drawing: tall ears, hats, props and what floats around the head
-  still.box = (L, m, W, fx, edge, feet) => { let [l, t, r, b] = L.box; if (!feet) b = Math.min(b, 59);
-    if (/by-hat/.test(W.front) || (fx && m === 'party')) t = Math.min(t, (L.hat || L.top) - 22); if (/<g/.test(W.front)) t = Math.min(t, L.top - 9); if (W.hold) { r = Math.max(r, 74); t = Math.min(t, -1); } if (W.back) t = Math.min(t, L.top - 11);
-    if (fx && !['happy', 'focus', 'whee', 'wink', 'shy', 'cool'].includes(m)) { r = Math.max(r, 67); l = Math.min(l, 0); t = Math.min(t, m === 'dizzy' ? L.top - 14 : -3); } if (fx && m === 'party') { l = Math.min(l, -4); r = Math.max(r, 69); t = Math.min(t, -8); }
-    if (edge) { t -= 3; l -= 3; r += 3; b += 3; } const s = Math.max(r - l, b - t); return [(l + r - s) / 2, b - s, s, s].map(n => +n.toFixed(1)); };
+  still.box = (L, m, W, fx, edge, feet) => { let [l, t, r, b] = L.box; if (!feet && b <= 63 && m !== 'shy') b = Math.min(b, 60.5); b = Math.max(b, W.low);
+    if (/by-hat/.test(W.front) || (fx && m === 'party')) t = Math.min(t, (L.hat || L.top) - 22); if (/<g/.test(W.front)) t = Math.min(t, L.top - 9); if (W.hold) { r = Math.max(r, 74); t = Math.min(t, -1); } if (W.back) { t = Math.min(t, L.top - 11); l -= 1; r += 1; }
+    if (fx && !['happy', 'focus', 'whee', 'wink', 'shy', 'cool'].includes(m)) { r = Math.max(r, 67); l = Math.min(l, 0); t = Math.min(t, m === 'dizzy' ? L.top - 17 : -3); } if (fx && m === 'party') { l = Math.min(l, -4); r = Math.max(r, 69); t = Math.min(t, -8); }
+    if (edge) { t -= 4; l -= 4; r += 4; b += 4; } const s = Math.max(r - l, b - t); return [(l + r - s) / 2, b - s, s, s].map(n => +n.toFixed(1)); };
   /* ---- end of buddy core ---- */
 
   // a mood and a prop for the moments every app has. [mood, wear, walk]
@@ -341,7 +342,8 @@
     const pat = e => { if (o.b.el.contains(e.target)) o.b.poke(); }; el.addEventListener('click', pat);
     o.off = () => { el.removeEventListener('click', pat); o.b.destroy(); o.say?.remove(); delete el.dataset.buddyLive; el.style.removeProperty('--atb-size'); };
   }
-  const hold = (el, cls) => { const box = document.createElement('span'); box.className = cls; box.setAttribute('aria-hidden', 'true'); const cs = getComputedStyle(el), was = [el.style.position, el.style.isolation]; if (cs.position === 'static') el.style.position = 'relative'; return { box, cs, back: () => [el.style.position, el.style.isolation] = was }; };
+  const hosts = new Map();          // a peek and a guard on one element share its inline style: the last one to go gives it back
+  const hold = (el, cls) => { const box = document.createElement('span'); box.className = cls; box.setAttribute('aria-hidden', 'true'); const h = hosts.get(el) || { n: 0, was: el.style.position }; if (!h.n++) hosts.set(el, h); if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; return { box, back: () => { if (!--h.n) { el.style.position = h.was; hosts.delete(el); } } }; };
   function peek(el) {
     const b = buddy(el.dataset.buddyPeek), z = +el.dataset.size || 72, { box, back } = hold(el, 'atb-peek'), on = new AbortController(), up = v => () => { box.classList.toggle('up', v); b.mood(v ? 'happy' : 'sleepy'); };
     box.append(b.el); b.el.style.width = b.el.style.height = z + 'px'; b.wear(el.dataset.wear || ''); el.prepend(box);
@@ -361,8 +363,8 @@
     const mo = new MutationObserver(() => { const a = document.activeElement; if (el.contains(a)) see(a); }); mo.observe(el, { subtree: true, attributes: true, attributeFilter: ['type'] });          // "show password" turns the field into text: it looks again
     guards.set(el, { b, off() { on.abort(); mo.disconnect(); b.destroy(); box.remove(); back(); } });
   }
-  const kinds = [['[data-buddy-guard]', guard, guards], ['[data-buddy-peek]', peek, peeks], ['[data-buddy]:not(input,progress)', place, live]];          // taken down in this order, put up in reverse, so each gives back the style it found
-  const scan = () => { for (const [q, , m] of kinds) for (const [el, o] of m) if (!el.isConnected || !el.matches(q)) { o.off(); m.delete(el); } for (const [q, f, m] of [...kinds].reverse()) document.querySelectorAll(q).forEach(el => m.has(el) || f(el)); };
+  const kinds = [['[data-buddy]:not(input,progress)', place, live], ['[data-buddy-peek]', peek, peeks], ['[data-buddy-guard]', guard, guards]];
+  const scan = () => { for (const [q, , m] of kinds) for (const [el, o] of m) if (!el.isConnected || !el.matches(q)) { o.off(); m.delete(el); } for (const [q, f, m] of kinds) document.querySelectorAll(q).forEach(el => m.has(el) || f(el)); };
   const api = {
     start() { if (ac) return; style(); ac = new AbortController(); scan();
       watch = new MutationObserver(list => { for (const m of list) if (m.type === 'attributes' && 'buddy' in m.target.dataset && live.has(m.target)) dress(m.target, live.get(m.target)); if (list.some(m => m.type === 'childList' || /^data-buddy/.test(m.attributeName)) && !due) due = requestAnimationFrame(() => { due = 0; scan(); }); });

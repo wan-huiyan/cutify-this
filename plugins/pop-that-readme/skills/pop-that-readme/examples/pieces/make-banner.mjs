@@ -10,8 +10,8 @@ const FONT = "ui-rounded,'SF Pro Rounded','Segoe UI',system-ui,Roboto,'Helvetica
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tidy = s => s.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\ufffe\uffff]|\p{Surrogate}/gu, ' ').replace(/\s+/g, ' ').trim();
 
-/* Widths in em, rounded up: the reader's font is not known here, so leave room instead of squeezing the letters. */
-const em = s => [...s].reduce((w, c) => w + (/[ijl.,:;'|!]/.test(c) ? .34 : /[ftr\s()\-/]/.test(c) ? .44 : /[mwMW@%]/.test(c) ? .98 : /[A-Z&#]/.test(c) ? .76 : c.codePointAt(0) > 0x2e7f ? 1.1 : .64), 0);
+/* Widths in em, rounded up from DejaVu Sans Bold, the widest font a reader is likely to have (Linux): leave room instead of squeezing the letters. */
+const em = s => [...s].reduce((w, c) => w + (/[ijl.,:;'|!\s]/.test(c) ? .42 : /[ftr()\-/]/.test(c) ? .5 : /[mwMW@%]/.test(c) ? 1.11 : /[A-Z&#+=<>~]/.test(c) ? .88 : c.codePointAt(0) > 0x2e7f ? 1.1 : .72), 0);
 const fit = (s, room, max) => Math.min(max, Math.floor(room / em(s)));
 
 /* The words of a banner: the name on one line or two, whichever comes out bigger, then the short line under it. */

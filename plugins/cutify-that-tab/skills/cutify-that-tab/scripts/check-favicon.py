@@ -248,6 +248,22 @@ def find_tile(shapes, vb):
 GEOMETRY = ("d", "points", "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "x1", "y1", "x2", "y2")
 MIN_INK, MIN_EDGE = 0.75, 0.5     # px at 16 px
 
+def shrink(chain):
+    """How much a chain of transforms thins a line, in its thinnest direction; None = a transform it cannot read."""
+    k = 1.0
+    for t in chain:
+        if re.sub(r"(\w+)\s*\([^)]*\)[\s,]*", "", t): return None
+        for name, args in re.findall(r"(\w+)\s*\(([^)]*)\)", t):
+            try: v = [float(x) for x in re.split(r"[\s,]+", args.strip())]
+            except ValueError: return None
+            if name in ("translate", "rotate"): continue
+            if name == "scale" and len(v) in (1, 2): k *= min(abs(x) for x in v)
+            elif name == "matrix" and len(v) == 6:
+                a, b, c, d = v[:4]; s = a * a + b * b + c * c + d * d
+                k *= math.sqrt(max(0.0, (s - math.sqrt(max(0.0, s * s - 4 * (a * d - b * c) ** 2))) / 2))
+            else: return None
+    return k
+
 def find_outline(svg, vb):
     """Outlined sticker -> None (no edge group) | {'why': str} | {'edge': hex, 'ink': hex, 'ink_px': f, 'edge_px': f}."""
     groups = {}
@@ -283,7 +299,9 @@ def find_outline(svg, vb):
     for key, _, w, _, _ in rings:
         if key not in widest: return {"why": "an edge shape has no outlined twin in the art"}
         col, wi = widest[key]
-        inks.add(col); ink_px.append(wi * 16 / max(vb[2:])); edge_px.append((w - wi) / 2 * 16 / max(vb[2:]))
+        k = shrink(key[2])
+        if k is None: return {"why": "a transform it cannot measure on the outline"}
+        inks.add(col); ink_px.append(k * wi * 16 / max(vb[2:])); edge_px.append(k * (w - wi) / 2 * 16 / max(vb[2:]))
     if len(inks) != 1: return {"why": "the outline is not one ink colour"}
     return {"edge": rings[0][1], "ink": inks.pop(), "ink_px": min(ink_px), "edge_px": min(edge_px)}
 
@@ -494,6 +512,8 @@ def self_test(fx):
         ("dark file with a dark body fails", ["good_silhouette.svg"], "good_silhouette.svg", None, False, 1, {"dark:contrast-dark": "FAIL"}),
         ("outlined sticker passes on all four tabs", ["good_outline.svg"], None, None, False, 0, {"outline": "PASS", "contrast-light": "PASS", "contrast-dark": "PASS"}),
         ("outline too thin fails",       ["bad_outline_thin.svg"], None, None, False, 1, {"outline": "FAIL"}),
+        ("outline scaled down too thin fails", ["bad_outline_scaled.svg"], None, None, False, 1, {"outline": "FAIL"}),
+        ("outline with a skew is UNCHECKED", ["outline_skewed.svg"], None, None, False, 3, {"outline": "UNCHECKED"}),
         ("pale edge and pale ink fail",  ["bad_outline_pale.svg"], None, None, False, 1, {"outline": "PASS", "contrast-light": "FAIL"}),
         ("edge without a twin is UNCHECKED", ["outline_no_twin.svg"], None, None, False, 3, {"outline": "UNCHECKED", "contrast-light": "UNCHECKED"}),
         ("html without ?v= fails",       ["good_pixel.svg"], None, "page_no_version.html", True, 1, {"html": "FAIL"}),
