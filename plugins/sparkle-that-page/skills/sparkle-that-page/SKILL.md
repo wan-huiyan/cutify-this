@@ -1,6 +1,6 @@
 ---
 name: sparkle-that-page
-description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (23 kinds: star / moon / wizard / cat paw / pencil / dumpling…), a trail behind the mouse (20 kinds: ducklings, a train, a kitten, paw prints, petals, hearts, sparkles…), an animated floating scroll-depth / scroll-progress companion (ring, comet bar, a climbing cat / frog / koala / sloth, a boba cup that empties, a bookworm, snail, train, sprout, rocket or moon that moves as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (27 kinds: paper, ribbons, cookies, ducks, paper planes…; burst, fountain, rain, pop, parachute, swirl or cannons), a rubber-stamp "Done!" on a button, a cute draggable slider or progress bar whose thumb is a character with moods (40 of them, in hats and scarves; dangles when dragged), ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / lanterns / clouds / jellyfish / kites / goldfish, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow) and a pixel-art style variant on each. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
+description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (23 kinds: star / moon / wizard / cat paw / pencil / dumpling…), a trail behind the mouse (20 kinds: ducklings, a train, a kitten, paw prints, petals, hearts, sparkles…), an animated floating scroll-depth / scroll-progress companion (ring, comet bar, a climbing cat / frog / koala / sloth, a boba cup that empties, a bookworm, snail, train, sprout, rocket or moon that moves as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (27 kinds: paper, ribbons, cookies, ducks, paper planes…; burst, fountain, rain, pop, parachute, swirl or cannons), a rubber-stamp "Done!" on a button, a cute draggable slider or progress bar whose thumb is a character with moods (40 of them, in hats and scarves; dangles when dragged), ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / lanterns / clouds / jellyfish / kites / goldfish, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow). Pixel-art versions exist for the wand, trail, confetti and scroll climbers. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
 ---
 
 # Sparkle That Page ✨
@@ -9,7 +9,7 @@ Make the whole browser page delightful — not just the favicon (that's the
 sibling skill `cutify-that-tab`). Eleven self-contained, **zero-dependency**
 effects you paste in: a fairy-wand cursor, a sparkle trail, an animated scroll
 indicator, tab-title peekaboo, click confetti (with a rubber stamp), ambient
-floaters, cute-chrome touches, opt-in sounds, a secret word, and a sun / moon
+floaters, slider buddies, cute-chrome touches, opt-in sounds, a secret word, and a sun / moon
 sky switch. Each is one short vanilla file — copy, drop in, tweak a
 `data-*` attribute. No npm, no build, no framework.
 
@@ -52,7 +52,7 @@ CSS with a `<link>`, then set options via `data-*` attributes on `<html>`:
 <script src="/static/sparkle_trail.js"></script>
 <link rel="stylesheet" href="/static/cute_chrome.css">
 <!-- options live on the html tag -->
-<html data-wand="garden" data-wand-palette="daisy" data-trail="fairydust" data-palette="candy">
+<html data-wand="garden" data-wand-palette="daisy" data-trail="ducklings" data-palette="candy">
 ```
 
 **Every effect starts on load** — drop in the script and it runs. Each also registers
@@ -103,7 +103,8 @@ the text color on selections) — on `:root` (candy), overridden by
 `::selection`, the spinner and the scrollbar. Each JS effect first reads those
 tokens with `getComputedStyle`; if they are empty (the CSS isn't loaded) it falls
 back to its own built-in array, so every file still works alone. Override the
-tokens in your own CSS to brand all effects at once. Click confetti uses the
+tokens in your own CSS to brand the sparkle trails, dust floaters and chrome at once; wands and most drawn
+pieces (ducks, kites, buddies) keep their own colours. Click confetti uses the
 tokens only when `data-palette` is set; otherwise it keeps the per-variant colors.
 
 ### 1 · Fairy-wand cursor — `fairy_cursor.js`
