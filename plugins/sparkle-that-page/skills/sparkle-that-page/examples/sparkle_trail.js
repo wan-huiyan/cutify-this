@@ -414,13 +414,13 @@
     if (live.length || moved || busy) raf = requestAnimationFrame(tick); // otherwise rest: zero frames until the next move or click
   }
 
-  var calm = matchMedia("(prefers-reduced-motion: reduce)");
-  function onCalm() { if (calm.matches) stop(); else start(); }  // switched while the page is open
+  var motionPref = matchMedia("(prefers-reduced-motion: reduce)");
+  function onPref() { if (motionPref.matches) stop(); else start(); }  // switched while the page is open
   function start() {
     if (layer) return;
     if (!matchMedia("(pointer: fine)").matches) return;
-    calm.addEventListener("change", onCalm);
-    if (calm.matches) return;
+    if (motionPref.addEventListener) motionPref.addEventListener("change", onPref);
+    if (motionPref.matches) return;
     if (!document.body) { document.addEventListener("DOMContentLoaded", start, { once: true }); return; } // script in <head>
     var variant = ds.trail || "sparkle", paletteName = ds.palette || "candy";
     if (!has(TRAILS, variant)) variant = "sparkle";
@@ -449,7 +449,7 @@
     addEventListener("mousemove", onMove, { passive: true });
     addEventListener("click", onClick, { passive: true });
   }
-  function destroy() { calm.removeEventListener("change", onCalm); stop(); }
+  function destroy() { if (motionPref.removeEventListener) motionPref.removeEventListener("change", onPref); stop(); }
   function stop() {
     document.removeEventListener("DOMContentLoaded", start);
     if (!layer) return;

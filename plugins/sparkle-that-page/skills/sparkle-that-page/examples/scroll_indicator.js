@@ -35,9 +35,9 @@ var cur = { p: 0, state: "idle" }, poseKey = "", motion = "", anim = null, bob =
 var NS = "http://www.w3.org/2000/svg", FAST = 4;  // px per ms: faster than this is a fast scroll ("holding on")
 var FAMS = ["ring", "comet", "mascot", "sprout", "rocket", "caterpillar", "moon", "balloon", "boba", "bookworm", "snail", "spider", "train", "puffer"];
 var MASCOTS = ["cat", "bunny", "bear", "frog", "koala", "octopus", "sloth"], STATES = ["idle", "moving", "holding", "end"];
-var calm = matchMedia("(prefers-reduced-motion: reduce)");
-function reduced() { return calm.matches; }
-function onCalm() { destroy(); start(); }  // switched while the page is open
+var motionPref = matchMedia("(prefers-reduced-motion: reduce)");
+function reduced() { return motionPref.matches; }
+function onPref() { destroy(); start(); }  // switched while the page is open
 function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }
 
 // ---- colours
@@ -600,7 +600,7 @@ function watchBody() { if (mo && document.body) mo.observe(document.body, { attr
 function start() {
   if (el) return;
   if (!document.body) { document.addEventListener("DOMContentLoaded", start, { once: true }); return; } // script in <head>
-  calm.addEventListener("change", onCalm);
+  if (motionPref.addEventListener) motionPref.addEventListener("change", onPref);
   poseKey = ""; motion = ""; firstScroll = true; moving = holding = blinking = false; vel = 0; lastY = scrollY; lastT = performance.now();
   build();
   wasEnd = atEnd();  // landing at the bottom is not a "reach": no cheer, but the class is right
@@ -620,7 +620,7 @@ function start() {
 function destroy() {
   document.removeEventListener("DOMContentLoaded", start);
   if (!el) return;
-  calm.removeEventListener("change", onCalm);
+  if (motionPref.removeEventListener) motionPref.removeEventListener("change", onPref);
   cancelAnimationFrame(raf); raf = 0;
   clearTimeout(settleT); clearTimeout(blinkT); settleT = blinkT = 0;
   removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll);

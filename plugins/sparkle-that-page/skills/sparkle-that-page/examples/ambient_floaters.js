@@ -404,11 +404,11 @@ function tick(now) {
   raf = requestAnimationFrame(tick);
 }
 
-var calm = matchMedia("(prefers-reduced-motion: reduce)");
-function onCalm() { if (calm.matches) stop(); else start(); }  // switched while the page is open
+var motionPref = matchMedia("(prefers-reduced-motion: reduce)");
+function onPref() { if (motionPref.matches) stop(); else start(); }  // switched while the page is open
 function start() {
-  calm.addEventListener("change", onCalm);
-  if (cv || calm.matches) return;
+  if (motionPref.addEventListener) motionPref.addEventListener("change", onPref);
+  if (cv || motionPref.matches) return;
   if (!document.body) { document.addEventListener("DOMContentLoaded", start, { once: true }); return; }  // script in <head>
   cv = document.createElement("canvas");
   cv.className = "stp-floaters"; cv.setAttribute("aria-hidden", "true");
@@ -424,7 +424,7 @@ function start() {
   if (mq.addEventListener) mq.addEventListener("change", refresh); else mq.addListener(refresh);
   last = 0; raf = requestAnimationFrame(tick);
 }
-function destroy() { calm.removeEventListener("change", onCalm); stop(); }
+function destroy() { if (motionPref.removeEventListener) motionPref.removeEventListener("change", onPref); stop(); }
 function stop() {
   document.removeEventListener("DOMContentLoaded", start);
   if (!cv) return;
