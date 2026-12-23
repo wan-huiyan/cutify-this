@@ -1,9 +1,11 @@
 /* slider_buddy.js - sparkle-that-page: a little character instead of the thumb of a slider, or walking along a progress bar.
- *   <input type="range" data-buddy="cat">      cat (default) | bunny | chick | frog | ghost | calendar | heart | star
+ *   <input type="range" data-buddy="cat">      40 characters, cat by default: bunny, fox, panda, capybara, boba, cactus, robot…
+ *                                              the full list is SparkleThatPage.sliderBuddy.buddies
  *   <progress data-buddy="chick" max="100">    set .value as usual; it walks there, and parties at 100%
  *   data-buddy-moods="sad,hmm,happy,party"     its faces from the low end to the high end (default: sleepy,happy,focus,love,party):
  *                                              the first only at the very start, the last only at the very end, the others share the middle.
- *                                              sleepy | happy | focus | hmm | worried | sad | wow | love | party | whee | dizzy
+ *                                              sleepy | happy | focus | hmm | worried | sad | wow | love | party | whee | dizzy | wink | shy | grumpy | cool
+ *   data-buddy-wear="santa scarf"              clothes and props, as in adopt-that-buddy (crown, bow, glasses, headphones, balloon…)
  * Pick it up and it dangles and swings behind your hand; pull fast and it whees, shake it and it gets dizzy, let go and it lands. A click on
  * it is a pat; the arrow keys make it walk. The input stays the real one: keyboard, screen readers, forms and your own listeners are untouched.
  * Style with CSS on the element: --buddy-size (64px), --buddy-line (the empty track), --buddy-fill (the filled part).
@@ -325,6 +327,7 @@ input[data-buddy-on]:focus-visible{outline:3px solid currentColor;outline-offset
   function attach(el) {
     const range = el.matches('input[type=range]'); if (all.has(el) || !(range || el.matches('progress'))) return;
     const b = buddy(el.dataset.buddy || 'cat'), box = document.createElement('span'), ac = new AbortController(), on = (t, f) => el.addEventListener(t, f, { signal: ac.signal });
+    b.wear(el.dataset.buddyWear || '');
     const given = (el.dataset.buddyMoods || '').split(',').map(s => s.trim()).filter(s => MOODS.includes(s)), moods = given.length ? given : DEFAULT;
     let p = 0, w = 0, size = 0, down = false, held = false, x0 = 0, px = 0, rest = 0;
     box.className = 'stp-buddy'; box.setAttribute('aria-hidden', 'true'); box.append(b.el); el.after(box); el.dataset.buddyOn = ''; el.style.setProperty('--bd-line', LOOKS[b.name].line || LOOKS[b.name].c);
