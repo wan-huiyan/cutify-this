@@ -595,7 +595,7 @@ Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feat
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 643 checks:
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 921 checks:
 
 - **Favicons:** the checker's 21-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).
@@ -603,7 +603,7 @@ One script runs every check, on every push and pull request (the **tests** badge
   prove the icon sleeps at bedtime, wakes at 07:00, and lets a page-state face win.
 - **Builder:** a browser test (38 checks) shows the page's pass/fail agrees with `check-favicon.py` on all 132
   builder icons and on 192 shipped files and fixtures, and that copy and download give the right file.
-- **Sparkle:** a real Chromium clicks, types and scrolls around the demo and checks 70 things, among them: confetti
+- **Sparkle:** a real Chromium clicks, types and scrolls around the demo and checks 71 things, among them: confetti
   only on celebrate buttons by default; the trail's animation loop stops when idle; the stamp lands and follows its
   button; no sound system exists before the speaker is pressed; the secret word works on the page but not in a text
   box; the theme is set before the first paint; and reduced motion makes everything calmer. Each check was shown to
@@ -611,7 +611,7 @@ One script runs every check, on every push and pull request (the **tests** badge
 - **Wands and dust:** all 69 wands render with the click point on the gem; the outline follows the page (a white site
   in dark mode still gets dark ink); a page's own wand art is never overwritten; the twinkling dust stays quiet
   under a strict Content-Security-Policy.
-- **Confetti, floaters and scroll companions (257 checks):** every family and palette is drawn as a shape, never a font
+- **Confetti, floaters and scroll companions (367 checks):** every family and palette is drawn as a shape, never a font
   character, and stays visible on a white page and a dark one; each follows the page's theme live; the seven confetti
   motions and the floaters' depth layers move the way they say; the scroll companions track progress and hold on
   during a fast scroll; and the old names still work. Each check was shown to fail when its feature is broken.
