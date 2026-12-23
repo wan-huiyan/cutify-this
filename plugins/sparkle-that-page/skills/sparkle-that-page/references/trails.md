@@ -42,7 +42,7 @@ See them all: open `examples/trails.html`. It draws every trail on a light and a
 | Drift | `dandelion` | Seeds that hang and float off. | Few thick hairs make an umbrella. Nine thin ones with a dot at each tip read as a seed. |
 | Dust | `sparkle` `star` `heart` | Two per spawn, tossed and gone in under a second. | These were font characters until each system drew them its own way. |
 | Dust | `pixel` | Pixel sparkles and hearts. | No turning and no shrinking: a rotated pixel is not a pixel. |
-| Dust | `fairydust` | Tiny soft dots. | Weak on light pages. Use `glints` instead. |
+| Dust | `fairydust` | Tiny soft dots. | Retired: faint on light pages. It still works for pages that have it; use `glints`. |
 | Dust | `glints` | Fine dust and thin twinkling stars, separate light and dark colours. | See "How glints works" below. |
 
 ## Colour

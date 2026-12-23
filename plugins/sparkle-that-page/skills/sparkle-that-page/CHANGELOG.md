@@ -2,6 +2,8 @@
 
 Newest first. The skill itself is in `SKILL.md`.
 
+- **v1.7.1** (2026-12-23) — The `fairydust` trail is retired: it is faint on light pages, and `glints` does it better. It is out
+  of the pickers, and `data-trail="fairydust"` still works. The `fairydust` floater is a different effect and stays.
 - **v1.7.0** (2026-12-23) — Much bigger libraries, drawn in one ink-outlined style. Wands 11 → 23 (paw, pencil, dumpling,
   honey…), confetti 13 → 27 (cookies, ducks, letters…) and three motions (`parachute`, `swirl`, `cannons`), floaters
   12 → 22 (jellyfish, kites, tea bags…), scroll companions 11 → 20 looks (boba, bookworm, snail, train…), trails 6 → 20

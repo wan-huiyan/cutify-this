@@ -1,6 +1,6 @@
 /* sparkle_trail.js — sparkle-that-page
  * Use: <script src="sparkle_trail.js"></script>   (starts on load)   Variant: <html data-trail="sparkle">
- *   one-colour pieces: sparkle | star | heart | pixel | fairydust | glints
+ *   one-colour pieces: sparkle | star | heart | pixel | glints (and fairydust, retired: it works, but use glints)
  *   left behind:       paws | webfeet | hops
  *   drift away:        bubbles | petals | leaves | notes | dandelion
  *   follow the pointer: ducklings | train | kitten | plane | yarn | ribbon
@@ -461,6 +461,6 @@
 
   window.SparkleThatPage = window.SparkleThatPage || {};
   if (window.SparkleThatPage.sparkleTrail) window.SparkleThatPage.sparkleTrail.destroy();  // loaded twice: stop the first copy
-  window.SparkleThatPage.sparkleTrail = { start: start, destroy: destroy, variants: Object.keys(TRAILS), svg: svg, pieces: function (name) { return pieces(has(TRAILS, name) ? TRAILS[name] : TRAILS.sparkle).length; } };
+  window.SparkleThatPage.sparkleTrail = { start: start, destroy: destroy, variants: Object.keys(TRAILS).filter(function (n) { return n !== "fairydust"; }), retired: ["fairydust"], svg: svg, pieces: function (name) { return pieces(has(TRAILS, name) ? TRAILS[name] : TRAILS.sparkle).length; } };
   start();
 })();

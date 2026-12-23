@@ -4,9 +4,9 @@ description: |
   Add a cute, hand-authored SVG favicon to a web app — the tiny icon that
   shows in the browser tab. Use when the user asks to add a favicon, browser
   tab icon, tab logo, page icon, site icon, or "cute thing in the tab," or
-  says the current tab shows a blank/default square. Ships 118 starters: 40
+  says the current tab shows a blank/default square. Ships 102 starters: 40
   buddies (outlined characters with a white sticker edge, the default for
-  cute), 56 pixel mascots and 22 older gradient blobs, in 8 styles (buddy
+  cute), 55 pixel mascots and 7 older gradient blobs, in 8 styles (buddy
   sticker, kawaii pixel, 1-bit silhouette, Game Boy, NES outline, die-cut
   sticker, chibi blob, riso two-ink), plus emoji-as-favicon with no file at
   all. Includes a style gallery, a favicon builder, a sleeping twin for every
@@ -15,7 +15,7 @@ description: |
   recipe, the dark-mode pair and cache-busting. Skip for a corporate or
   photographic logo.
 author: Huiyan Wan
-version: 1.15.0
+version: 1.15.1
 date: 2026-12-23
 ---
 
@@ -48,7 +48,7 @@ a polished brand mark, photographic logo, or multi-platform icon pack
 | **D** | **Buddy sticker** (default) | 1 min: copy a file | "Make it cute". 40 characters with an ink outline and a white edge, so they read on light and dark tabs without a second file. |
 | **C** | **16×16 pixel art** | 1 min to copy, 10-15 to draw | Retro or indie feel, or a mascot of your own drawn cell by cell. |
 | **A** | **Emoji favicon** | 0 min: one `<link>` tag | No asset file wanted. Looks different on Mac, Windows and Linux. |
-| **B** | **Gradient blob** | 5-10 min | The older look: a face on a gradient square. It reads as a generic app icon, and most of the 22 differ only in colour and expression, which 16 px hides. Pick it only when the user asks for it or the icon must carry a brand gradient. |
+| **B** | **Gradient blob** | 5-10 min | The older look: a face on a gradient square. It reads as a generic app icon, and the 7 differ mostly in colour and expression, which 16 px hides. Pick it only when the user asks for it or the icon must carry a brand gradient. |
 
 **Show choices before the final icon** (skip if the user already named a style
 or mascot). Without this, every project gets the same cat.
@@ -386,26 +386,25 @@ PNG fallback if you have users there, next to the SVG link:
 
 ## Examples directory
 
-`examples/` ships 118 starter SVGs: 40 buddies (listed under D above), 56 pixel mascots and
-22 gradient blobs. Plus 5 **style specimens** (`style_gameboy_cat`, `style_nes_cat`,
+`examples/` ships 102 starter SVGs: 40 buddies (listed under D above), 55 pixel mascots and
+7 gradient blobs. Plus 5 **style specimens** (`style_gameboy_cat`, `style_nes_cat`,
 `style_diecut_cat`, `style_chibi_cat`, `style_riso_cat`) and `styles.html`.
 `examples/moods/` ships 52 more SVGs (40 sleeping buddies, 10 sleeping pixel mascots, a sad and a
 starry mochi cat), `favicon_mood.js` and `moods.html`. `buddy_icons.js` is the buddies as strings, for the
 pages here; an app does not need it.
 
-**Gradient blobs (Option B, the older look, 22):** `blob_brand_grad.svg` happy, sunset gradient ·
-`blob_mint.svg` wink, mint→cyan · `blob_heart_eyes.svg` in love · `blob_smug.svg` smug / smirk ·
-`blob_surprise.svg` gasping (O mouth) · `blob_starry.svg` amazed / starry-eyed ·
-`blob_kissy.svg` kissy + blush · `blob_wide_eye.svg` anime / big-eyed ·
-`blob_sleepy.svg` closed-arc sleepy · `blob_woah.svg` raised brows + O mouth ·
-`blob_cheer.svg` arms-up Y + sparkles · `blob_love_rays.svg` radiating heart (no face) ·
-`blob_sparkles.svg` closed-eye smile + sparkles around · `blob_giggle.svg` open laugh + cheek blush ·
-`blob_blush.svg` quiet shy + big cheek blush · `blob_dreamy.svg` half-closed eyes + floating stars ·
-`blob_proud.svg` closed-eye smile + sparkle accent · `blob_party.svg` tongue out + confetti ·
-`blob_cozy.svg` sleepy + steam wisps · `blob_wave.svg` waving arm raised ·
-`blob_bubble_heart.svg` speech-bubble outline + heart · `blob_thinking.svg` raised brow + thought-bubble
+**Gradient blobs (Option B, the older look, 7):** `blob_brand_grad.svg` happy, sunset gradient ·
+`blob_wide_eye.svg` anime / big-eyed · `blob_cheer.svg` arms-up Y + sparkles ·
+`blob_love_rays.svg` radiating heart (no face) · `blob_blush.svg` quiet shy + big cheek blush ·
+`blob_wave.svg` waving arm raised · `blob_bubble_heart.svg` speech-bubble outline + heart
 
-**Pixel-art mascots (Option C — 56 starter mascots):**
+**Retired (do not offer these for a new icon):** 15 blobs whose faces blur at 16 px, and `pixel_star_silhouette`, which
+looks like `pixel_star_face`. The files stay in `examples/` so apps already using them keep working:
+`blob_mint` · `blob_heart_eyes` · `blob_smug` · `blob_surprise` · `blob_starry` · `blob_kissy` ·
+`blob_sleepy` · `blob_woah` · `blob_sparkles` · `blob_giggle` · `blob_dreamy` · `blob_proud` ·
+`blob_party` · `blob_cozy` · `blob_thinking`.
+
+**Pixel-art mascots (Option C — 55 starter mascots):**
 *Animals (24):* `pixel_mochi_cat`, `pixel_bunny`, `pixel_bear`, `pixel_chick`, `pixel_bee`, `pixel_frog`,
 `pixel_sheep`, `pixel_cat_love`, `pixel_shy_cat`, `pixel_panda`, `pixel_penguin`, `pixel_fox`,
 `pixel_owl`, `pixel_pig`, `pixel_duckling`, `pixel_cow`, `pixel_puppy`, `pixel_seal`,
@@ -417,8 +416,8 @@ pages here; an app does not need it.
 `pixel_moon`, `pixel_sun`, `pixel_flower`, `pixel_cactus`, `pixel_tea_cup`, `pixel_planet`, `pixel_acorn`.
 *Ghosts (4):* `pixel_ghost`, `pixel_ghost_tile` (C-variant 1, dark tile),
 `pixel_ghost_silhouette` (C-variant 2, single-color cut-out), `pixel_ghost_silhouette_dark` (dark-mode pair).
-*Silhouettes (5):* `pixel_cat_silhouette`, `pixel_bunny_silhouette`, `pixel_heart_silhouette`,
-`pixel_star_silhouette`, `pixel_cloud_silhouette`. The cat, bunny and cloud also ship a
+*Silhouettes (4):* `pixel_cat_silhouette`, `pixel_bunny_silhouette`, `pixel_heart_silhouette`,
+`pixel_cloud_silhouette`. The cat, bunny and cloud also ship a
 `_dark` twin; wire both files, since charcoal vanishes on a dark tab.
 
 ## See also
