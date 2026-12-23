@@ -158,11 +158,8 @@ to a handful of pixels).
 
 ## Making a public copy
 
-Keep the private builder as the source; a small `clean_builder.py` makes the public copy with assert-count
-replacements (each private string must be found exactly the expected number of times, so a drifted anchor stops
-the port instead of leaking). Then `skill-anonymizer`'s leak scan, a README via `pop-that-readme` with pictures made
-from made-up demo data, version bumped in every manifest, CI on all runners, merge, release. Confirm the PR reads
-`merged: true` before deleting its branch.
+If your page is built from your own data, publish a separate copy built from made-up demo data. Replace each private
+string by exact match and stop if one is not found, then run `skill-anonymizer`'s leak scan on the copy.
 
 ## Prior art
 

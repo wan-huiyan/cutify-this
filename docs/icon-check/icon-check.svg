@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="500" viewBox="0 0 830 500">
+<text x="0" y="20" font-size="17" fill="#8b949e" font-family="system-ui, sans-serif" font-weight="bold">Before: a pale icon fades into the grey tab</text>
+<rect x="0" y="60" width="560" height="40" rx="8" fill="#c2c5be"/>
+<path d="M192 100 v-24 q0 -8 8 -8 h168 q8 0 8 8 v24 z" fill="#f0eee9"/>
+<svg x="16" y="76" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#cbd5e1"/>
+  <rect x="4" y="3" width="8" height="1" fill="#cbd5e1"/>
+  <rect x="3" y="4" width="10" height="8" fill="#cbd5e1"/>
+  <rect x="3" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="7" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="11" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="5" y="6" width="2" height="2" fill="#475569"/>
+  <rect x="9" y="6" width="2" height="2" fill="#475569"/></svg>
+<text x="40" y="89" font-size="12" fill="#1f2328" font-family="system-ui, sans-serif">My side project</text>
+<svg x="204" y="76" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#cbd5e1"/>
+  <rect x="4" y="3" width="8" height="1" fill="#cbd5e1"/>
+  <rect x="3" y="4" width="10" height="8" fill="#cbd5e1"/>
+  <rect x="3" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="7" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="11" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="5" y="6" width="2" height="2" fill="#475569"/>
+  <rect x="9" y="6" width="2" height="2" fill="#475569"/></svg>
+<text x="228" y="89" font-size="12" fill="#1f2328" font-family="system-ui, sans-serif">My side project</text>
+<svg x="392" y="76" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#cbd5e1"/>
+  <rect x="4" y="3" width="8" height="1" fill="#cbd5e1"/>
+  <rect x="3" y="4" width="10" height="8" fill="#cbd5e1"/>
+  <rect x="3" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="7" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="11" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="5" y="6" width="2" height="2" fill="#475569"/>
+  <rect x="9" y="6" width="2" height="2" fill="#475569"/></svg>
+<text x="416" y="89" font-size="12" fill="#1f2328" font-family="system-ui, sans-serif">Docs</text>
+<rect x="640" y="32" width="96" height="96" rx="8" fill="#c2c5be"/>
+<svg x="640" y="32" width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#cbd5e1"/>
+  <rect x="4" y="3" width="8" height="1" fill="#cbd5e1"/>
+  <rect x="3" y="4" width="10" height="8" fill="#cbd5e1"/>
+  <rect x="3" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="7" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="11" y="12" width="2" height="2" fill="#cbd5e1"/>
+  <rect x="5" y="6" width="2" height="2" fill="#475569"/>
+  <rect x="9" y="6" width="2" height="2" fill="#475569"/></svg>
+<text x="744" y="85" font-size="12" fill="#656d76" font-family="system-ui, sans-serif">6x</text>
+<rect x="0" y="140" width="830" height="96" rx="8" fill="#0d1117"/>
+<text x="16" y="165" font-size="13" fill="#c9d1d9" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$ check-favicon.py pale.svg</text>
+<text x="16" y="184" font-size="13" fill="#ff7b72" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">FAIL contrast-light body #cbd5e1 (largest fill, 96 of 104 painted cells) vs light active dE 10.6</text>
+<text x="16" y="203" font-size="13" fill="#ff7b72" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">    (WCAG 1.28); light inactive dE 10.2 (WCAG 1.18); below 22.5 on light active, light inactive</text>
+<text x="16" y="222" font-size="13" fill="#ff7b72" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">SUMMARY: 4 PASS, 1 FAIL, 0 WARN, 0 UNCHECKED -&gt; exit 1 FAIL</text>
+<text x="0" y="284" font-size="17" fill="#8b949e" font-family="system-ui, sans-serif" font-weight="bold">After: same ghost, stronger colour</text>
+<rect x="0" y="324" width="560" height="40" rx="8" fill="#c2c5be"/>
+<path d="M192 364 v-24 q0 -8 8 -8 h168 q8 0 8 8 v24 z" fill="#f0eee9"/>
+<svg x="16" y="340" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#a78bfa"/>
+  <rect x="4" y="3" width="8" height="1" fill="#a78bfa"/>
+  <rect x="3" y="4" width="10" height="8" fill="#a78bfa"/>
+  <rect x="3" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="7" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="11" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="5" y="6" width="2" height="2" fill="#1f2937"/>
+  <rect x="9" y="6" width="2" height="2" fill="#1f2937"/></svg>
+<text x="40" y="353" font-size="12" fill="#1f2328" font-family="system-ui, sans-serif">My side project</text>
+<svg x="204" y="340" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#a78bfa"/>
+  <rect x="4" y="3" width="8" height="1" fill="#a78bfa"/>
+  <rect x="3" y="4" width="10" height="8" fill="#a78bfa"/>
+  <rect x="3" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="7" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="11" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="5" y="6" width="2" height="2" fill="#1f2937"/>
+  <rect x="9" y="6" width="2" height="2" fill="#1f2937"/></svg>
+<text x="228" y="353" font-size="12" fill="#1f2328" font-family="system-ui, sans-serif">My side project</text>
+<svg x="392" y="340" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#a78bfa"/>
+  <rect x="4" y="3" width="8" height="1" fill="#a78bfa"/>
+  <rect x="3" y="4" width="10" height="8" fill="#a78bfa"/>
+  <rect x="3" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="7" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="11" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="5" y="6" width="2" height="2" fill="#1f2937"/>
+  <rect x="9" y="6" width="2" height="2" fill="#1f2937"/></svg>
+<text x="416" y="353" font-size="12" fill="#1f2328" font-family="system-ui, sans-serif">Docs</text>
+<rect x="640" y="296" width="96" height="96" rx="8" fill="#c2c5be"/>
+<svg x="640" y="296" width="96" height="96" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="1" fill="#a78bfa"/>
+  <rect x="4" y="3" width="8" height="1" fill="#a78bfa"/>
+  <rect x="3" y="4" width="10" height="8" fill="#a78bfa"/>
+  <rect x="3" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="7" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="11" y="12" width="2" height="2" fill="#a78bfa"/>
+  <rect x="5" y="6" width="2" height="2" fill="#1f2937"/>
+  <rect x="9" y="6" width="2" height="2" fill="#1f2937"/></svg>
+<text x="744" y="349" font-size="12" fill="#656d76" font-family="system-ui, sans-serif">6x</text>
+<rect x="0" y="404" width="830" height="96" rx="8" fill="#0d1117"/>
+<text x="16" y="429" font-size="13" fill="#c9d1d9" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">$ check-favicon.py fixed.svg</text>
+<text x="16" y="448" font-size="13" fill="#7ee787" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">PASS contrast-light body #a78bfa (largest fill, 96 of 104 painted cells) vs light active dE 36.1</text>
+<text x="16" y="467" font-size="13" fill="#7ee787" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">    (WCAG 2.35); light inactive dE 32.0 (WCAG 1.56); all &gt;= 22.5</text>
+<text x="16" y="486" font-size="13" fill="#7ee787" font-family="ui-monospace, Menlo, Consolas, monospace" xml:space="preserve">SUMMARY: 5 PASS, 0 FAIL, 0 WARN, 0 UNCHECKED -&gt; exit 0 PASS</text>
+</svg>
