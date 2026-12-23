@@ -50,8 +50,8 @@ done
 
 | | Skill | Say this to Claude | You get | Try it |
 |---|---|---|---|---|
-| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (23 wands, 20 trails, 27 confetti, 22 floaters, 20 scroll companions, slider buddies, a stamp, sounds…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/site/aurora.html) |
-| 🎀 | [**cutify-that-tab**](#-cutify-that-tab--a-cute-favicon-that-survives-the-tab) | "put something cute in the browser tab" | 1 SVG favicon from 118 starters in 8 styles, checked against 4 Chrome tab colours; a builder; icons that sleep at night | [builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [style gallery](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) |
+| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (23 wands, 19 trails, 27 confetti, 22 floaters, 20 scroll companions, slider buddies, a stamp, sounds…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/site/aurora.html) |
+| 🎀 | [**cutify-that-tab**](#-cutify-that-tab--a-cute-favicon-that-survives-the-tab) | "put something cute in the browser tab" | 1 SVG favicon from 102 starters in 8 styles, checked against 4 Chrome tab colours; a builder; icons that sleep at night | [builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [style gallery](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) |
 | 🐾 | [**adopt-that-buddy**](#-adopt-that-buddy--a-character-with-a-job) | "add a little animal to this page" | 40 drawn characters with 15 moods, clothes and props, for empty states, forms, cards and toasts; or as a plain SVG | [dress one](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) |
 | 🐛 | [**hatch-that-world**](#-hatch-that-world--your-app-as-a-little-world) | "make this dashboard cute, like the morning brief" | your data drawn as a scene, switchable worlds, a mascot with moods | [morning-fairy](https://github.com/wan-huiyan/morning-fairy) |
 | 🎟️ | [**inspire-that-deck**](#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template) | "make my slides cute" | principles plus 27 deck elements shown working (tape, a stamp, an XP bar, a penguin holding your number, a jar that fills…), each with when it fits and when to skip it | [gallery](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) |
@@ -114,7 +114,7 @@ Every picture here was drawn by the skills' own code, not mocked up. Click one t
 </tr>
 </table>
 
-**Every gallery:** [23 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [20 trails](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html) · [27 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [22 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [20 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [40 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [8 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [27 deck elements](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) · [26 README pieces](https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [52 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
+**Every gallery:** [23 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [19 trails](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html) · [27 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [22 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [20 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [40 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [8 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [27 deck elements](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) · [26 README pieces](https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [52 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
 
 ## 🌱 Used in the wild
 
@@ -175,7 +175,7 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 
 <p align="center">
   <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html"><img src="docs/readme/sparkle-trails.gif" width="760" alt="A mouse pointer crosses the page in waves, followed in turn by three ducklings in a row, a running ginger kitten, a small train puffing smoke, a line of paw prints, drifting petals, and a ball of yarn unrolling its thread"/></a>
-  <br/><sub><b>New: something follows your mouse.</b> Ducklings, a kitten that falls asleep when you stop, a train, paw prints, petals, yarn: six of the 20 trails. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html">Try them all →</a></sub>
+  <br/><sub><b>New: something follows your mouse.</b> Ducklings, a kitten that falls asleep when you stop, a train, paw prints, petals, yarn: six of the 19 trails. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html">Try them all →</a></sub>
 </p>
 
 <p align="center">
@@ -191,7 +191,7 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 | | Effect | File | Variants (`data-*`) |
 |---|---|---|---|
 | 🪄 | Fairy-wand cursor | `fairy_cursor.js` | `data-wand` = star · magical · wizard · garden · cosmic · candy · crystal · moon · ocean · lollipop · pixel · paw · pencil · paintbrush · net · bubble · dango · dumpling · fishing · mushroom · icepop · dandelion · honey; `data-wand-palette` picks 1 of 3 each; follows light and dark pages ([see all 69](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html)) |
-| ✨ | Sparkle trail | `sparkle_trail.js` | `data-trail` = ducklings · train · kitten · plane · yarn · ribbon (follow you) · paws · webfeet · hops (left behind) · bubbles · petals · leaves · notes · dandelion (drift) · sparkle · star · heart · pixel · glints · fairydust ([try them](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html)); `data-trail-density="storm"` for the dense version |
+| ✨ | Sparkle trail | `sparkle_trail.js` | `data-trail` = ducklings · train · kitten · plane · yarn · ribbon (follow you) · paws · webfeet · hops (left behind) · bubbles · petals · leaves · notes · dandelion (drift) · sparkle · star · heart · pixel · glints ([try them](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html)); `data-trail-density="storm"` for the dense version |
 | 📜 | Scroll buddy | `scroll_indicator.js` | `data-scroll` = ring · comet · mascot (a cat, bunny, bear, frog, koala, octopus or sloth climber) · sprout · rocket · caterpillar · moon · balloon · boba · bookworm · snail · spider · train · puffer; each one moves, holds on during a fast scroll and cheers at the bottom ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html)) |
 | 🐱 | Slider buddy | `slider_buddy.js` | `data-buddy` = any of the 40 characters in adopt-that-buddy, on an `<input type="range">` or a `<progress>`; `data-buddy-moods="sad,hmm,happy,party"`, `data-buddy-wear="crown"` ([drag them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html)) |
 | 👀 | Tab-title peekaboo | `tab_title_peekaboo.js` | `data-peekaboo-msg`, `data-peekaboo-favicon` |
@@ -276,10 +276,10 @@ One SVG file in the browser tab, instead of the 12-file pack a favicon generator
 
 | | Feature | The specifics |
 |---|---|---|
-| 🐾 | **118 starters** | 40 drawn buddies with an ink outline and a white edge, 56 pixel-art mascots, and 22 emotion blobs |
+| 🐾 | **102 starters** | 40 drawn buddies with an ink outline and a white edge, 55 pixel-art mascots, and 7 emotion blobs |
 | 🎨 | **8 styles** | buddy sticker, kawaii pixel, 1-bit silhouette, Game Boy, NES outline, die-cut sticker, chibi blob, riso two-ink: each with rules written to survive 16 px |
 | 🎲 | **Shows choices first** | 3 buddies that fit your product, plus one in another style if the brief suggests it, each run through the checker; you pick |
-| ✅ | **A checker that can fail** | `check-favicon.py` scores the icon against Chrome's 4 tab colours, its edge margin and crisp edges: PASS, FAIL or UNCHECKED, with a 21-case self-test. None of the 118 starters fails it |
+| ✅ | **A checker that can fail** | `check-favicon.py` scores the icon against Chrome's 4 tab colours, its edge margin and crisp edges: PASS, FAIL or UNCHECKED, with a 23-case self-test. None of the 102 starters fails it |
 | 🛠️ | **A favicon builder** | `builder.html`: pick one of 40 buddies, or a pixel subject (6) × style (6) × colour, see it at real size on all 4 tab colours with a live pass/fail from the same rule as the checker, then copy or download the SVG |
 | 😴 | **Icons that sleep** | `examples/moods/`: a sleep face for all 40 buddies and 10 pixel mascots, plus sad and starry for the cat; `favicon_mood.js` puts the icon to sleep after bedtime and while the tab is in the background, and shows page state with `CutifyTab.mood.set('sad')` |
 | 🔍 | **Tab-size preview** | `preview.html` shows your icon at 16, 32 and 64 px in a real tab chip on all 4 colours, light and dark files side by side |
@@ -306,7 +306,7 @@ You:    the NES one
 Claude: [writes static/favicon.svg, wires the <link>, checks it on all 4 tab colours] Done. It passes on all four.
 ```
 
-<details><summary>🖼️ All 118 starters</summary>
+<details><summary>🖼️ All 102 starters</summary>
 
 <p align="center">
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_avocado.svg" width="48" height="48" alt="avocado"/>
@@ -406,7 +406,6 @@ Claude: [writes static/favicon.svg, wires the <link>, checks it on all 4 tab col
   <br/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/pixel_shy_cat.svg" width="48" height="48" alt="shy cat" style="image-rendering:pixelated"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/pixel_star_face.svg" width="48" height="48" alt="star face" style="image-rendering:pixelated"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/pixel_star_silhouette.svg" width="48" height="48" alt="star silhouette" style="image-rendering:pixelated"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/pixel_strawberry.svg" width="48" height="48" alt="strawberry" style="image-rendering:pixelated"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/pixel_sun.svg" width="48" height="48" alt="sun" style="image-rendering:pixelated"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/pixel_sushi.svg" width="48" height="48" alt="sushi" style="image-rendering:pixelated"/>
@@ -417,25 +416,9 @@ Claude: [writes static/favicon.svg, wires the <link>, checks it on all 4 tab col
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_brand_grad.svg" width="48" height="48" alt="brand grad"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_bubble_heart.svg" width="48" height="48" alt="bubble heart"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_cheer.svg" width="48" height="48" alt="cheer"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_cozy.svg" width="48" height="48" alt="cozy"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_dreamy.svg" width="48" height="48" alt="dreamy"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_giggle.svg" width="48" height="48" alt="giggle"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_heart_eyes.svg" width="48" height="48" alt="heart eyes"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_kissy.svg" width="48" height="48" alt="kissy"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_love_rays.svg" width="48" height="48" alt="love rays"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_mint.svg" width="48" height="48" alt="mint"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_party.svg" width="48" height="48" alt="party"/>
-  <br/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_proud.svg" width="48" height="48" alt="proud"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_sleepy.svg" width="48" height="48" alt="sleepy"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_smug.svg" width="48" height="48" alt="smug"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_sparkles.svg" width="48" height="48" alt="sparkles"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_starry.svg" width="48" height="48" alt="starry"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_surprise.svg" width="48" height="48" alt="surprise"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_thinking.svg" width="48" height="48" alt="thinking"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_wave.svg" width="48" height="48" alt="wave"/>
   <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_wide_eye.svg" width="48" height="48" alt="wide eye"/>
-  <img src="plugins/cutify-that-tab/skills/cutify-that-tab/examples/blob_woah.svg" width="48" height="48" alt="woah"/>
   <br/>
 </p>
 

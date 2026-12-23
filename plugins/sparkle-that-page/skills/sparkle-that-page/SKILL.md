@@ -1,6 +1,6 @@
 ---
 name: sparkle-that-page
-description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (23 kinds: star / moon / wizard / cat paw / pencil / dumpling…), a trail behind the mouse (20 kinds: ducklings, a train, a kitten, paw prints, petals, hearts, sparkles…), an animated floating scroll-depth / scroll-progress companion (ring, comet bar, a climbing cat / frog / koala / sloth, a boba cup that empties, a bookworm, snail, train, sprout, rocket or moon that moves as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (27 kinds: paper, ribbons, cookies, ducks, paper planes…; burst, fountain, rain, pop, parachute, swirl or cannons), a rubber-stamp "Done!" on a button, a cute draggable slider or progress bar whose thumb is a character with moods (40 of them, in hats and scarves; dangles when dragged), ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / lanterns / clouds / jellyfish / kites / goldfish, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow). Pixel-art versions exist for the wand, trail, confetti and scroll climbers. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
+description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (23 kinds: star / moon / wizard / cat paw / pencil / dumpling…), a trail behind the mouse (19 kinds: ducklings, a train, a kitten, paw prints, petals, hearts, sparkles…), an animated floating scroll-depth / scroll-progress companion (ring, comet bar, a climbing cat / frog / koala / sloth, a boba cup that empties, a bookworm, snail, train, sprout, rocket or moon that moves as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (27 kinds: paper, ribbons, cookies, ducks, paper planes…; burst, fountain, rain, pop, parachute, swirl or cannons), a rubber-stamp "Done!" on a button, a cute draggable slider or progress bar whose thumb is a character with moods (40 of them, in hats and scarves; dangles when dragged), ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / lanterns / clouds / jellyfish / kites / goldfish, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow). Pixel-art versions exist for the wand, trail, confetti and scroll climbers. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
 ---
 
 # Sparkle That Page ✨
@@ -178,12 +178,12 @@ wakes it — an untouched page makes zero frame callbacks. (`ambient_floaters` i
 that keeps a `requestAnimationFrame` loop on, by design: it is a drifting layer with no idle state.
 The scroll ring's idle bob is an endless transform animation run by the browser, not a frame callback.)
 
-- `data-trail`, 20 kinds. **Guide:** `references/trails.md`. **Gallery:** `examples/trails.html`.
+- `data-trail`, 19 kinds. **Guide:** `references/trails.md`. **Gallery:** `examples/trails.html`.
   - *Follow the pointer:* `ducklings` · `train` · `kitten` (runs, sits, falls asleep) · `plane` · `yarn` · `ribbon`.
   - *Left behind:* `paws` · `webfeet` · `hops`.
   - *Drift away:* `bubbles` · `petals` · `leaves` · `notes` · `dandelion`.
   - *Dust:* `sparkle` (default) · `star` · `heart` · `pixel` · `glints` (twinkling; its own light and dark
-    colours) · `fairydust` (an older name that still works; faint on light pages, so prefer `glints`).
+    colours). `fairydust` is retired: pages that use it keep working, but offer `glints` instead.
 - `data-palette` colours `sparkle`, `star`, `heart`, `pixel` and `fairydust`. The `--stp-c…` tokens also colour
   `glints`, `notes` and `ribbon`. Every other trail keeps its own colours.
 - Followers stop about 30 px short of the pointer and fade once settled, so they never cover what is being clicked.
@@ -484,7 +484,7 @@ exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 | File | Effect | Key `data-*` |
 |---|---|---|
 | `fairy_cursor.js` | wand cursor + glowing wand over clickables; light/dark from the page | `data-wand` (23 families, section 1), `data-wand-palette`; `--stp-wand`, `--stp-wand-link` |
-| `sparkle_trail.js` | mouse trail | `data-trail` (20 kinds, section 2), `data-trail-density` (storm), `data-palette` |
+| `sparkle_trail.js` | mouse trail | `data-trail` (19 kinds, section 2), `data-trail-density` (storm), `data-palette` |
 | `scroll_indicator.js` | scroll depth; cheers (`is-end`) at the bottom | `data-scroll` (14 kinds, section 3), `data-scroll-mascot` (7 climbers) |
 | `slider_buddy.js` | a character on a slider or progress bar (`SparkleThatPage.sliderBuddy`) | on the element: `data-buddy` (40 characters), `data-buddy-moods` (15 faces), `data-buddy-wear` (21) |
 | `tab_title_peekaboo.js` | tab blur message | `data-peekaboo-msg`, `data-peekaboo-favicon` |

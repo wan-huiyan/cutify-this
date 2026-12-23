@@ -3,6 +3,11 @@
 Newest first. The skill itself is in `SKILL.md`; diagnosis and field-testing detail is in
 `references/troubleshooting.md`.
 
+## v1.15.1 (2026-12-23)
+
+- Retired from the README and the starter lists: 15 gradient blobs whose faces blur at 16 px, and `pixel_star_silhouette`
+  (it looks like `pixel_star_face`). The files stay in `examples/`. 102 starters are left: 40 buddies, 55 pixel, 7 blobs.
+
 ## v1.15.0 (2026-12-23)
 
 - **Buddy sticker style**, now the recommended default: the 40 characters of `adopt-that-buddy` redrawn for 16 px as

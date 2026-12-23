@@ -1,7 +1,7 @@
 {
   "name": "cutify-that-tab",
-  "description": "A cute SVG favicon that stays readable on all four Chrome tab colours: 118 starters (40 drawn buddies, 56 pixel-art mascots, 22 emotion blobs) in 8 styles, a builder, sleepy mood icons, and a checker that can fail.",
-  "version": "1.15.0",
+  "description": "A cute SVG favicon that stays readable on all four Chrome tab colours: 102 starters (40 drawn buddies, 55 pixel-art mascots, 7 emotion blobs) in 8 styles, a builder, sleepy mood icons, and a checker that can fail.",
+  "version": "1.15.1",
   "author": { "name": "Huiyan Wan" },
   "repository": "https://github.com/wan-huiyan/cutify-this",
   "license": "MIT",

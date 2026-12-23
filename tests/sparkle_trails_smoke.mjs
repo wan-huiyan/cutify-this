@@ -20,7 +20,7 @@ const DUST = ['sparkle', 'star', 'heart', 'pixel', 'fairydust', 'glints'];
 const PRINT = ['paws', 'webfeet', 'hops'];
 const DRIFT = ['bubbles', 'petals', 'leaves', 'notes', 'dandelion'];
 const FOLLOW = ['ducklings', 'train', 'kitten', 'plane', 'yarn', 'ribbon'];
-const ALL = [...DUST, ...PRINT, ...DRIFT, ...FOLLOW], TOTAL = 20;
+const ALL = [...DUST, ...PRINT, ...DRIFT, ...FOLLOW], TOTAL = 20, SHOWN = ALL.filter(n => n !== 'fairydust');  // retired: it still works on old pages, no picker offers it
 const PIECES = { sparkle: 1, star: 1, heart: 1, pixel: 2, fairydust: 1, glints: 2, paws: 1, webfeet: 1, hops: 1, bubbles: 1, petals: 3, leaves: 3, notes: 2, dandelion: 1, ducklings: 3, train: 4, kitten: 4, plane: 2, yarn: 2, ribbon: 1 };
 
 const ROOT = process.env.SPARKLE_ROOT ? path.resolve(process.env.SPARKLE_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,8 +79,8 @@ try {
   let { ctx, page } = await open();
 
   // 1. the library itself
-  const lib = await page.evaluate(() => { const t = SparkleThatPage.sparkleTrail; return { names: t.variants, pieces: Object.fromEntries((t.variants || []).map(n => [n, t.pieces(n)])) }; });
-  report(ALL.length === TOTAL && lib.names.length === TOTAL && ALL.every(n => lib.names.includes(n)), `trails: exactly the ${TOTAL} named trails exist`, `${lib.names.length}: ${lib.names.join(' ')}`);
+  const lib = await page.evaluate(() => { const t = SparkleThatPage.sparkleTrail; const names = t.variants.concat(t.retired); return { names, shown: t.variants, pieces: Object.fromEntries(names.map(n => [n, t.pieces(n)])) }; });
+  report(ALL.length === TOTAL && lib.names.length === TOTAL && ALL.every(n => lib.names.includes(n)) && lib.shown.length === SHOWN.length && !lib.shown.includes('fairydust'), `trails: exactly the ${TOTAL} named trails exist, and the retired one is not offered`, `${lib.names.length}: ${lib.names.join(' ')}`);
   report(JSON.stringify(Object.entries(lib.pieces).sort()) === JSON.stringify(Object.entries(PIECES).sort()), 'trails: every trail has the expected number of drawings', JSON.stringify(lib.pieces));
 
   // 2. each drawing decodes, can be seen on a light and on a dark page, and no two trails draw the same picture
@@ -88,7 +88,7 @@ try {
     const T = SparkleThatPage.sparkleTrail, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), bad = [], faint = [], grey = {};
     c.width = c.height = 40; let n = 0;
     const paint = async (svg, bg) => { const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(svg); await im.decode(); g.fillStyle = bg; g.fillRect(0, 0, 40, 40); const k = Math.min(1, 40 / im.naturalWidth); g.drawImage(im, 20 - im.naturalWidth * k / 2, 20 - im.naturalHeight * k / 2, im.naturalWidth * k, im.naturalHeight * k); const d = g.getImageData(0, 0, 40, 40).data, o = []; for (let i = 0; i < 1600; i++) o.push(0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]); return o; };
-    for (const name of T.variants) for (let i = 0; i < T.pieces(name); i++) for (const dark of [false, true]) {
+    for (const name of T.variants.concat(T.retired)) for (let i = 0; i < T.pieces(name); i++) for (const dark of [false, true]) {
       n++; const svg = T.svg(name, dark, i); if (/style=|<text|https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(svg)) bad.push(name + i + ': style, text or link inside');
       try {
         const size = +/width="([\d.]+)/.exec(svg)[1] * +/height="([\d.]+)/.exec(svg)[1], px = await paint(svg, dark ? '#1c1633' : '#fffdf9'), bg = dark ? 28.6 : 253, area = px.filter(v => Math.abs(v - bg) > 45).length;
@@ -195,8 +195,8 @@ try {
   // 10. the gallery
   ({ ctx, page } = await open(EX + '/trails.html', { viewport: { width: 1200, height: 900 }, colorScheme: 'light', permissions: ['clipboard-read', 'clipboard-write'] }));
   const gal = await page.evaluate(async () => { const im = [...document.images]; await Promise.all(im.map(i => i.decode().catch(() => {}))); return { names: [...document.querySelectorAll('[data-name]')].map(n => n.dataset.name), broken: im.filter(i => !i.naturalWidth).length, imgs: im.length, count: document.getElementById('count').textContent, briefs: [...document.querySelectorAll('.brief2')].filter(b => !b.textContent).length, more: !!document.getElementById('more') }; });
-  report(gal.names.length === TOTAL && ALL.every(n => gal.names.includes(n)) && gal.count === String(TOTAL) && !gal.more && !gal.briefs, `gallery: one described card for each of the ${TOTAL} trails`, `${gal.names.length} cards, says ${gal.count}`);
-  report(gal.imgs > TOTAL * 3 && gal.broken === 0, 'gallery: every picture loads', `${gal.imgs} pictures, ${gal.broken} broken`);
+  report(gal.names.length === SHOWN.length && SHOWN.every(n => gal.names.includes(n)) && gal.count === String(SHOWN.length) && !gal.more && !gal.briefs, `gallery: one described card for each of the ${SHOWN.length} trails`, `${gal.names.length} cards, says ${gal.count}`);
+  report(gal.imgs > SHOWN.length * 3 && gal.broken === 0, 'gallery: every picture loads', `${gal.imgs} pictures, ${gal.broken} broken`);
   await page.hover('[data-name=train]'); await page.mouse.move(400, 500); await walk(page, line(400, 500, 700, 500, 10));
   await page.hover('[data-name=paws]'); const worn = await page.evaluate(() => [document.documentElement.dataset.trail, document.getElementById('wear-name').textContent, document.querySelectorAll('.card.is-worn').length, document.querySelectorAll('.stp-trail').length]);
   report(worn[0] === 'paws' && worn[1] === 'paws' && worn[2] === 1 && worn[3] === 1, 'gallery: pointing at a card wears that trail, one at a time', worn.join());
