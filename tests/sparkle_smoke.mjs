@@ -38,6 +38,7 @@ const wholePage = (htmlAttr, head, body) => `<!doctype html><html${htmlAttr}><he
 const SCRIPTS = ['fairy_cursor', 'sparkle_trail', 'scroll_indicator', 'tab_title_peekaboo', 'click_confetti', 'ambient_floaters', 'cute_sounds', 'secret_word', 'sky_switch'];
 fs.writeFileSync(path.join(TMP, 'stamp-star.html'), page_(' data-confetti-on="*"', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:100vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-tall.html'), page_('', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:300vh"></div><script src="${EX}/click_confetti.js"></script>`));
+fs.writeFileSync(path.join(TMP, 'limit.html'), page_(' data-confetti="star" data-confetti-on="[data-confetti]"', `<p id="plain" style="margin:0;height:300px">text</p><button id="yes" data-confetti style="padding:20px">yes</button><script src="${EX}/click_confetti.js"></script>`));
 for (const v of ['ring', 'comet']) fs.writeFileSync(path.join(TMP, `scroll-${v}.html`), page_(` data-scroll="${v}"`, `<div style="height:300vh">tall</div><script src="${EX}/scroll_indicator.js"></script>`));
 // a strict Content-Security-Policy: blocks injected <style> elements (and inline style="" in markup, so this page has none); the CSSOM is still allowed
 fs.writeFileSync(path.join(TMP, 'csp.html'), wholePage('', `<meta http-equiv="Content-Security-Policy" content="style-src 'self'">`, `<a id="lnk" href="#x">link</a><p id="txt">text</p><script src="${EX}/fairy_cursor.js"></script>`));
@@ -104,6 +105,18 @@ try {
   await sleep(80);
   const normalPx = await pixels(page);
   report(normalPx > 0, 'sparkle default: click on [data-celebrate] draws', `${normalPx} pixels`);
+  await ctx.close();
+
+  // 4b. issue 11: <html data-confetti="star"> names the family; it must not make data-confetti-on="[data-confetti]" match the whole page
+  ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
+  page = await ctx.newPage();
+  await page.goto(`${ORIGIN}/__tmp__/limit.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
+  await page.mouse.click(400, 120); await sleep(150);
+  const offPx = await pixels(page);
+  await page.click('#yes'); await sleep(80);
+  const onPx = await pixels(page);
+  report(offPx === 0 && onPx > 0, 'sparkle: data-confetti-on="[data-confetti]" limits bursts to marked elements, not the page', `page click ${offPx} px, marked button ${onPx} px`);
   await ctx.close();
 
   // 5. reduced motion: a small glyph shows, then the canvas is empty again after ~700 ms
