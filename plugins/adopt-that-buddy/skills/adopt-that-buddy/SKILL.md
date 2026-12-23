@@ -3,7 +3,7 @@ name: adopt-that-buddy
 description: Put a small drawn character (a buddy) on a web page, app, deck or README, with a mood, clothes and a job. Use when someone asks for a mascot, a character, a cute illustration, a friendly empty state, loading, error, offline or success screen, a login form with an animal that covers its eyes, a mascot that peeks over a card, a cute toast, an avatar or character picker, or says "make it cuter", "add a buddy", "add a little animal". 40 characters (cat, bunny, fox, panda, capybara, axolotl, boba, avocado, cactus, robot and more), 15 moods, clothes and props, all drawn in code. Sliders and progress bars with a character are in sparkle-that-page; browser-tab icons are in cutify-that-tab.
 metadata:
   author: Huiyan Wan
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Adopt that buddy
