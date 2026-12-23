@@ -1,12 +1,12 @@
 ---
 name: sparkle-that-page
-description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (11 kinds: star / moon / wizard / candy / pixel…), a sparkle / star / heart / fairy-dust trail following the mouse on move and click, an animated floating scroll-depth / scroll-progress companion (ring, comet bar, or a pixel cat / bunny / bear / frog climber, sprout, rocket, caterpillar, moon or balloon that travels as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (13 kinds: paper that flips, ribbons, sprinkles, snow, bubbles that pop…; burst, fountain, rain or pop), a rubber-stamp "Done!" on a button, ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / fireflies / lanterns / clouds, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow) and a pixel-art style variant on each. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
+description: Use when a user wants to add cute, playful runtime effects to a web page — a fairy-wand or magic custom cursor (11 kinds: star / moon / wizard / candy / pixel…), a sparkle / star / heart / fairy-dust trail following the mouse on move and click, an animated floating scroll-depth / scroll-progress companion (ring, comet bar, or a pixel cat / bunny / bear / frog climber, sprout, rocket, caterpillar, moon or balloon that travels as you read), tab-title peekaboo ("come back!" when the tab loses focus), click confetti or heart burst (13 kinds: paper that flips, ribbons, sprinkles, snow, bubbles that pop…; burst, fountain, rain or pop), a rubber-stamp "Done!" on a button, a cute draggable slider or progress bar whose thumb is a character with moods (cat / bunny / chick / frog / ghost…, dangles when dragged), ambient floating petals / leaves / snowflakes / bubbles / fairy-dust / fireflies / lanterns / clouds, cute-chrome touches (pastel ::selection, wobble hover, kawaii loading spinner, pastel scrollbar), opt-in synthesized sounds (chime / tick / twinkle), a typed secret word that sets off a party, and a sun / moon dark-mode switch that never flashes the wrong theme. Pick a color palette (candy / neon / meadow) and a pixel-art style variant on each. Skip for serious / corporate UIs, or when the user wants a full design system or a heavyweight particle framework.
 ---
 
 # Sparkle That Page ✨
 
 Make the whole browser page delightful — not just the favicon (that's the
-sibling skill `cutify-that-tab`). Ten self-contained, **zero-dependency**
+sibling skill `cutify-that-tab`). Eleven self-contained, **zero-dependency**
 effects you paste in: a fairy-wand cursor, a sparkle trail, an animated scroll
 indicator, tab-title peekaboo, click confetti (with a rubber stamp), ambient
 floaters, cute-chrome touches, opt-in sounds, a secret word, and a sun / moon
@@ -81,6 +81,7 @@ moments. The defaults below follow it.
 | Stamp (`data-stamp`) | once per finished task | the moment it marks is already rare; keep it on "done", "paid", "shipped" |
 | Sounds | as often as the effects they follow | off until the visitor switches them on; quiet (peak gain ≤ 0.08); only on bursts, celebrate clicks and the party |
 | Secret word / finale | rare (a few times ever) | fine as is; the finale is for "finished everything", not each step |
+| Slider buddy | while a slider is used | fine on one or two playful controls; still between uses apart from a blink (and the z's of a sleeping one) |
 | Sky switch | rare | fine as is; it never animates the page, only flips the theme |
 
 ### Color palette (shared across the particle effects)
@@ -386,6 +387,33 @@ is the point:
 - **Known limit:** `cute_chrome.css` keeps its pastel-on-white scrollbar in dark mode; restyle it from `[data-theme="dark"]`
   if you want it to match.
 
+### 11 · Slider buddy — `slider_buddy.js`
+
+A little character instead of the thumb of a slider, or walking along a progress bar. The attribute goes on the
+element, not on `<html>`. **Gallery:** `examples/buddies.html`.
+
+```html
+<input type="range" data-buddy="frog" data-buddy-moods="sleepy,happy,hmm,worried,wow">
+<progress data-buddy="chick" max="100" value="0"></progress>
+<script src="/static/slider_buddy.js"></script>
+```
+
+- `data-buddy`: `cat` (default) · `bunny` · `chick` · `frog` · `ghost` · `calendar` · `heart` · `star`.
+- `data-buddy-moods`: its faces from the low end to the high end (default `sleepy,happy,focus,love,party`). The first shows
+  only at the very start, the last only at the very end; the others share the middle. Eleven faces: `sleepy` `happy`
+  `focus` `hmm` `worried` `sad` `wow` `love` `party` `whee` `dizzy`.
+- **Pick faces for what the value means to the person**, not for how high it is: a tip of 0 is `sad`, 100% volume is `dizzy`,
+  a full upload is `party`. On a control with bad news at the top (pain, debt, risk) end on `worried`, never on a party.
+- Dragged, it dangles and swings; pulled fast, whee; shaken, dizzy; let go, it lands; clicked, a pat. Arrow keys make it walk.
+- The input stays the real one, so the keyboard, screen readers, forms and your listeners work as before. After setting
+  `input.value` in code, call `SparkleThatPage.sliderBuddy.refresh(input)` (that fires no event); `<progress>` is watched.
+- CSS: `--buddy-size` (64px, also the size of the grab area), `--buddy-line`, `--buddy-fill`. Horizontal sliders only.
+- `.start()` also attaches to sliders added later; `.destroy()` gives the plain sliders back; `.make(name)` is a loose buddy
+  for an empty state or a 404 page.
+- **Taste:** one or two on a page. For a settings panel with ten sliders, or precise work, keep plain thumbs.
+- The same drawings walk the progress bar of a slide deck in
+  [swoosh-that-deck](https://github.com/wan-huiyan/swoosh-that-deck) (`kit/buddy.js`); the "buddy core" block is shared.
+
 ## Global constraints (baked into every effect — keep them)
 
 - **`prefers-reduced-motion: reduce` disables/reduces every motion effect**
@@ -407,7 +435,7 @@ is the point:
   registry: `window.SparkleThatPage.<name>.start()` / `.destroy()` (for SPA route changes, a
   settings toggle). `start()` is idempotent and keeps the guards above; `destroy()` then
   `start()` brings the effect back. Keys: `fairyCursor`, `sparkleTrail`, `scrollIndicator`,
-  `tabPeekaboo`, `clickConfetti` (also `.burst(x, y)` and `.active()`), `ambientFloaters`, `sounds`, `secretWord`, `skySwitch`.
+  `tabPeekaboo`, `clickConfetti` (also `.burst(x, y)` and `.active()`), `ambientFloaters`, `sounds`, `secretWord`, `skySwitch`, `sliderBuddy`.
 - **Idle means idle:** the sparkle trail and the confetti canvas stop requesting animation
   frames when nothing is moving; only the ambient floaters (a drifting layer by design) keep a
   `requestAnimationFrame` loop. (The scroll ring's idle bob is an endless transform animation run by the browser.)
@@ -448,7 +476,7 @@ cache. In production this is a non-issue — the files don't change between load
 
 ## Examples directory
 
-`examples/` ships fifteen files — ten effect files, the live demo and four galleries (wands, confetti, floaters, scroll). Every `.js` file auto-starts and
+`examples/` ships seventeen files — eleven effect files, the live demo and five galleries (wands, confetti, floaters, scroll, buddies). Every `.js` file auto-starts and
 exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 
 | File | Effect | Key `data-*` |
@@ -456,6 +484,7 @@ exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 | `fairy_cursor.js` | wand cursor + glowing wand over clickables; light/dark from the page | `data-wand` (star/magical/wizard/garden/cosmic/candy/crystal/moon/ocean/lollipop/pixel), `data-wand-palette`; `--stp-wand`, `--stp-wand-link` |
 | `sparkle_trail.js` | mouse trail | `data-trail` (sparkle/star/heart/pixel/fairydust), `data-trail-density` (storm), `data-palette` |
 | `scroll_indicator.js` | scroll depth; cheers (`is-end`) at the bottom | `data-scroll` (ring/comet/mascot/sprout/rocket/caterpillar/moon/balloon), `data-scroll-mascot` (cat/bunny/bear/frog) |
+| `slider_buddy.js` | a character on a slider or progress bar (`SparkleThatPage.sliderBuddy`) | on the element: `data-buddy` (8 characters), `data-buddy-moods` (11 faces) |
 | `tab_title_peekaboo.js` | tab blur message | `data-peekaboo-msg`, `data-peekaboo-favicon` |
 | `click_confetti.js` | click burst + rubber-stamp | `data-stamp` (label text; default "Done!"), `data-confetti` (13 families), `data-confetti-palette`, `data-confetti-motion` (burst/fountain/rain/pop), `data-confetti-on` (`*` = every click; default `[data-celebrate], [data-confetti]`), `data-palette` |
 | `ambient_floaters.js` | background layer | `data-floaters` (12 families), `data-floaters-count`, `data-palette` |
@@ -470,6 +499,7 @@ exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 | `confetti.html` | the confetti gallery: every family × palette, light and dark; click a card to fire it; a motion switch | `burst(x, y, { family, palette, motion })` |
 | `floaters.html` | the floaters gallery: a still picture of each family; click one to make it the page's floaters | `data-floaters` (set on click) |
 | `scroll.html` | the scroll gallery: every look in its four states; click one to put it on the page and scroll | `data-scroll`, `data-scroll-mascot` (set on click) |
+| `buddies.html` | the buddy gallery: drag one, pick another, four real controls, every face | `data-buddy`, `data-buddy-moods` |
 
 ### The tweak drawer in `demo.html`
 
@@ -513,6 +543,9 @@ Sibling skill: **`cutify-that-tab`** — the cute favicon half of the
 
 ## Changelog
 
+- **v1.6.0** (2026-12-23) — Slider buddies. `slider_buddy.js` puts a character on any `<input type="range">` or `<progress>`:
+  8 of them, 11 faces that follow the value (`data-buddy-moods`), and they dangle, whee, get dizzy, land and take a pat.
+  The input stays the real one. New gallery `examples/buddies.html` and `tests/sparkle_buddy_smoke.mjs`.
 - **v1.5.0** (2026-11-20) — A tweak drawer on the live demo. A tab on the right edge opens a
   pull-out panel: wand, trail and density, palette, scroll buddy, petals and sounds, grouped, each a labelled
   control. Everything changes the page live, is remembered under one `stp:tweaks` key, and

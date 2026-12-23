@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider buddies — sparkle-that-page</title>
+<meta name="description" content="Eight little characters that replace the dot on a slider. Drag one: it dangles, swings, gets dizzy, and changes its face as you go.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 31 11 9 28 18M52 31 53 9 36 18' fill='%23f8b45f' stroke='%232b201b' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M8 38C8 22 17 15 32 15S56 22 56 38C56 51 47 57 32 57S8 51 8 38Z' fill='%23f8b45f' stroke='%232b201b' stroke-width='5'/%3E%3Ccircle cx='22' cy='35' r='4.5' fill='%232b201b'/%3E%3Ccircle cx='42' cy='35' r='4.5' fill='%232b201b'/%3E%3Cpath d='M27 43Q32 49 37 43' fill='none' stroke='%232b201b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
+<style>
+  :root,[data-theme="light"]{color-scheme:light;--bg:#fdf6ee;--fg:#2b201b;--mute:#6f6058;--card:#fffdfa;--line:#eadfd3;--link:#a8325c}
+  [data-theme="dark"]{color-scheme:dark;--bg:#1d1822;--fg:#f4ece6;--mute:#b5a8ae;--card:#28212f;--line:#42384b;--link:#f9a8c4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",Nunito,system-ui,sans-serif}
+  main{max-width:1000px;margin:0 auto;padding:28px 20px 80px}
+  a{color:var(--link)} code{font:.88em ui-monospace,Menlo,Consolas,monospace}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  h1{font-size:clamp(34px,7vw,60px);line-height:1.04;letter-spacing:-.02em;margin:34px 0 10px} h2{font-size:26px;line-height:1.2;margin:64px 0 6px} h3{font-size:19px;margin:0}
+  p{margin:0;max-width:60ch} .mute{color:var(--mute)}
+  button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:99px;border:2px solid var(--fg);background:var(--card);color:var(--fg);cursor:pointer} button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+  #hero{--buddy-size:112px;width:100%;margin-top:34px}
+  .pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px} .pick button{display:grid;justify-items:center;width:88px;padding:10px 4px 8px;border-radius:20px;border-color:var(--line);font-size:14px} .pick button[aria-pressed=true]{border-color:var(--fg)}
+  .still{position:relative;display:block;width:52px;height:56px} .still .buddy{width:52px;height:52px;left:0;top:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-top:20px}
+  .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:22px 24px 24px} .card output{float:right;font-weight:700;font-variant-numeric:tabular-nums} .card input,.card progress{display:block;width:100%;margin-top:10px} .card button{margin-top:18px}
+  .moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:20px} .moods figure{margin:0;display:grid;justify-items:center;padding:22px 6px 10px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;font-size:14px} .moods .still{width:68px;height:72px}.moods .still .buddy{width:68px;height:68px}
+  pre{margin:18px 0 0;padding:18px 20px;border-radius:18px;background:#2b201b;color:#fff3e4;overflow:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<main>
+  <header><a href="demo.html">← every effect</a><button id="theme">Light / dark</button></header>
+  <h1>Drag me. I have feelings.</h1>
+  <p class="mute">A little character instead of the dot on a slider. Pick it up, pull it fast, shake it, let it go.</p>
+  <input id="hero" type="range" value="30" data-buddy="cat" aria-label="Try the buddy">
+  <div class="pick" id="pick" role="group" aria-label="Choose a buddy"></div>
+
+  <h2>On real sliders and progress bars</h2>
+  <p class="mute">You choose which faces go with which values.</p>
+  <div class="grid">
+    <div class="card"><output id="o1"></output><h3><label for="s1">How hungry are you?</label></h3><input id="s1" type="range" min="0" max="10" value="3" data-buddy="frog" data-buddy-moods="sleepy,happy,hmm,worried,wow"></div>
+    <div class="card"><output id="o2"></output><h3><label for="s2">Tip</label></h3><input id="s2" type="range" min="0" max="25" value="10" data-buddy="heart" data-buddy-moods="sad,hmm,happy,love,party"></div>
+    <div class="card"><output id="o3"></output><h3><label for="s3">Volume</label></h3><input id="s3" type="range" value="60" data-buddy="ghost" data-buddy-moods="sleepy,happy,love,wow,dizzy"></div>
+    <div class="card"><output id="o4"></output><h3 id="l4">Uploading photos</h3><progress id="s4" max="100" value="0" data-buddy="chick" aria-labelledby="l4"></progress><button id="go">Start the upload</button></div>
+  </div>
+
+  <h2>Every face</h2>
+  <p class="mute">The one you picked above, in all its moods.</p>
+  <div class="moods" id="moods"></div>
+
+  <h2>Use it</h2>
+<pre>&lt;input type="range" data-buddy="bunny"&gt;
+&lt;progress data-buddy="chick" max="100" value="40"&gt;&lt;/progress&gt;
+&lt;input type="range" data-buddy="heart" data-buddy-moods="sad,hmm,happy,love,party"&gt;
+&lt;script src="slider_buddy.js"&gt;&lt;/script&gt;</pre>
+  <p class="mute" style="margin-top:14px">It stays a real input: the arrow keys, screen readers and forms work as before. With reduced motion on, the faces change and nothing moves.</p>
+</main>
+<script src="slider_buddy.js"></script>
+<script>
+const S = SparkleThatPage.sliderBuddy, $ = id => document.getElementById(id), hero = $('hero');
+const still = (name, mood) => { const s = document.createElement('span'); s.className = 'still'; s.append(S.make(name).mood(mood).el); return s; };
+
+function choose(name) {
+  for (const b of $('pick').children) b.setAttribute('aria-pressed', b.dataset.name === name);
+  hero.dataset.buddy = name; S.destroy(); S.start();
+  $('moods').replaceChildren(...S.moods.map(m => { const f = document.createElement('figure'), c = document.createElement('figcaption'); c.textContent = m; f.append(still(name, m), c); return f; }));
+}
+S.buddies.forEach(name => { const b = document.createElement('button'); b.dataset.name = name; b.append(still(name, 'happy'), name); b.onclick = () => choose(name); $('pick').append(b); });
+choose('cat');
+const show = (i, f) => { const s = $('s' + i), o = $('o' + i), t = () => o.textContent = f(+s.value); s.addEventListener('input', t); t(); return t; };
+show(1, v => v + ' / 10'); show(2, v => v + '%'); show(3, v => v + '%'); const t4 = show(4, v => Math.round(v) + '%');
+let timer = 0; $('go').onclick = () => { clearInterval(timer); const p = $('s4'); p.value = 0; t4(); timer = setInterval(() => { p.value = Math.min(100, p.value + 9 + Math.random() * 12); t4(); if (p.value >= 100) clearInterval(timer); }, 700); };
+const root = document.documentElement; $('theme').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('stp:theme', t); } catch {} };
+</script>
+</body>
+</html>

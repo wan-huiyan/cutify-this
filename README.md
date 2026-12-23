@@ -49,7 +49,7 @@ done
 
 | | Skill | Say this to Claude | You get | Try it |
 |---|---|---|---|---|
-| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 10 drop-in effects (cursor, trail, confetti, stamp, sounds, secret word, sky switch…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/site/aurora.html) |
+| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (cursor, trail, confetti, stamp, slider buddies, sounds, secret word, sky switch…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/site/aurora.html) |
 | 🎀 | [**cutify-that-tab**](#-cutify-that-tab--a-cute-favicon-that-survives-the-tab) | "put something cute in the browser tab" | 1 SVG favicon from 78 starters in 7 styles, checked against 4 Chrome tab colours; a builder; icons that sleep at night | [builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [style gallery](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) |
 | 🐛 | [**hatch-that-world**](#-hatch-that-world--your-app-as-a-little-world) | "make this dashboard cute, like the morning brief" | your data drawn as a scene, switchable worlds, a mascot with moods | [morning-fairy](https://github.com/wan-huiyan/morning-fairy) |
 | 🎟️ | [**inspire-that-deck**](#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template) | "make my slides cute" | principles plus 12 deck elements shown working (tape, polaroids, a stamp, a pixel mascot, an XP bar…), each with when it fits and when to skip it | [gallery](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) |
@@ -112,7 +112,7 @@ Every picture here was drawn by the skills' own code, not mocked up. Click one t
 </tr>
 </table>
 
-**Every gallery:** [11 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [13 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [12 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [11 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [7 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [10 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
+**Every gallery:** [11 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [13 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [12 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [11 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [8 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [7 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [10 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
 
 ## 🌱 Used in the wild
 
@@ -143,10 +143,24 @@ Every picture here was drawn by the skills' own code, not mocked up. Click one t
 
 The [full demo page](plugins/sparkle-that-page/skills/sparkle-that-page/examples/demo.html) has a **tweak drawer**: a tab on the right edge opens it, you try wands, trails, palettes and scroll buddies live, then press **Copy my setup** for the exact lines to paste into your page.
 
-Ten self-contained, **zero-dependency** effects: one short vanilla file each, no npm, no build. Wire them with
+Eleven self-contained, **zero-dependency** effects: one short vanilla file each, no npm, no build. Wire them with
 `<script>` / `<link>`, then choose options with `data-*` attributes on `<html>`.
 
 <table>
+<tr>
+<td colspan="2" align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy.gif" width="760" alt="An orange cat stands on a slider. Dragged, it dangles and swings; shaken, it gets dizzy with stars round its head; let go, it lands; pulled to the far end, it puts on a party hat."/></a></td>
+</tr>
+<tr>
+<td colspan="2"><sub><b>New: a slider with feelings.</b> <code>&lt;input type="range" data-buddy="cat"&gt;</code> swaps the dot for a character. It dangles when you drag it, gets dizzy when you shake it, and its face follows the value. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html">Drag it yourself →</a></sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-real.gif" alt="Four dark cards: a frog on How hungry are you, a heart on Tip that parties at 25%, a ghost on Volume that goes dizzy at 100%, and a chick that walks along an upload bar and parties when it is done"/></a></td>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-moods.gif" alt="A cat, bunny, chick, frog, ghost, calendar, heart and star go through their faces: happy, heart-eyed, surprised, worried, partying and asleep"/></a></td>
+</tr>
+<tr>
+<td><sub><b>On real controls</b>: you choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></td>
+<td><sub><b>Eight buddies, 11 faces</b>, all drawn in code. No images to load.</sub></td>
+</tr>
 <tr>
 <td width="50%"><img src="docs/readme/sparkle-stamp.png" alt="A pink Pay invoice button with a tilted PAID! rubber stamp landing on it and a burst of pastel hearts around it"/></td>
 <td width="50%"><img src="docs/readme/sparkle-secret-word.png" alt="The demo page in dark mode covered in confetti after typing the word magic, with a toast that says You found the secret word, a moon button top-left and a muted speaker bottom-left"/></td>
@@ -172,6 +186,7 @@ Ten self-contained, **zero-dependency** effects: one short vanilla file each, no
 | 🪄 | Fairy-wand cursor | `fairy_cursor.js` | `data-wand` = star · magical · wizard · garden · cosmic · candy · crystal · moon · ocean · lollipop · pixel; `data-wand-palette` picks 1 of 3 each; follows light and dark pages ([see all 33](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html)) |
 | ✨ | Sparkle trail | `sparkle_trail.js` | `data-trail` = sparkle · star · heart · pixel · fairydust · glints (twinkling, light and dark); `data-trail-density="storm"` for the dense version |
 | 📜 | Scroll buddy | `scroll_indicator.js` | `data-scroll` = ring · comet · mascot (a cat, bunny, bear or frog climber) · sprout · rocket · caterpillar · moon · balloon; each one moves, holds on during a fast scroll and cheers at the bottom ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html)) |
+| 🐱 | Slider buddy | `slider_buddy.js` | `data-buddy` = cat · bunny · chick · frog · ghost · calendar · heart · star, on an `<input type="range">` or a `<progress>`; `data-buddy-moods="sad,hmm,happy,party"` ([drag them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html)) |
 | 👀 | Tab-title peekaboo | `tab_title_peekaboo.js` | `data-peekaboo-msg`, `data-peekaboo-favicon` |
 | 🎉 | Click confetti | `click_confetti.js` | `data-confetti` = heart · star · confetti · paper · ribbon · sprinkles · petal · leaf · snow · bubble · note · paw · pixel; 3 palettes each; `data-confetti-motion` = burst · fountain · rain · pop ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html)) |
 | 🌸 | Ambient floaters | `ambient_floaters.js` | `data-floaters` = sakura · leaves · snowflake · bubbles · dust · fairydust · fireflies · dandelion · lanterns · stars · clouds · hearts, in three depth layers ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html)) |
@@ -513,6 +528,8 @@ One script runs every check, on every push and pull request (the **tests** badge
   character, and stays visible on a white page and a dark one; each follows the page's theme live; the four confetti
   motions and the floaters' depth layers move the way they say; the scroll companions track progress and hold on
   during a fast scroll; and the old names still work. Each check was shown to fail when its feature is broken.
+- **Slider buddies (25 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
+  real input still work, right-to-left and disabled sliders behave, and reduced motion changes only the face.
 - **Landing pages (55 checks):** both landing pages offer every family and draw the whole collection with the real
   effects; a tap puts that design on the page; the shelves really appear when scrolled to; a double-click or five
   quick taps leave one copy of each effect running, not several; and nothing scrolls sideways on a phone.
