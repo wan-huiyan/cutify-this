@@ -6,7 +6,7 @@
  *   <div class="card" data-buddy-peek="bunny">           hides behind the card and peeks over its top edge on hover or keyboard focus
  *   <form data-buddy-guard="panda">                      sits on the form: reads along as you type, covers its eyes for passwords,
  *                                                        worries about a field that will not validate
- * API: AdoptThatBuddy.start() (also picks up elements added later) / .destroy() / .toast('Saved', { buddy, mood, wear, ms })
+ * API: AdoptThatBuddy.start() (also picks up elements added later) / .destroy() / .toast('Saved', { buddy, mood, wear, sign, ms })
  *   .picker(element, { name, value, only: 'animal food plant sky thing', key: 'localStorage key' }) a radio group to choose one; fires "change"
  *   .make(name): a loose one, { el, mood(), wear(), walk(), stand(), look(), hop(), poke(), destroy() }
  *   .still(name, { mood, wear, says, edge, size }): one still SVG string     .buddies / .moods / .wear / .hold / .spots: the names
@@ -333,10 +333,11 @@
 @media (prefers-reduced-motion:reduce){.atb-peek>.buddy,.atb-toast{transition:none}}`;
   let styled = false, watch = null, toasts = null, ac = null, due = 0, picks = 0; const live = new Map(), peeks = new Map(), guards = new Map(), bread = new Set();          // one element can have a buddy, a peek and a guard
   const style = () => { if (!styled) { styled = true; addCSS(SHEET); } }, own = (o, k) => Object.hasOwn(o, k) ? o[k] : null;
+  const room = (b, z) => { b.el.style.marginRight = b.el.querySelector('.by-hold text') ? z * .43 + 'px' : ''; };          // a sign reaches past the buddy: keep the words next to it clear
   function dress(el, o) {          // read the attributes, every time one changes
     const d = el.dataset, s = own(SPOTS, d.spot) || ['happy', ''], size = +d.size || 96;
     if (o.name !== d.buddy) { const old = o.b; o.name = d.buddy; o.b = buddy(d.buddy); old ? (old.el.replaceWith(o.b.el), old.destroy()) : el.prepend(o.b.el); }
-    o.b.mood(d.mood || s[0]).wear(d.wear ?? s[1], d.sign || 'Hi'); o.b.el.style.width = o.b.el.style.height = size + 'px'; el.style.setProperty('--atb-size', size + 'px');
+    o.b.mood(d.mood || s[0]).wear(d.wear ?? s[1], d.sign || 'Hi'); o.b.el.style.width = o.b.el.style.height = size + 'px'; el.style.setProperty('--atb-size', size + 'px'); room(o.b, size);
     if ('walk' in d || (s[2] && d.walk !== 'off')) o.b.walk(1); else o.b.stand();
     if (d.say) { if (!o.say) { o.say = document.createElement('span'); o.say.className = 'atb-say'; el.append(o.say); } if (o.say.textContent !== d.say) o.say.textContent = d.say; } else { o.say?.remove(); o.say = null; }
   }
@@ -374,8 +375,8 @@
       watch.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-buddy', 'data-buddy-peek', 'data-buddy-guard', 'data-mood', 'data-wear', 'data-sign', 'data-say', 'data-size', 'data-walk', 'data-spot'] });
       let q = 0, ev = null; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calm()) return; ev = e; q ||= requestAnimationFrame(() => { q = 0; for (const o of live.values()) if (o.look) { const r = o.b.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; const c = v => Math.max(-1, Math.min(1, v / 220)); o.b.look(c(ev.clientX - r.left - r.width / 2), c(ev.clientY - r.top - r.height / 2)); } }); }, { signal: ac.signal, passive: true }); },
     destroy() { document.removeEventListener('DOMContentLoaded', api.start); cancelAnimationFrame(due); due = 0; ac?.abort(); ac = null; watch?.disconnect(); for (const [, , m] of kinds) { for (const o of m.values()) o.off(); m.clear(); } for (const eat of bread) eat(); toasts?.remove(); toasts = null; },
-    toast(text, { buddy: n = 'star', mood = 'happy', wear = '', ms = 3200 } = {}) { style(); if (!toasts?.isConnected) { toasts = document.createElement('div'); toasts.className = 'atb-toasts'; toasts.setAttribute('role', 'status'); document.body.append(toasts); }
-      const t = document.createElement('div'), f = document.createElement('span'), w = document.createElement('span'), b = buddy(n); f.className = 'atb-face'; b.mood(mood).wear(wear); b.el.style.width = b.el.style.height = '52px'; f.append(b.el); w.textContent = text; t.className = 'atb-toast off'; t.append(f, w); toasts.append(t);
+    toast(text, { buddy: n = 'star', mood = 'happy', wear = '', sign = 'Hi', ms = 3200 } = {}) { style(); if (!toasts?.isConnected) { toasts = document.createElement('div'); toasts.className = 'atb-toasts'; toasts.setAttribute('role', 'status'); document.body.append(toasts); }
+      const t = document.createElement('div'), f = document.createElement('span'), w = document.createElement('span'), b = buddy(n); f.className = 'atb-face'; b.mood(mood).wear(wear, sign); b.el.style.width = b.el.style.height = '52px'; room(b, 52); f.append(b.el); w.textContent = text; t.className = 'atb-toast off'; t.append(f, w); toasts.append(t);
       t.offsetWidth; t.classList.remove('off'); const wait = [setTimeout(() => b.hop(), 160)], eat = () => { wait.forEach(clearTimeout); b.destroy(); t.remove(); bread.delete(eat); }, end = () => { t.classList.add('off'); wait.push(setTimeout(eat, 240)); }; bread.add(eat); if (ms) wait.push(setTimeout(end, ms)); return end; },
     picker(el, { name = '', value = '', only = '', key = '' } = {}) { style(); let was = value; try { was = (key && localStorage.getItem(key)) || value; } catch { /* storage is off */ }
       const set = document.createElement('fieldset'), want = only.split(/[\s,]+/).filter(Boolean); set.className = 'atb-pick'; set.innerHTML = Object.keys(LOOKS).filter(n => !want.length || want.includes(LOOKS[n].kind) || want.includes(n)).map(n => `<label title="${n}"><input type="radio" value="${n}" aria-label="${n}"${n === was ? ' checked' : ''}>${still(n, { size: 56 })}</label>`).join('');

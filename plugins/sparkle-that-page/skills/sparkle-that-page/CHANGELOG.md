@@ -3,7 +3,7 @@
 Newest first. The skill itself is in `SKILL.md`.
 
 - **v1.7.2** (2026-12-23) — The `sign` a slider buddy can hold no longer covers an eye: it is held out beside the face, on all
-  40 characters, and long words are squeezed to stay on the board.
+  40 characters.
 - **v1.7.1** (2026-12-23) — The `fairydust` trail is retired: it is faint on light pages, and `glints` does it better. It is out
   of the pickers, and `data-trail="fairydust"` still works. The `fairydust` floater is a different effect and stays.
 - **v1.7.0** (2026-12-23) — Much bigger libraries, drawn in one ink-outlined style. Wands 11 → 23 (paw, pencil, dumpling,
