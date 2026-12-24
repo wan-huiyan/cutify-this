@@ -49,8 +49,7 @@ Read `references/world-anatomy.md` before writing code. The short version:
 - **Show missing data as missing.** Unrated is not 1 star; a day with no record is not a day with 0; an unfinished
   item looks different from a finished one. Say in the plan how each gap is drawn.
 - **Size the process to the job.** A small new page: build it yourself in one go, still with the options page and
-  the checks. The one-agent-at-a-time rule, backups and dated plans exist for a big file that changes often; use
-  them once the page is big or shared. Always state agent count and tier before launching any.
+  the checks. Dated plans and named backups are for a big or shared page (`references/build-process.md`).
 - **The options page covers only what the user hasn't decided.** If they named the worlds ("a bookshelf and a
   forest"), offer choices for the scene shape and mascot, not for the worlds. Two worlds is plenty to start; the
   brief grew to four over many rounds.
@@ -87,28 +86,23 @@ This replaces guessing: a pick made from pictures of the real thing is worth mor
 or when the job is a pure fix (a bug, a copy change, a new row in an existing world). A request for a *new* world in
 an existing app starts the step again, with the new world's cards against the current one.
 
-## The build process (this is what kept a 6,000-line single file from breaking)
+## The build process
 
 1. **Brainstorm, then the three-world pick (above) and an options page before any build.** For the other choices
-   (scene shape, mascot) load `design-an-interface` and make one HTML page that
-   shows 3–4 radically different directions as **live phone-width slices of the real page with real data**, not
-   mockups of nothing. Add a picks copy-back (`promptback`) so the owner ticks choices and pastes them back.
-   Every look in the brief — the worlds, the mascot, the caterpillar — was chosen this way. If `world-picked.md`
-   exists, the world is already chosen: do not offer it again.
-2. **A dated plan file per change** (`YYYY-MM-DD-plan-<thing>.md`) with the owner's words, what it is, the rules,
-   and the checks. Owner feedback goes into the plan as a rule *with a check that would fail on the old version*
-   (example: "the head looks detached" became "head-to-neck distance < 0.75 × radii at every 10 minutes").
-3. **One agent at a time on the shared file**, top tier, because the builder is one big file and two agents would
-   overwrite each other. Back up first (`<file>.bak-<round>-before-<thing>`), and back up fixtures too. While one
-   agent runs, write the next plan; dispatch the next only when the first has reported and been checked.
-4. **The agent never writes to real data.** It builds with *copies* of the logs into a scratch folder, stubs the
-   local helper's POSTs, and never touches the live output or the user's saved look.
-5. **Check, then look.** Run the checks in `references/checks.md`, then open the screenshots yourself. A report that
-   says "PASS" is not the same as having seen it; one look caught a detached head, another a sign floating in the sky.
+   (scene shape, mascot) load `design-an-interface` and make one HTML page that shows 3–4 radically different
+   directions as **live phone-width slices of the real page with real data**, not mockups of nothing. Add a picks
+   copy-back (`promptback`) so the owner ticks choices and pastes them back. If `world-picked.md` exists, the world is
+   already chosen: do not offer it again.
+2. **Turn the owner's feedback into a rule with a check that would fail on the old version** (example: "the head looks
+   detached" became "head-to-neck distance < 0.75 × radii at every 10 minutes").
+3. **Back up the builder and its fixtures before changing them,** and let one agent at a time change the shared file.
+4. **Never write to real data while building.** Build from *copies* of the logs in a scratch folder, stub the local
+   helper's POSTs, and never touch the live output or the user's saved look.
+5. **Check, then look.** Run the checks in `references/checks.md`, then open the screenshots yourself.
 6. **Rebuild the live page** with the real logs, then confirm the logs' md5 is unchanged (except a change you meant)
    and the copy text is identical.
-7. **When usage or time runs short**, tell the running agent to stop at a working state (tests green, or restore its
-   backup) and write `PROGRESS.md`; copy plans and check scripts out of `/tmp` into a durable handoff folder.
+
+For a big single-file builder that changes often, or when agents do the work, also read `references/build-process.md`.
 
 ## Checks that can fail
 
@@ -182,3 +176,8 @@ separate skills. Without one, do that step by hand.
 | Charts or a quantity drawn into the scene | `dataviz` |
 | Public README | `pop-that-readme` |
 | Before anything goes public | `skill-anonymizer` |
+
+## Changelog
+
+- **1.2.2** (2026-12-24) — The build process is six short steps; the habits for a big shared builder moved to
+  `references/build-process.md`.
