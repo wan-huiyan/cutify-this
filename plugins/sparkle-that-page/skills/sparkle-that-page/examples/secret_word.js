@@ -43,7 +43,10 @@
     toast.style.transition = reduced() ? "none" : "opacity .25s ease";
     toast.textContent = text; toast.style.opacity = "1";
     clearTimeout(toastT);
-    toastT = setTimeout(function () { if (toast) { toast.style.opacity = "0"; toast.textContent = ""; } }, 2400);
+    toastT = setTimeout(function () {
+      if (toast) toast.style.opacity = "0";
+      toastT = setTimeout(function () { if (toast) toast.textContent = ""; }, 260);   // after the fade, or an empty pill shows
+    }, 2400);
   }
 
   // ---- confetti: click_confetti.js when it is live, else our own canvas ----

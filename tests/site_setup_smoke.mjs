@@ -1,6 +1,7 @@
 // "Copy my setup" and the Extras on site/index.html: the copied lines, pasted into a blank page, must start what the visitor
 // switched on, with the same settings. Chromium runs every check; Firefox and WebKit run the "does it work here" ones when
-// Playwright has them. Exit 0 = pass, 1 = fail, 2 = Playwright or Chromium is missing.
+// Playwright has them. ENGINES=webkit runs one only.
+// Exit 0 = pass, 1 = fail, 2 = Playwright or Chromium is missing.
 import http from 'node:http';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
@@ -31,17 +32,18 @@ const code = p => p.textContent('#code'), told = p => p.textContent('#now');
 const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 5000 }).then(() => true, () => false);
 // what is running: the live effects and every data-* setting they read
 const STATE = () => { const S = window.SparkleThatPage || {}, d = { ...document.documentElement.dataset }; for (const k of ['ready', 'theme']) delete d[k];
-  return { running: Object.keys(S).sort(), settings: Object.fromEntries(Object.entries(d).sort()), icon: document.querySelector('link[rel=icon]').href.split('/').pop(), trim: [...document.styleSheets].some(s => /cute_chrome/.test(s.href || '')), drawn: ['.stp-trail', 'canvas.stp-confetti', 'canvas.stp-floaters', '[data-stp-scroll]', '.stp-sound'].filter(q => document.querySelector(q)) }; };
+  return { running: Object.keys(S).sort(), settings: Object.fromEntries(Object.entries(d).sort()), icon: document.querySelector('link[rel=icon]').href.split('/').pop(), trim: [...document.styleSheets].some(s => /cute_chrome/.test(s.href || '')), drawn: ['.stp-trail', 'canvas.stp-confetti', 'canvas.stp-floaters', '[data-stp-scroll]', '[data-sound-icon]'].filter(q => document.querySelector(q)) }; };
 const EVERYTHING = [['wands', 'paw'], ['trails', 'sparkle'], ['confetti', 'cookie'], ['floaters', 'dust'], ['scroll', 'bear'], ['tabs', 'pixel_fox'], ['extras', 'speaker'], ['extras', 'magic'], ['extras', 'peekaboo'], ['extras', 'pastel'], ['extras', 'sun and moon']];
 
 try {
-  await Promise.all(['chromium', 'firefox', 'webkit'].map(async engine => {
+  await Promise.all((process.env.ENGINES || 'chromium firefox webkit').split(' ').map(async engine => {
     let b; try { b = await pw[engine].launch(); } catch (e) { if (engine === 'chromium') { console.log('no Chromium for Playwright: ' + e.message.split('\n')[0]); process.exit(2); } console.log(`${engine} is not installed for Playwright: left out`); return; }
     const errs = [], p = await open(b, engine === 'chromium' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}, errs);
     ok(await p.isDisabled('#copy') && /Nothing is switched on/.test(await code(p)), `${engine}: with nothing on there is nothing to copy, and the page says so`);
 
     // switch on one of everything, change the colours and the trail, paste the lines into a blank page
     for (const [s, n] of EVERYTHING) await tap(p, s, n);
+    const dense = await code(p); ok(/data-trail-density="storm"/.test(dense) && !/data-palette/.test(dense), `${engine}: the dense trail you see is the one you copy, and no colours are named until you choose some`);
     await p.selectOption('#palette', 'neon'); await p.selectOption('#density', 'sparse');
     await until(p, () => ['fairyCursor', 'sparkleTrail', 'clickConfetti', 'ambientFloaters', 'scrollIndicator', 'sounds', 'secretWord', 'tabPeekaboo', 'skySwitch'].every(k => window.SparkleThatPage[k]) && !document.documentElement.dataset.trailDensity); await p.waitForTimeout(500);
     const live = await p.evaluate(STATE), lines = await code(p), got = [];
@@ -52,8 +54,8 @@ try {
     ok(live.running.length === 9 && live.drawn.length === 5 && live.trim && live.settings.palette === 'neon' && JSON.stringify(there) === JSON.stringify(live) && !got.length, `${engine}: the copied lines start the same effects on a blank page, with the same settings, icon and trim`, { live, there, got });
     await mine.close();
 
-    await p.click('#stop'); const off = await until(p, () => { const S = window.SparkleThatPage; return !document.querySelector('.stp-trail,.stp-confetti,.stp-floaters,[data-stp-scroll],.stp-sound,#trim') && Object.keys(S).join() === 'skySwitch'; });
-    ok(off && await p.isDisabled('#copy') && await p.isHidden('#bar') && !(await p.$$('.tile[aria-pressed="true"]')).length, `${engine}: Turn off stops the extras too, and empties the setup`, await p.evaluate(STATE));
+    await p.click('#stop'); const off = await until(p, () => { const S = window.SparkleThatPage; return !document.querySelector('.stp-trail,.stp-confetti,.stp-floaters,[data-stp-scroll],[data-sound-icon],#trim') && Object.keys(S).join() === 'skySwitch'; });
+    ok(off && await p.isDisabled('#copy') && await p.isHidden('#bar') && !(await p.$$('.tile[aria-pressed="true"]')).length && await p.evaluate(() => document.documentElement.dataset.theme === 'light' && !document.documentElement.dataset.palette && !document.getElementById('palette').value && !document.getElementById('density').value), `${engine}: Turn off stops the extras too, empties the setup, and puts the colours and the light page back`, await p.evaluate(STATE));
 
     // each extra, on its own
     const dark = () => p.evaluate(() => document.documentElement.dataset.theme), was = await dark();
@@ -63,8 +65,8 @@ try {
     await tap(p, 'extras', 'peekaboo'); await until(p, () => window.SparkleThatPage.tabPeekaboo);
     const title = await p.evaluate(() => { const t = document.title, seen = h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); return document.title; }; return [t, seen(true), seen(false)]; });
     ok(/come back/.test(title[1]) && title[0] === title[2], `${engine}: the tab says "come back" while you are away, then its own name again`, title); await tap(p, 'extras', 'peekaboo');
-    await tap(p, 'extras', 'magic'); await until(p, () => /secret/i.test(document.querySelector('.stp-toast')?.textContent || '')); await p.waitForTimeout(2600);
-    await p.keyboard.type('magic'); ok(await until(p, () => /secret/i.test(document.querySelector('.stp-toast')?.textContent || '')), `${engine}: once the secret word is on, typing it throws the party`); await tap(p, 'extras', 'magic');
+    await tap(p, 'extras', 'magic'); await until(p, () => /secret party/i.test(document.querySelector('.stp-toast')?.textContent || '')); await until(p, () => !document.querySelector('.stp-toast').textContent);
+    await p.keyboard.type('magic'); ok(await until(p, () => /found the secret/i.test(document.querySelector('.stp-toast')?.textContent || '')), `${engine}: once the secret word is on, typing it throws the party`); await tap(p, 'extras', 'magic');
     ok(await until(p, () => !window.SparkleThatPage.secretWord && !window.SparkleThatPage.tabPeekaboo) && await p.isHidden('#bar'), `${engine}: a second tap switches an extra off`);
 
     // the clipboard says no: the lines are selected, so one key press copies them
@@ -82,10 +84,16 @@ try {
       ok(await until(q, () => /wizard wand/.test(document.getElementById('now').textContent)), 'after "Copied" the bar goes back to saying what is on');
       const quiet = await q.evaluate(() => window.__ac); await tap(q, 'extras', 'speaker'); const loud = await until(q, () => window.SparkleThatPage.sounds?.enabled() && window.__ac === 1);
       ok(quiet === 0 && loud, 'nothing makes a sound until the speaker tile is tapped', quiet);
+      await q.click('#speaker'); ok(await until(q, () => /Sounds are off/.test(document.getElementById('now').textContent)) && !await q.evaluate(() => window.SparkleThatPage.sounds.enabled()), 'the speaker in the bar mutes, and says so');
+      const doors = await q.$$eval('section .row > a, #extras a.tile', l => l.map(a => a.href)), shut = []; for (const u of doors) if (u.startsWith(ORIGIN) && !(await q.request.get(u)).ok()) shut.push(u); ok(doors.length > 10 && !shut.length, 'every shelf links to a gallery that opens', shut);
+      await q.selectOption('#palette', 'neon'); await q.goto(ORIGIN + '/site/README.md'); await q.goBack(); await q.waitForFunction(() => document.documentElement.dataset.ready === '1'); ok(await q.evaluate(() => document.getElementById('palette').value === (document.documentElement.dataset.palette || '')), 'after Back, the Colours box and the page agree');
+      const slow = await b.newPage(); await slow.route('**/sky_switch.js*', async r => { await new Promise(s => setTimeout(s, 1500)); r.continue(); }); slow.on('pageerror', e => errs.push(e.message)); await slow.goto(ORIGIN + '/site/index.html'); await slow.click('#extras [data-name="sun and moon"]');
+      ok(await until(slow, () => document.documentElement.dataset.theme === 'dark') && !errs.length, 'a tap on the sun and moon before its file has arrived still counts', errs); await slow.close();
       // every name on the five shelves becomes a setting its effect knows
       const wrong = await q.evaluate(async () => { const { setupLines, loadArt } = await import('./sparkle-bridge.js'), bad = [], climb = (await loadArt('scroll')).mascots; let n = 0;
         for (const [shelf, key, attr] of [['wands', 'cursor', 'wand'], ['trails', 'trail', 'trail'], ['confetti', 'confetti', 'confetti'], ['floaters', 'floaters', 'floaters'], ['scroll', 'scroll', 'scroll']]) for (const t of document.querySelectorAll(`#${shelf} .tile`)) { n++; const v = t.dataset.name, l = setupLines({ [key]: v }); if (!l.includes(key === 'scroll' && climb.includes(v) ? `data-scroll="mascot" data-scroll-mascot="${v}"` : `data-${attr}="${v}"`)) bad.push(shelf + ' ' + v); }
         return n > 100 ? bad : ['only ' + n]; });
+      const long = await q.evaluate(async () => (await import('./sparkle-bridge.js')).setupLines({ cursor: 'paw', trail: 'kitten', confetti: 'cookie', sounds: 1, secret: 1, trim: 1, sky: 1 }).split('\n').filter(l => l.length > 118)); ok(!long.length, 'no copied line runs off the edge of the box', long);
       ok(!wrong.length, 'every wand, trail, confetti, floater and scroll companion copies under its own name', wrong);
       // no effect file is left off the page
       const files = readdirSync(path.join(SPARKLE, 'examples')).filter(f => /\.(js|css)$/.test(f)), page = readFileSync(path.join(ROOT, 'site/index.html'), 'utf8'), bridge = readFileSync(path.join(ROOT, 'site/sparkle-bridge.js'), 'utf8');
@@ -96,12 +104,13 @@ try {
 
       const e4 = [], ph = await open(b, { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }, e4);
       for (const [s, n] of EVERYTHING) { await ph.locator(`#${s} [data-name="${n}"]`).tap(); await ph.waitForTimeout(60); } await ph.waitForTimeout(500);
-      const fit = await ph.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), b = r('#bar'), s = document.querySelector('.stp-sound')?.getBoundingClientRect(); return { sideways: document.documentElement.scrollWidth - innerWidth, left: b.left, right: innerWidth - b.right, small: ['#copybar', '#stop'].filter(q => r(q).height < 44 || r(q).width < 44 || r(q).right > b.right), over: !!s && s.bottom > b.top }; });
-      ok(fit.sideways <= 0 && fit.left >= 0 && fit.right >= 0 && !fit.small.length && !fit.over, 'phone: the bar fits with both buttons, clear of the speaker, and nothing scrolls sideways', fit);
+      const fit = await ph.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), b = r('#bar'), floating = !!document.querySelector('.stp-sound'); return { sideways: document.documentElement.scrollWidth - innerWidth, left: b.left, right: innerWidth - b.right, small: ['#speaker', '#copybar', '#stop'].filter(q => r(q).height < 44 || r(q).width < 44 || r(q).right > b.right || r(q).left < b.left), floating }; });
+      ok(fit.sideways <= 0 && fit.left >= 0 && fit.right >= 0 && !fit.small.length && !fit.floating, 'phone: the bar fits with its three buttons, and nothing scrolls sideways', fit);
+      await ph.click('#stop'); await ph.locator('#wands [data-name="paw"]').tap(); await until(ph, () => /needs a mouse/.test(document.getElementById('now').textContent)); const cut = await ph.$eval('#now', n => [n.scrollWidth - n.clientWidth, n.scrollHeight - n.clientHeight]); ok(cut[0] <= 1 && cut[1] <= 1, 'phone: a message in the bar can be read to its end', cut);
       await ph.close(); const deep = await open(b, { viewport: { width: 375, height: 812 } }); await deep.click('#nav a[href="#setup"]'); await deep.waitForTimeout(2500);
       const top = await deep.$eval('#setup', e => Math.round(e.getBoundingClientRect().top)); ok(top > -10 && top < 160, 'phone: the "Your setup" link lands on it, also while pictures above are still loading', top); await deep.close();
       const calm = await open(b, { reducedMotion: 'reduce' }, e4), still = await calm.evaluate(() => { const h = [...document.querySelectorAll('#extras span')].find(s => s.shadowRoot); return getComputedStyle(h.shadowRoot.querySelector('.stp-spinner')).animationName; });
-      await tap(calm, 'extras', 'magic'); await calm.waitForTimeout(500); ok(still === 'none' && !await calm.$('.stp-secret-confetti') && /secret/i.test(await calm.textContent('.stp-toast')) && !e4.length, 'reduced motion: the dots rest, and the secret word is a quiet message', [still, ...e4]); await calm.close();
+      await tap(calm, 'extras', 'magic'); await calm.waitForTimeout(500); ok(still === 'none' && !await calm.$('.stp-secret-confetti') && /secret party/i.test(await calm.textContent('.stp-toast')) && !e4.length, 'reduced motion: the dots rest, and the secret word is a quiet message', [still, ...e4]); await calm.close();
     }
     await b.close();
   }));
@@ -112,5 +121,5 @@ try {
   const moved = ['demo.html', EX + 'demo.html'].filter(f => !/url=https:\/\/wan-huiyan\.github\.io\/cutify-this\/site\/"/.test(readFileSync(path.join(S, f), 'utf8'))); ok(!moved.length && existsSync(path.join(S, 'site/index.html')), 'both addresses of the old demo lead to this page', moved);
   const dead = []; for (const f of ['site/index.html', ...readdirSync(path.join(S, EX)).filter(f => f.endsWith('.html')).map(f => EX + f)]) for (const [, h] of readFileSync(path.join(S, f), 'utf8').matchAll(/<a [^>]*href="([^"#$:]+)["#]/g)) if (!existsSync(path.join(S, path.dirname(f), h))) dead.push(f + ' -> ' + h);
   ok(!dead.length, 'on the published site, no gallery links to a missing page', dead); rmSync(tmp, { recursive: true, force: true });
-} catch (e) { ok(false, 'the test ran to the end', e.message.split('\n')[0]); }
+} catch (e) { ok(false, 'the test ran to the end', e.message.split('\n').slice(0, 4).join(' ')); }
 server.close(); process.exit(bad ? 1 : 0);

@@ -171,7 +171,9 @@ export function setupLines(picks, { palette = '', sparse = false, skyHead = '' }
   const list = Object.entries(attrs).filter(([, v]) => v).map(([k, v]) => ` data-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}="${v}"`).join('');
   if (picks.icon) head.push(`<link rel="icon" type="image/svg+xml" href="${at}${picks.icon}.svg">`);
   if (picks.trim) head.push(`<link rel="stylesheet" href="${at}cute_chrome.css">`);
-  if (picks.sky && skyHead) head.push(`<script>${skyHead}</script>`);
+  if (picks.sky && skyHead) head.push(`<script>${skyHead}</script>`,
+    '<!-- The sun and moon only switch data-theme. Your CSS does the rest; here is a start: -->',
+    '<style>[data-theme="dark"]{color-scheme:dark} [data-theme="dark"] body{background:#1d1720;color:#f6ebe1}</style>');
   const out = ['<!-- My cutify-this setup, from https://wan-huiyan.github.io/cutify-this/site/', `     Copy the files named below to ${at} (or change the paths). They live in github.com/wan-huiyan/cutify-this:`];
   if (keys.length || picks.trim) out.push('     plugins/sparkle-that-page/skills/sparkle-that-page/examples/');
   if (picks.icon) out.push('     plugins/cutify-that-tab/skills/cutify-that-tab/examples/  (the tab icon)');
@@ -180,8 +182,9 @@ export function setupLines(picks, { palette = '', sparse = false, skyHead = '' }
   if (head.length) out.push('<!-- Inside the head: -->', ...head);
   if (keys.length) out.push('<!-- Just before </body>: -->', ...keys.map((k) => `<script src="${at}${EFFECT_SPECS[k].file}"></script>`));
   if (picks.confetti) out.push('<!-- Every click bursts, as on the page you tried. On a page people use all day, take out data-confetti-on="*"', '     and put data-celebrate on the few buttons that deserve it. -->');
-  if (picks.trim) out.push('<!-- For the loading dots: <span class="stp-spinner"></span> -->');
-  if (picks.sounds) out.push('<!-- Sounds stay off until a visitor presses the speaker. -->');
+  if (picks.trim) out.push('<!-- For the loading dots: <span class="stp-spinner"></span> -->', '<!-- For a button that wobbles under the mouse: class="stp-wobble" -->');
+  if (picks.sounds) out.push('<!-- Sounds stay off until a visitor presses the speaker. After that, buttons marked', '     data-celebrate chime. This needs click_confetti.js. -->');
+  if (picks.secret) out.push('<!-- Typing the word magic sets off the party. When someone finishes everything,', '     call SparkleThatPage.secretWord.finale() for a longer one. -->');
   return out.join('\n');
 }
 

@@ -1,5 +1,8 @@
 # Design handoff — cutify the `sparkle-that-page` demo
 
+> **History.** This brief is from June 2026. The `demo.html` it asks for was retired on 24 Dec 2026; the live page is
+> [every cute thing, on one page](https://wan-huiyan.github.io/cutify-this/site/). Nothing here needs doing.
+
 **Goal:** Take the working demo at `https://wan-huiyan.github.io/cutify-this/` and
 make it *genuinely* cute and stylish — a page that makes people smile and screenshots
 it — without breaking any of the seven live effects.

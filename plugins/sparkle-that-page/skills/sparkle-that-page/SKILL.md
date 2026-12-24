@@ -451,7 +451,7 @@ element, not on `<html>`. **Gallery:** `examples/buddies.html`.
 
 A `cursor:url()` and rAF sparkle trails are nearly invisible to DOM snapshots, so open **the page you added the effects
 to**, in a real browser, and check the lines that apply to it. To see an effect on its own first, open its gallery in
-`examples/`, or try everything together on the [live page](https://wan-huiyan.github.io/cutify-this/site/).
+`examples/` (wands, trails, confetti, floaters, scroll, buddies). The rest, such as sounds and the secret word, are on the [live page](https://wan-huiyan.github.io/cutify-this/site/).
 
 - [ ] Each effect you added starts, and looks right on this page's own colours, light and dark.
 - [ ] Fairy cursor: hover a link, a button and a checkbox — the wand lights up over them and is plain over text.
@@ -507,7 +507,7 @@ bottom lists what is on. **Copy my setup** puts the lines for exactly that on th
 `<html>` tag, what goes in the `<head>`, and one `<script>` line per effect. "Your setup", at the end of the page, shows the
 lines and has the two choices that are not a tap: the colours (candy, neon, meadow) and how dense the trail is. Paths start
 with `/static/`; change them to where you put the files. When someone pastes such a block to you, copy the files it names
-from `examples/`, put each part where its comment says, and apply the delight budget: on a page people use all day, take out
+from `examples/` (a tab icon comes from `cutify-that-tab`'s `examples/`; the address is in the first comment), put each part where its comment says, and apply the delight budget: on a page people use all day, take out
 `data-confetti-on="*"` and `data-trail-density="storm"`.
 
 ## Prior art / see also

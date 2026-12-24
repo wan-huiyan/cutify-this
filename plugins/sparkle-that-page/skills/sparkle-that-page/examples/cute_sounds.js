@@ -41,7 +41,7 @@
   function store(v) { try { if (v === undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY, v); } catch (e) { /* private mode: this visit only */ } return null; }
   function ctxNow() {
     if (!ac) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); }
-    if (ac.state === "suspended" && ac.resume) ac.resume();
+    if (ac.state === "suspended" && ac.resume) { var p = ac.resume(); if (p && p.catch) p.catch(function () { /* switched off before it woke up */ }); }
     return ac;
   }
   function voice() { return VOICE[ds.palette] || VOICE.candy; }

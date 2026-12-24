@@ -527,7 +527,7 @@ Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the di
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,003 checks.
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,012 checks.
 
 <details><summary>What each one proves</summary>
 
@@ -554,7 +554,7 @@ One script runs every check, on every push and pull request (the **tests** badge
   real input still work, right-to-left and disabled sliders behave, and reduced motion changes only the face.
 - **The page that shows everything (39 checks, in Chromium, Firefox and Safari's engine):** each shelf holds every piece in the skills' code and folders,
   a tap really starts each effect, one button turns them all off, and a phone never scrolls sideways.
-- **Copy my setup (42 checks, in the same three browsers):** the copied lines, pasted into a blank page, start the same effects with the same
+- **Copy my setup (51 checks, in the same three browsers):** the copied lines, pasted into a blank page, start the same effects with the same
   settings; every wand, trail, confetti, floater and scroll companion copies under its own name; it still works with the clipboard or storage
   blocked; and both addresses of the retired demo lead to the new page.
 - **The two older landing pages (55 checks):** both offer every family and draw the whole collection with the real
