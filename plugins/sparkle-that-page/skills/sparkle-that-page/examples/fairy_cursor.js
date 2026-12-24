@@ -142,10 +142,12 @@ var FAM = {
   crystal: { p: { amethyst: ["#c8c2dd", "#d8b04a", "#a46bff"], aqua: ["#c8d6dd", "#c9d0e2", "#3fd2e6"], rose: ["#e6c8d6", "#d8b04a", "#ff86b6"] },
     draw: function (k, c) {
       var g = c[2];
-      return k.stick(2.6, [0.15, 0.25], c[1]) + '<g transform="rotate(45 27 11)">' + k.p("M27 2.4L31 6.8L31 15.4L27 18.4L23 15.4L23 6.8Z", g, 1.5) +
-        k.p("M27 2.4L23 6.8L23 15.4L27 12Z", lt(g, 0.55)) + k.p("M27 2.4L31 6.8L27 12Z", lt(g, 0.25)) + k.p("M31 15.4L27 18.4L23 15.4L27 12Z", dk(g, 0.22)) +
-        k.s("M27 2.4L27 12L23 15.4M27 12L31 15.4M23 6.8L27 12L31 6.8", k.ink, 0.5, ' stroke-opacity=".35"') +
-        k.p("M22.4 16.2L31.6 16.2L30.6 19.6L23.4 19.6Z", k.shine(c[1]), 1.1) + k.s("M24.4 6.8L24.4 12", "#fff", 1) + "</g>";
+      return k.stick(2.6, [0.15, 0.25], c[1]) + '<g transform="rotate(45 27 11)">' +  // a big gem with a smaller one each side
+        k.p("M23.4 17.4L18.6 13.2L18.8 9L21.6 8.6L25 13.4Z", dk(g, 0.12), 1.4) + k.p("M23.4 17.4L18.8 9L21.6 8.6Z", lt(g, 0.35)) +
+        k.p("M30.6 17.4L35.4 13.2L35.2 9L32.4 8.6L29 13.4Z", dk(g, 0.2), 1.4) + k.p("M30.6 17.4L32.4 8.6L29 13.4Z", lt(g, 0.2)) +
+        k.p("M27 1.2L32 7.2L31.2 15.6L27 18.6L22.8 15.6L22 7.2Z", g, 1.5) + k.p("M27 1.2L22 7.2L27 9Z", lt(g, 0.7)) + k.p("M27 1.2L32 7.2L27 9Z", lt(g, 0.4)) +
+        k.p("M22 7.2L27 9L27 18.6L22.8 15.6Z", lt(g, 0.22)) + k.p("M32 7.2L27 9L27 18.6L31.2 15.6Z", dk(g, 0.14)) + k.s("M24.1 9.8L24.5 13.4", "#fff", 1.3) +
+        k.p("M22 16.6L32 16.6L30.6 20.2L23.4 20.2Z", k.shine(c[1]), 1.2) + "</g>";
     } },
   // cols: rod, metal, moon, star
   moon: { p: { gold: ["#9aa6ff", "#f2b52b", "#ffd84a", "#fff6c8"], silver: ["#c49cff", "#c9d0e2", "#dfe6f5", "#fff1a8"], rose: ["#8fd8ff", "#f2b52b", "#ffb3cf", "#fff6c8"] },

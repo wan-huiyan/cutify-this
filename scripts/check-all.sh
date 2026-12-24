@@ -109,6 +109,7 @@ browser_suite "sparkle: floaters test" tests/sparkle_floaters_smoke.mjs
 browser_suite "sparkle: tweak drawer test" tests/sparkle_tweaks_smoke.mjs
 browser_suite "sparkle: scroll companion test" tests/sparkle_scroll_smoke.mjs
 browser_suite "sparkle: slider buddy test" tests/sparkle_buddy_smoke.mjs
+browser_suite "site: the page that shows everything, in three browsers" tests/site_home_smoke.mjs
 browser_suite "site: Aurora landing page test" tests/site_aurora_smoke.mjs
 browser_suite "site: Bubblegum landing page test" tests/site_bubblegum_smoke.mjs
 browser_suite "site: effect bridge quick-click test" tests/site_bridge_smoke.mjs

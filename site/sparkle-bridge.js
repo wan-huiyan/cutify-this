@@ -124,7 +124,7 @@ export function stopFx(key) {
  *   floaters → preview(canvas, family, { palette, dark, scale }), families, palettes
  *   scroll   → svg(family, state, dark, { mascot, progress, cell }), families, mascots, states */
 const ART = {};
-const ART_KEYS = ['svg', 'draw', 'colors', 'preview', 'families', 'palettes', 'motions', 'mascots', 'states'];
+const ART_KEYS = ['svg', 'draw', 'colors', 'preview', 'families', 'palettes', 'motions', 'mascots', 'states', 'variants'];
 
 function keepArt(win, api) {
   if (!api) return;

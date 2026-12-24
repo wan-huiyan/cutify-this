@@ -51,7 +51,7 @@ var BASE = { k: "#1f2937", h: "#f472b6", s: "#7dd3fc", x: "#be185d" };
 var LOOKS = {
   cat: { b: "#ffffff", e: "#f9a8d4", m: "#fde7f0", B: "#f3d7e6" },
   bunny: { b: "#fdba74", e: "#f472b6", m: "#ffedd5", B: "#f59e0b" },
-  bear: { b: "#d97706", e: "#fbbf24", m: "#fde68a", B: "#92400e" },
+  bear: { b: "#c98a4e", e: "#f6c49a", m: "#fdebd0", B: "#8a5528" },
   frog: { b: "#84cc16", e: "#65a30d", m: "#ecfccb", B: "#4d7c0f", w: "#ffffff" },
   koala: { b: "#a8b3c7", e: "#f9c6d0", m: "#eef2f7", B: "#64748b", g: "#4ade80" },
   octopus: { b: "#fb8f7c", e: "#fed7ca", m: "#ffe4dc", B: "#d9573f" },
@@ -60,7 +60,7 @@ var LOOKS = {
   rocket: { b: "#f8fafc", p: "#f472b6", e: "#a78bfa", c: "#7dd3fc", B: "#94a3b8", f: "#fb923c", F: "#fde047", M: "#fde68a", N: "#e2b84a" },
   caterpillar: { b: "#86efac", B: "#4ade80", e: "#bef264", p: "#f9a8d4", g: "#22c55e", G: "#15803d" },
   moon: { b: "#fde68a", B: "#f2c94c", d: "#cbd5e1" },
-  balloon: { b: "#f9a8d4", w: "#ffffff", B: "#db2777" }
+  balloon: { b: "#f9a8d4", w: "#ffffff", B: "#db2777", d: "#f07fb8" }
 };
 function palette(name, dk) {
   var src = own(LOOKS, name) || LOOKS.cat, out = {}, i;
@@ -125,11 +125,11 @@ function climber(name, st, p, blink) {
   var g = grid(20, 20), frog = name === "frog", koala = name === "koala", sloth = name === "sloth";
   if (name === "cat") { g.pm("b", "434445545565"); g.pm("e", "55"); }
   if (name === "bunny") { g.m(5, 1, 2, 5, "b"); g.m(6, 2, 1, 3, "e"); }
-  if (name === "bear") { g.m(4, 4, 3, 3, "b"); g.m(5, 5, 1, 1, "e"); g.pm("b", "46"); }
+  if (name === "bear") { g.m(4, 3, 2, 1, "b"); g.m(3, 4, 4, 3, "b"); g.m(4, 4, 2, 2, "e"); }  // round ears
   if (frog) { g.m(4, 3, 5, 4, "b"); g.m(5, 4, 3, 2, "w"); }
   if (koala) { g.m(1, 5, 5, 5, "b"); g.m(2, 4, 3, 7, "b"); g.m(2, 6, 2, 3, "e"); }
   g.r(5, 6, 10, 1, "b"); g.r(4, 7, 12, 7, "b"); g.r(5, 14, 10, 1, "b");
-  if (name === "bear") g.r(7, 10, 6, 3, "m");
+  if (name === "bear") { g.r(7, 10, 6, 4, "m"); g.r(6, 11, 8, 2, "m"); }  // muzzle
   if (frog) g.r(5, 13, 10, 1, "e");
   if (sloth) { g.m(3, 8, 1, 5, "b"); g.r(5, 8, 10, 5, "m"); g.r(6, 7, 8, 7, "m"); g.m(5, 9, 3, 2, "e"); g.m(4, 10, 2, 2, "e"); }
   g.r(6, 15, 8, 2, "b"); g.r(8, 15, 4, 2, "m");  // body and belly
@@ -152,12 +152,12 @@ function climber(name, st, p, blink) {
     else { g.p("k", "7a8bbbca"); g.r(9, 11, 2, 1, "k"); }
     g.r(5, 10, 2, 1, "h"); g.r(13, 10, 2, 1, "h");
   } else {
-    face(g, st, koala ? 6 : 7, 9, 9, koala ? 12 : 11, blink);
-    g.r(5, 11, 2, 1, "h"); g.r(13, 11, 2, 1, "h");
+    var bear = name === "bear"; face(g, st, koala || bear ? 6 : 7, bear ? 8 : 9, 9, koala || bear ? 12 : 11, blink);
+    g.r(bear ? 4 : 5, 11, 2, 1, "h"); g.r(bear ? 14 : 13, 11, 2, 1, "h");
     if (koala) g.r(9, 9, 2, 2, "k");
     if (sloth && st !== "holding") g.r(9, 10, 2, 1, "k");
     if (name === "bunny") g.r(9, 10, 2, 1, "e");
-    if (name === "bear" && (st === "idle" || st === "moving")) g.r(9, 10, 2, 1, "k");
+    if (bear) g.r(9, 10, 2, 1, "k");
   }
   if (st === "holding") { if (!koala && !sloth) g.p("s", "h6h7i7"); wind(g, [[0, 9, 3], [1, 12, 2], [0, 15, 3]]); }
   if (st === "end") { spark(g, 1, 1); spark(g, 18, 1); }
@@ -204,11 +204,14 @@ function balloon(st, p, blink) {
   var g = grid(16, 28), sq = st === "holding";
   if (sq) { g.r(4, 3, 8, 1, "b"); g.r(2, 4, 12, 1, "b"); g.r(1, 5, 14, 7, "b"); g.r(2, 12, 12, 1, "b"); g.r(4, 13, 8, 1, "b"); }
   else { g.r(5, 1, 6, 1, "b"); g.r(3, 2, 10, 1, "b"); g.r(2, 3, 12, 1, "b"); g.r(1, 4, 14, 7, "b"); g.r(2, 11, 12, 1, "b"); g.r(3, 12, 10, 1, "b"); g.r(5, 13, 6, 1, "b"); }
-  g.r(7, 14, 2, 1, "B"); g.r(6, 15, 4, 1, "B");
+  // the shaded side, then a bow for a knot
+  if (sq) { g.r(13, 6, 2, 6, "d"); g.r(11, 12, 3, 1, "d"); g.r(8, 13, 4, 1, "d"); }
+  else { g.r(13, 4, 2, 7, "d"); g.r(12, 10, 2, 2, "d"); g.r(10, 12, 3, 1, "d"); g.r(8, 13, 3, 1, "d"); }
+  g.r(7, 14, 2, 2, "B"); g.m(5, 14, 1, 3, "B"); g.m(6, 15, 1, 1, "B");
   g.line();
-  g.p("w", sq ? "3646" : "443545");
-  face(g, st, 5, sq ? 7 : 6, 7, sq ? 9 : 8, blink);
-  g.m(3, sq ? 10 : 9, 1, 1, "h");
+  g.p("w", sq ? "36465637" : "3444544536");  // shine
+  face(g, st, 5, sq ? 7 : 6, 7, sq ? 10 : 9, blink);
+  g.m(3, sq ? 10 : 9, 2, 1, "h");
   var s = st === "moving" ? "8g9h9iajakalambncnbo" : sq ? "7g7h6i5j5k6l7m7n6o5p" : "7g8h8i7j6k6l7m8n8o7p";
   if (!sq && st !== "moving") s += "7q";
   g.p("o", s);

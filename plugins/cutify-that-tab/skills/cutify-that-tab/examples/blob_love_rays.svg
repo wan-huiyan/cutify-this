@@ -1,18 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- radiating rays -->
-  <g stroke="#fb7185" stroke-width="1.6" stroke-linecap="round">
-    <line x1="16" y1="2"  x2="16" y2="5"/>
-    <line x1="16" y1="27" x2="16" y2="30"/>
-    <line x1="2"  y1="16" x2="5"  y2="16"/>
-    <line x1="27" y1="16" x2="30" y2="16"/>
-    <line x1="5"  y1="5"  x2="7"  y2="7"/>
-    <line x1="25" y1="7"  x2="27" y2="5"/>
-    <line x1="5"  y1="27" x2="7"  y2="25"/>
-    <line x1="25" y1="25" x2="27" y2="27"/>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%"   stop-color="#fb6f92"/>
+      <stop offset="100%" stop-color="#e11d63"/>
+    </linearGradient>
+  </defs>
+  <!-- short, fat rays -->
+  <g stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round">
+    <path d="M16 2.6V4.6"/>
+    <path d="M5.4 4.6L6.6 6"/>
+    <path d="M26.6 4.6L25.4 6"/>
+    <path d="M4.4 25.4L5.8 24.2"/>
+    <path d="M27.6 25.4L26.2 24.2"/>
   </g>
-  <!-- heart -->
-  <path d="M16 24 C 8 18, 8 10, 13 10 C 15 10, 16 12, 16 13 C 16 12, 17 10, 19 10 C 24 10, 24 18, 16 24 Z"
-        fill="#f43f5e"/>
-  <!-- highlight -->
-  <ellipse cx="12.5" cy="13" rx="1.5" ry="1" fill="#fff" opacity="0.75"/>
+  <!-- a plump heart -->
+  <path d="M16 28.6C9.4 24.6 3.6 19.8 3.6 14.4C3.6 10.4 6.6 7.8 10 7.8C12.6 7.8 14.8 9.2 16 11.4C17.2 9.2 19.4 7.8 22 7.8C25.4 7.8 28.4 10.4 28.4 14.4C28.4 19.8 22.6 24.6 16 28.6Z" fill="url(#bg)"/>
+  <!-- shine -->
+  <path d="M6.8 13.4C7 11.8 8.2 10.8 9.8 10.7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <!-- eyes, blush, smile -->
+  <ellipse cx="11.6" cy="16" rx="1.5" ry="2" fill="#1f2937"/>
+  <ellipse cx="20.4" cy="16" rx="1.5" ry="2" fill="#1f2937"/>
+  <circle cx="12.1" cy="15.2" r="0.6" fill="#fff"/>
+  <circle cx="20.9" cy="15.2" r="0.6" fill="#fff"/>
+  <ellipse cx="8.6" cy="18.8" rx="1.7" ry="1.1" fill="#ffc2d1"/>
+  <ellipse cx="23.4" cy="18.8" rx="1.7" ry="1.1" fill="#ffc2d1"/>
+  <path d="M13.8 18.6Q16 21.2 18.2 18.6" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" fill="none"/>
 </svg>

@@ -34,6 +34,7 @@ jobs:
           # Landing pages + their glue. sparkle-bridge.js resolves ../plugins/... from its own
           # URL, so site/ and plugins/ MUST stay siblings — mirror the repo layout, don't flatten.
           cp site/*.html site/*.js "_site/site/"
+          cp -R site/slides "_site/site/slides"
           # Canonical effect modules + stylesheet + the raw demo, referenced in place
           # (single source of truth — no duplication).
           cp "$ex"/*.js "$ex"/*.css "$ex"/*.html "_site/$ex/"
@@ -66,8 +67,8 @@ jobs:
           pop="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces"
           mkdir -p "_site/$pop"
           cp -R "$pop"/. "_site/$pop/"
-          # Front door → the chooser; friendly /demo.html → the raw effects demo.
-          printf '<!doctype html><meta charset="utf-8"><title>sparkle that page</title><meta http-equiv="refresh" content="0; url=./site/">\n' > _site/index.html
+          # Front door → the page that shows everything; friendly /demo.html → the raw effects demo.
+          printf '<!doctype html><meta charset="utf-8"><title>cutify-this</title><meta http-equiv="refresh" content="0; url=./site/">\n' > _site/index.html
           printf '<!doctype html><meta charset="utf-8"><title>sparkle that page — demo</title><meta http-equiv="refresh" content="0; url=./%s/demo.html">\n' "$ex" > _site/demo.html
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,4 +1,13 @@
-# Sparkle That Page — landing site
+# The cutify-this site
+
+`index.html` is the front page: every element in the bundle on one page, drawn by the skills' own code, and each one can be
+tried there. `tests/site_home_smoke.mjs` fails if a new buddy, wand, trail, icon, slide piece or README piece is missing from it.
+`slides/*.webp` are stills of the slide pieces in `inspire-that-deck`'s gallery; retake them when a piece changes.
+
+`aurora.html` and `bubblegum.html` are the two older landing pages for **sparkle-that-page** only. Nothing links to them any
+more; their addresses still work. The rest of this file is about those two.
+
+## The two older pages
 
 Two static landing-page directions for the **sparkle-that-page** plugin, recreated from the
 design handoff in `docs/design-handoff/design_handoff_sparkle_landing/`. Both market the same
@@ -6,11 +15,10 @@ product and **demonstrate it on themselves** by running the real effects live.
 
 | File | Direction | Look |
 |---|---|---|
-| `index.html` | **Chooser** | the front door — pick-your-vibe splash linking both directions + the raw effects demo |
 | `aurora.html` | **A — Aurora** | dark / galaxy. Nav · hero (fairy-cat mascot on a glowing mushroom + gradient wordmark, scroll-fade) · scroll-mask pillars · auto-scroll marquee · **interactive playground** · sticky stacking cards · stats · final CTA |
 | `bubblegum.html` | **B — Bubblegum** | bright / candy. Color-crossfade carousel · scroll-mask pillars · mascot · features grid · install band |
 
-The two directions cross-link via the pill switcher (bottom-center on Aurora, top-center on Bubblegum); the chooser links into both.
+The two directions cross-link via the pill switcher (bottom-center on Aurora, top-center on Bubblegum).
 
 ## How the live effects work
 
