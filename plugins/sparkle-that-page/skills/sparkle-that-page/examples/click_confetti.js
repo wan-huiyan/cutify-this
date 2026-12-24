@@ -408,14 +408,14 @@
     later(function () { follow(); burst(cx, cy); }, 220); // on the landing
   }
 
-  var before = null;  // the stamp button and its middle, read before the page's own handler can hide, move or remove it
+  var before = new WeakMap();  // per click: the stamp button and its middle, read before the page's own handler can hide, move or remove it
   function onPress(e) {
     var st = e.target.closest && e.target.closest("[data-stamp]"), r = st && st.getBoundingClientRect();
-    before = st ? { el: st, x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+    if (st) before.set(e, { el: st, x: r.left + r.width / 2, y: r.top + r.height / 2 });
   }
   function onClick(e) {
-    var st = e.target.closest && e.target.closest("[data-stamp]"), b = before; before = null;
-    if (b && (!st || st === b.el)) { stamp(b.el, b.x, b.y); return; }
+    var st = e.target.closest && e.target.closest("[data-stamp]"), b = before.get(e);
+    if (b && (st === b.el || (!st && b.el.hasAttribute("data-stamp")))) { stamp(b.el, b.x, b.y); return; }
     if (st) { stamp(st); return; }
     var on = ds.confettiOn || DEFAULT_ON;
     if (on !== "*") { var t = e.target.closest && e.target.closest(on); if (!t || t === document.documentElement) return; } // <html data-confetti> is the variant, not a target

@@ -40,6 +40,8 @@ const SCRIPTS = ['fairy_cursor', 'sparkle_trail', 'scroll_indicator', 'tab_title
 fs.writeFileSync(path.join(TMP, 'stamp-gone.html'), page_('', `<button id="s1" data-stamp style="margin:160px;padding:20px">clear</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.style.display = 'none'; })</script>`));
 for (const [name, act] of [['removed', 's1.remove()'], ['moved', "s1.insertAdjacentHTML('beforebegin', '<div style=\"height:240px\"></div>')"]])
   fs.writeFileSync(path.join(TMP, `stamp-${name}.html`), page_('', `<button id="s1" data-stamp style="margin:100px 160px;padding:20px">clear</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { ${act}; })</script>`));
+fs.writeFileSync(path.join(TMP, 'stamp-toggle.html'), page_('', `<button id="s1" style="margin:160px;padding:20px">done</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.toggleAttribute('data-stamp'); })</script>`));
+fs.writeFileSync(path.join(TMP, 'stamp-other.html'), page_('', `<button id="s1" data-stamp style="margin:160px;padding:20px">save</button><a id="dl" href="#file">file</a><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.style.display = 'none'; dl.click(); })</script>`));
 fs.writeFileSync(path.join(TMP, 'state.html'), page_(' data-confetti-on=".done"', `<button id="s1" style="margin:160px;padding:20px">done</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.classList.toggle('done'); })</script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-star.html'), page_(' data-confetti-on="*"', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:100vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-tall.html'), page_('', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:300vh"></div><script src="${EX}/click_confetti.js"></script>`));
@@ -208,7 +210,7 @@ try {
 
   // 8b. the page hides, removes or moves the button on the same click: the stamp and its confetti land where the button was,
   // or, if it moved, where it is now
-  for (const [file, says] of [['gone', 'hidden'], ['removed', 'removed'], ['moved', 'moved']]) {
+  for (const [file, says] of [['gone', 'hidden'], ['other', 'hidden, with a click on another element,'], ['removed', 'removed'], ['moved', 'moved']]) {
     ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
     page = await ctx.newPage();
     await page.goto(`${ORIGIN}/__tmp__/stamp-${file}.html`);
@@ -226,6 +228,17 @@ try {
     report((file !== 'moved' || where.y - was.y > 200) && off(got.stamp) < 20 && off(got.confetti) < 90, `sparkle stamp: a button ${says} by its own click gets the stamp and the confetti in the right place`, `${Math.round(off(got.stamp))} and ${Math.round(off(got.confetti))} px off`);
     await ctx.close();
   }
+
+  // 8b2. a page that sets data-stamp on the click that marks something done, and takes it off on undo: only the first one stamps
+  ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
+  page = await ctx.newPage();
+  await page.goto(`${ORIGIN}/__tmp__/stamp-toggle.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
+  await page.click('#s1'); const onMark = await page.locator('.stp-stamp').count();
+  await page.evaluate(() => { window.SparkleThatPage.clickConfetti.destroy(); document.querySelectorAll('.stp-stamp').forEach(e => e.remove()); window.SparkleThatPage.clickConfetti.start(); });
+  await page.click('#s1'); const onUndo = await page.locator('.stp-stamp').count();
+  report(onMark === 1 && onUndo === 0, 'sparkle stamp: a click that takes data-stamp off again gets no stamp', `${onMark} then ${onUndo}`);
+  await ctx.close();
 
   // 8c. a selector for a state that the page sets on the click fires on the click that sets it, not on the one that clears it
   ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
