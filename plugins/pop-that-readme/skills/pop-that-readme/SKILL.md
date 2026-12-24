@@ -1,6 +1,6 @@
 ---
 name: pop-that-readme
-description: Use when writing, reviewing or upgrading a GitHub or open-source project's README so it pops — a cute, high-signal front page instead of a wall of text. Triggers on "write a README", "make my README pretty/cute/pop", "polish/redo my repo's README", "review my README's layout", "my README is too long", "README template", "repo front page", "add badges / a hero banner / a feature table / an install section / a demo GIF", "a small film for my README", "how it works animation", "GIF gallery", "open-source my project's readme", "give my repo a glow-up". Picks the opening that fits (a GIF of it moving, a small film of what it does, or a before and after), then builds a badge row, a bold one-line promise, a feature table, a copy-paste install block and an honest limitations section. Ships a fill-in template, a page recorder, a checker for broken or blank pictures, dead links and cut-off code, and drawn banners, badges and dividers. Skip for terse internal repos, strict brand templates, or non-README docs (API refs).
+description: Use when writing, reviewing or upgrading a GitHub or open-source project's README so it pops — a cute, high-signal front page instead of a wall of text. Triggers on "write a README", "make my README pretty/cute/pop", "polish/redo my repo's README", "review my README's layout", "my README is too long", "README template", "repo front page", "add badges / a hero banner / an install section / a demo GIF", "a small film for my README", "how it works animation", "GIF gallery", "open-source my project's readme", "give my repo a glow-up". Picks the opening that fits (a GIF of it moving, a small film of what it does, or a before and after), then builds a badge row, a bold one-line promise, a feature table, a copy-paste install block and an honest limitations section. Ships a fill-in template, a page recorder, a checker for broken or blank pictures, dead links inside the repo and cut-off code, and drawn banners, badges and dividers. Skip for terse internal repos, strict brand templates, or non-README docs (API refs).
 ---
 
 # Pop That README ✨
@@ -34,8 +34,8 @@ changelog (different shape — see `frontend-design` / technical-writing).
 
 ## First: what does a visitor need to see?
 
-Pick the opening by what would convince someone, not by what is easiest to record. One opening per README; the others
-can come further down.
+Pick the opening by what would convince someone, not by what is easiest to record. One opening per README; a second kind
+can follow it, never beside it.
 
 | The project's value is… | Open with | Worked example |
 |---|---|---|
@@ -210,7 +210,7 @@ tile linking to the working deck on GitHub Pages.
 Run it from your own repo; `SKILL_FOLDER` is the folder this file is in.
 
 ```bash
-python SKILL_FOLDER/examples/check_readme.py README.md   # before the push: empty or huge pictures, dead #links, no alt text,
+python SKILL_FOLDER/examples/check_readme.py README.md   # before the push: empty or huge pictures, dead links in the repo, no alt text,
                                                  # blank first frames, repeats, code cut off at the side, table order
 uv run --with playwright python SKILL_FOLDER/examples/check_readme.py \
   --live https://github.com/OWNER/REPO/tree/BRANCH --shots shots/    # after it: what GitHub really shows
@@ -341,7 +341,7 @@ not be a static SVG.
 - **Check it:** render at 1x and 3x on white and `#0d1117` before shipping.
 
 Before drawing one, look in `examples/pieces/` (gallery: `index.html`): 10 dividers, 10 badges and 6 banners, all
-animated gently and still under reduced motion. `node examples/pieces/make-banner.mjs frog-pond "Name" --line "What it
+animated gently and still under reduced motion. `node SKILL_FOLDER/examples/pieces/make-banner.mjs frog-pond "Name" --line "What it
 does" --out docs/readme/banner.svg` puts your project's name on a banner. One banner and one kind of divider per README.
 
 Examples in `examples/badges/`: `robot-vouched.svg`, `human-peeked.svg`,
@@ -454,7 +454,7 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 - **v1.9.0** (2026-12-24) — Pick the opening first: a GIF for how it looks, a small film for what it does, before and after
   for proof. Film advice moved to `references/small-films.md`, with three ways to make one. New: how to rework a README that
   has grown, and `check_readme.py`. The recorder can drag, type and scroll, shows a page's own pointer picture, and no longer
-  films torn frames while a page scrolls (#36). Learned from rebuilding this repo's own README, and from the films on
+  films torn frames while it scrolls a page. Learned from rebuilding this repo's own README, and from the films on
   rewind-that-call and wiggle-that-diagram.
 - **v1.8.0** (2026-12-24) — The demo-film kit (`examples/film/`) and step 5b are gone: wiggle-that-diagram makes
   the film, and one `ffmpeg` line turns its MP4 into a README GIF. The install block now copies the folder that holds

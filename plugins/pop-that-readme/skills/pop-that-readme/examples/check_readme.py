@@ -6,8 +6,8 @@
     python check_readme.py --self-test
 
 The file check
-    FAIL  a picture that is missing, empty or unreadable, a GIF over 4 MB, a picture with no alt text, a #link to no heading,
-          a <PLACEHOLDER> left over from the template
+    FAIL  a picture that is missing, empty or unreadable, a GIF over 4 MB, a picture with no alt text, a link to a heading or a
+          file of this repo that does not exist, a <PLACEHOLDER> left over from the template
     WARN  GIFs over 10 MB together, a GIF whose first frame is one flat colour (it looks broken while it loads), the same
           picture used twice, a code line too long to read without scrolling sideways, a table that lists its sections in
           another order than the page does
@@ -16,6 +16,7 @@ The live check, on the page GitHub really shows (push the branch first)
     WARN  a code block that scrolls sideways
     and it saves pictures of the whole page: look at them. Old pictures in the folder are removed first, so you
     never judge last week's page.
+Links to other websites are not opened by either check.
 Exit 0 = no FAIL (read the WARNs), 1 = at least one FAIL, 2 = could not run."""
 import argparse, html, html.parser, pathlib, re, shutil, subprocess, sys, tempfile, urllib.parse
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -40,12 +41,13 @@ def slug(heading):
 class Tags(html.parser.HTMLParser):
     """The HTML inside a README: pictures, links, names and headings, each with its line number."""
     def __init__(self, text):
-        super().__init__(); self.pics, self.links, self.names, self.heads, self.open = [], [], set(), [], None; self.feed(text); self.close()
+        super().__init__(); self.pics, self.links, self.files, self.names, self.heads, self.open = [], [], [], set(), [], None; self.feed(text); self.close()
     def handle_starttag(self, tag, attrs):
         a, n = dict(attrs), self.getpos()[0]
         if tag == 'img': self.pics.append((n, a.get('src') or '', a.get('alt'), 'html'))
         if tag == 'source': self.pics += [(n, u.split()[0], '', 'source') for u in (a.get('srcset') or '').split(',') if u.strip()]
         if tag == 'a' and (a.get('href') or '').startswith('#'): self.links.append((n, a['href'][1:]))
+        elif tag == 'a' and a.get('href'): self.files.append((n, a['href']))
         self.names |= {a[k] for k in ('id', 'name') if a.get(k)}
         if re.fullmatch('h[1-6]', tag): self.open = [n, '']
     handle_startendtag = handle_starttag
@@ -95,11 +97,14 @@ def check(readme):
     pics = tags.pics + [(at(m.start()), m.group(2) or m.group(3), m.group(1), 'md') for m in re.finditer(r'!\[([^\]]*)\]\(\s*(?:<([^>]+)>|([^)\s]+))', text)]
     for m in re.finditer(r'!\[([^\]]*)\]\[([^\]]*)\]', text):
         if (d := defs.get((m.group(2) or m.group(1)).lower())): pics.append((at(m.start()), d[1], m.group(1), 'md'))
+    def local(src):
+        """Where a relative path points, or None for a web address."""
+        if not src or re.match(r'(?i)[a-z][a-z0-9+.-]*:|//', src): return None
+        path = urllib.parse.unquote(src.split('#')[0].split('?')[0]); return repo / path.lstrip('/') if path.startswith('/') else readme.parent / path
     total, seen = 0, {}
     for n, src, alt, kind in sorted(pics, key=lambda p: p[0]):
         if alt is None or (kind == 'md' and not alt): out.append(('FAIL', n, f'{src}: no alt text (alt="" on an <img> says it is only decoration)'))
-        if not src or re.match(r'(?i)[a-z][a-z0-9+.-]*:|//', src): continue
-        path = urllib.parse.unquote(src.split('#')[0].split('?')[0]); f = repo / path.lstrip('/') if path.startswith('/') else readme.parent / path
+        if (f := local(src)) is None: continue
         if f in seen:
             if alt: out.append(('WARN', n, f'{src}: already shown on line {seen[f]}'))
             continue
@@ -129,6 +134,9 @@ def check(readme):
     links = tags.links + [(at(m.start()), m.group(1)) for m in re.finditer(r'\]\(#([^)\s]*)', text)] + [(n, t[1:]) for n, t in defs.values() if t.startswith('#')]
     for n, a in links:
         if urllib.parse.unquote(a).lower().removeprefix('user-content-') not in names: out.append(('FAIL', n, f'#{a}: no heading with that name'))
+    files = tags.files + [(at(m.start()), m.group(1) or m.group(2)) for m in re.finditer(r'(?<!\\)\]\((?!#)\s*(?:<([^>]+)>|([^)\s]+))', text)] + [(n, t) for n, t in defs.values() if not t.startswith('#')]
+    for n, href in sorted(set(files)):
+        if not href.startswith('../../') and (f := local(href)) and f not in seen and not f.exists(): out.append(('FAIL', n, f'{href}: this link points at no file'))
     for m in re.finditer(r'(?:^\|.*\n)+', text + '\n', re.M):        # does the overview table follow the page?
         firsts = [f.group(1) for row in m.group().split('\n') if (f := re.search(r'\]\(#([^)]+)\)', row))]
         order = [heads[a] for a in dict.fromkeys(firsts) if a in heads]
@@ -172,10 +180,10 @@ def self_test():
     """Every rule must fire on a README that breaks it, and stay quiet on one that does not."""
     good = '# Tidy 🧺\n\n![a cat](ok.svg)\n\n| x |\n|---|\n| [a](#-one) |\n| [b](#two) |\n| [c](#three-1) |\n\n## 🌱 One\n## Two\n## Three\n## Three\n\n```bash\n' + 'x' * 90 + '\n```\n'
     cases = [('![](ok.svg)', 'no alt text'), ('<img src="ok.svg">', 'no alt text'), ('![x](gone.png)', 'no such file'), ('![cat][c]\n\n[c]: gone.png', 'no such file'), ('<source srcset="gone.svg">', 'no such file'),
-             ('<img src="empty.gif" alt="x">', 'is empty'), ('<img src="big.gif" alt="x">', 'over 4 MB'), ('[x](#nowhere)', 'no heading'), ("<a href='#nowhere'>x</a>", 'no heading'), ('[x][r]\n\n[r]: #nowhere', 'no heading'),
+             ('<img src="empty.gif" alt="x">', 'is empty'), ('<img src="big.gif" alt="x">', 'over 4 MB'), ('[x](#nowhere)', 'no heading'), ('[x](docs/gone.md#a)', 'points at no file'), ('<a href="gone.html">x</a>', 'points at no file'), ("<a href='#nowhere'>x</a>", 'no heading'), ('[x][r]\n\n[r]: #nowhere', 'no heading'),
              ('> **<ONE BOLD SENTENCE: what it does + for whom, concretely — verbs + a specific.>**', 'left over'), ('| <emoji> **x** |', 'left over'), ('![a](ok.svg)', 'already shown'), ('```\n' + 'y' * 91 + '\n```', 'scroll sideways'),
              ('````md\n```\n````\n![x](gone.png)', 'no such file'), ('<!-- ``` -->\n![x](gone.png)', 'no such file'), ('| [b](#two) |\n| [a](#-one) |\n| [c](#three) |', 'another order')]
-    fine = ['<img src="ok.svg" alt="" width="9">\n<img src="ok.svg" alt="">', "<img src='two.svg' alt='a -> b' data-src='z.png'>", '![x](my%20pic.svg)', '![x](<my pic.svg>)', '![x](/two.svg)', '````md\n```bash\n![x](gone.png)\n```\n````', 'Run `tool <FILE>` or <kbd>K</kbd>',
+    fine = ['<img src="ok.svg" alt="" width="9">\n<img src="ok.svg" alt="">', "<img src='two.svg' alt='a -> b' data-src='z.png'>", '![x](my%20pic.svg)', '![x](<my pic.svg>)', '![x](/two.svg)', '[x](two.svg?raw=1#a) [y](https://a.b/gone) [z](mailto:a@b.c) [w](../../issues)', '````md\n```bash\n![x](gone.png)\n```\n````', 'Run `tool <FILE>` or <kbd>K</kbd>',
             '<!-- replace <OWNER> -->', '<h2>By hand</h2>\n\n[x](#by-hand)', 'Old way\n=======\n\n[x](#old-way)', '## Closed ##\n[x](#closed)', '## `<T>` types\n[x](#t-types)', '## snake_case_ and _em_\n[x](#snake_case_-and-em)', '## [Go](https://a.b) & run\n[x](#go--run)',
             '| [a](#-one) | see [c](#three) |\n| [b](#two) | see [a](#-one) |\n| [c](#three-1) | |']
     bad = []

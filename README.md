@@ -442,7 +442,7 @@ The skill behind *this* page. It starts from one question, what does a visitor n
 |---|---|---|
 | 🎬 | **Three openings, pick one** | how it looks: a GIF of it moving, linked live · what it does: a small film, like the one above or [rewind-that-call's scrapbook](https://github.com/wan-huiyan/rewind-that-call) · that it works better: before and after, like [wiggle-that-diagram's](https://github.com/wan-huiyan/wiggle-that-diagram) |
 | 🎞️ | **A recorder** | `record_gif.py` films a page at or under 4 MB: it clicks, drags, types and scrolls, with a pointer you can see |
-| 🔎 | **A checker** | `check_readme.py` finds pictures that are missing, empty or blank at the start, dead links and cut-off code, in the file and on the page GitHub shows |
+| 🔎 | **A checker** | `check_readme.py` finds pictures that are missing, empty or blank at the start, dead links inside the repo and cut-off code; then it opens the page on GitHub and lists every picture that did not load |
 | 🧺 | **A tidy-up for long READMEs** | one overview, one order, one picture per point, lookup tables folded |
 | ✍️ | **Voice rules** | the promise is one bold sentence; every claim earns a number; a real limitations section |
 | 🤖 | **Hand-drawn status badges** | drawn pills for claims no service can measure, never a fake live metric; 3 examples to copy |

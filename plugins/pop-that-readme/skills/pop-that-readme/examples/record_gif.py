@@ -316,6 +316,11 @@ async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cur
         async def bring(sel):
             """Scroll the target into view between two pictures, never during one."""
             loc = page.locator(sel).first
+            try:
+                await loc.wait_for(state="attached", timeout=8000)
+            except Exception:
+                stop.set()
+                sys.exit(f"nothing on the page matches {sel!r} (waited 8 s)")
             async with still:
                 await loc.scroll_into_view_if_needed()
                 await page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")

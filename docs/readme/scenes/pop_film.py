@@ -96,7 +96,7 @@ def tick(i, s):
     t = 33.0 + i * .7
     mark = f'<circle r="17" fill="{GREEN}" stroke="{INK}" stroke-width="3"/><path d="M-7 0l5 6 9 -11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
     return g(g(g(mark, pop(t)) + text(30, 8, s, 25, 700), seen(t, 39.7)), x=606, y=84 + i * 50)
-checks = tick(0, 'Every picture loads') + tick(1, 'Every link works') + tick(2, 'No code is cut off')
+checks = tick(0, 'Every picture loads') + tick(1, 'Its own links work') + tick(2, 'No code is cut off')
 
 caption = ''
 for t0, t1, s in CAPTIONS:
