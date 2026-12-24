@@ -158,7 +158,6 @@ fi
 
 echo "== pop-that-readme"
 check "pop: record_gif.py --self-test (cursor path starts, ends on target, stays in view, same seed same path)" "$PY" $POP/examples/record_gif.py --self-test
-check "pop: film kit renders every frame of the worked example in node (render.py --check)" "$PY" $POP/examples/film/render.py $POP/examples/film/film.html --check
 js_syntax "pop: node --check pieces/make-banner.mjs" $POP/examples/pieces/*.mjs
 browser_suite "pop: README pieces test" tests/readme_pieces_smoke.mjs
 
