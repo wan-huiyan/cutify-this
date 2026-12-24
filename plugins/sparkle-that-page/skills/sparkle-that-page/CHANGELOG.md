@@ -2,6 +2,9 @@
 
 Newest first. The skill itself is in `SKILL.md`.
 
+- **v1.8.1** (2026-12-24) — Tested in Firefox and in Safari's engine. In Firefox, `bubble` confetti had lost its outline and
+  nearly vanished on white: fixed. In Safari, pressing Enter on a button dropped a trail there: fixed. The `crystal` wand and
+  the `bear` and `balloon` scroll companions are redrawn under the same names, and the spring `leaf` is a little darker.
 - **v1.8.0** (2026-12-24) — A slider buddy's sign can say something: `data-buddy-wear="sign" data-buddy-sign="Thanks"`, up to 6
   letters. A sign without words was blank; it now says `Hi`, as in `adopt-that-buddy`.
 - **v1.7.2** (2026-12-23) — The `sign` a slider buddy can hold no longer covers an eye: it is held out beside the face, on all

@@ -381,7 +381,7 @@
   function wake() { if (!raf) { if (dust) readDust(); else dark = pageIsDark(); clearTimeout(nap); last = 0; raf = requestAnimationFrame(tick); } }
   function onMove(e) { mx = e.clientX; my = e.clientY; moved = true; wake(); }
   function onClick(e) {
-    if (!e.detail && !e.clientX && !e.clientY) return; // Enter or Space on a button: a click with no place
+    if (!e.detail) return; // Enter or Space on a button (Safari gives that click the button's place)
     wake();
     if (drawn) clickDrawn(e.clientX, e.clientY); else if (dust) spawnDust(e.clientX, e.clientY, 10, true); else spawn(e.clientX, e.clientY, 14, 6);
   }

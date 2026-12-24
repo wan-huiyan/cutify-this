@@ -62,7 +62,7 @@
     ribbon:    { rainbow: ["#f87171", "#fb923c", "#facc15", "#4ade80", "#60a5fa", "#c084fc"], pink: ["#f472b6", "#fb7185", "#fda4af", "#f9a8d4"], gift: ["#dc2626", "#16a34a", "#fbbf24", "#fef3c7"] },
     sprinkles: { rainbow: ["#f472b6", "#60a5fa", "#facc15", "#4ade80", "#fb923c", "#c084fc"], strawberry: ["#fb7185", "#fda4af", "#fff1f2", "#f43f5e"], cocoa: ["#92400e", "#d6a77a", "#fef3c7", "#f472b6"] },
     petal:     { sakura: ["#fbcfe8", "#f9a8d4", "#fecdd3"], peach: ["#fed7aa", "#fdba74", "#fecaca", "#fda4af"], lilac: ["#e9d5ff", "#d8b4fe", "#c4b5fd", "#fbcfe8"] },
-    leaf:      { spring: ["#86efac", "#4ade80", "#a3e635", "#34d399"], autumn: ["#f97316", "#dc2626", "#f59e0b", "#b45309", "#eab308"], forest: ["#16a34a", "#15803d", "#65a30d", "#0f766e"] },
+    leaf:      { spring: ["#86efac", "#3fd276", "#a3e635", "#34d399"], autumn: ["#f97316", "#dc2626", "#f59e0b", "#b45309", "#eab308"], forest: ["#16a34a", "#15803d", "#65a30d", "#0f766e"] },
     snow:      { frost: ["#60a5fa", "#7aa8e8", "#93c5fd", "#a5b4fc"], flurry: ["#7c9ccf", "#8fa6c8", "#a3b8d9", "#b7a8e0"], pearl: ["#b58ac0", "#c98fa8", "#a99acb", "#9aa5c0"] },
     bubble:    { soap: ["#38bdf8", "#f472b6", "#a78bfa", "#34d399"], sea: ["#06b6d4", "#38bdf8", "#2dd4bf", "#60a5fa"], gum: ["#f472b6", "#fb7185", "#e879f9", "#fda4af"] },
     note:      { pastel: ["#f9a8d4", "#c4b5fd", "#93c5fd", "#86efac"], ocean: ["#0ea5e9", "#6366f1", "#14b8a6", "#7dd3fc"], sunset: ["#fb923c", "#f43f5e", "#facc15", "#f472b6"] },
@@ -230,7 +230,7 @@
     else if (F === "bubble") {
       var t = p.still ? 0 : p.life / p.ttl, q = (t - 0.78) / 0.22, j, rc;
       if (q < 0) {
-        c.globalAlpha *= 0.2; c.fillStyle = p.f; c.fill(SH.dot); c.globalAlpha *= 5;
+        var ga = c.globalAlpha; c.globalAlpha = ga * 0.2; c.fillStyle = p.f; c.fill(SH.dot); c.globalAlpha = ga;  // not *= 5: Firefox rounds that past 1 and ignores it
         rc = p.k ? mix(p.f, INK, 0.3) : p.f; c.lineWidth = 0.14; c.strokeStyle = rc; c.stroke(SH.ring);
         c.strokeStyle = "rgba(255,255,255,.95)"; c.lineWidth = 0.15; c.lineCap = "round"; c.stroke(SH.glint);
       } else {  // popped: an open ring and six droplets

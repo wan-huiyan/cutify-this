@@ -10,13 +10,13 @@
       "name": "cutify-that-tab",
       "source": "./plugins/cutify-that-tab",
       "description": "A cute SVG favicon that stays readable on all four Chrome tab colours: 102 starters (40 drawn buddies, 55 pixel-art mascots, 7 emotion blobs) in 8 styles, a builder, sleepy mood icons, and a checker that can fail.",
-      "version": "1.15.1"
+      "version": "1.15.2"
     },
     {
       "name": "sparkle-that-page",
       "source": "./plugins/sparkle-that-page",
       "description": "Cute zero-dep page effects: 23 wand cursors, 19 pointer trails, 20 scroll companions, 27 kinds of confetti, 22 ambient floaters, 40 slider buddies, tab-title peekaboo, cute-chrome touches.",
-      "version": "1.8.0"
+      "version": "1.8.1"
     },
     {
       "name": "adopt-that-buddy",
