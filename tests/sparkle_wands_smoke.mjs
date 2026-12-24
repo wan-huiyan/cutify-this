@@ -3,10 +3,10 @@
 // don't collide when many wands share a page, light/dark follows the PAGE (the same rule as sparkle_trail.js's
 // pageIsDark: data-theme, then the <body>/<html> background, then the system scheme only when the page allows dark),
 // the wand repaints when any of those change, a page's own --stp-wand is left alone, odd names never crash it, the old
-// data-wand names still work, destroy() lets go of everything, and the docs / demo / site name the real families.
+// data-wand names still work, destroy() lets go of everything, and the docs / gallery / site name the real families.
 // Run: node tests/sparkle_wands_smoke.mjs
 //   WAND_JS=/path/to/copy.js points it at another copy of the wand file, SPARKLE_ROOT=/path at another copy of the
-//   repo (docs, demo, site), to prove a check can fail.
+//   repo (docs, gallery, site), to prove a check can fail.
 // Prints one "PASS  name" / "FAIL  name" line per assertion. Exit 0 = all pass, 1 = a FAIL, 2 = Playwright or Chrome missing.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -333,18 +333,13 @@ try {
   report(forced.prop === '' && !forced.cls && forced.cur === '', 'wands: in forced-colors mode the wand is a no-op (no image, no class, no cursor)', JSON.stringify(forced).slice(0, 120));
   await ctx.close();
 
-  // 14. the docs, the demo and the site use the real family names: no franchise name, every family offered, crystal is crystal
+  // 14. the docs, the gallery and the site use the real family names: no franchise name, every family offered, crystal is crystal
   ({ ctx, page } = await open('light.html'));
   const fams = await page.evaluate(() => SparkleThatPage.fairyCursor.families);
   await ctx.close();
-  await check('wands: SKILL.md and demo.html name no franchise ("sailor…" appears only in references/wands.md\'s compatibility note)', async () => {
-    const hits = ['SKILL.md', 'examples/demo.html'].filter(f => /sailor/i.test(fs.readFileSync(path.join(SKILL, f), 'utf8')));
+  await check('wands: SKILL.md and wands.html name no franchise ("sailor…" appears only in references/wands.md\'s compatibility note)', async () => {
+    const hits = ['SKILL.md', 'examples/wands.html'].filter(f => /sailor/i.test(fs.readFileSync(path.join(SKILL, f), 'utf8')));
     return [hits.length === 0, hits.join(', ')];
-  });
-  await check('wands: the demo\'s wand picker offers all the families', async () => {
-    const m = fs.readFileSync(path.join(SKILL, 'examples/demo.html'), 'utf8').match(/attr:\s*"wand",\s*variants:\s*\[([^\]]*)\]/);
-    const offered = m ? [...m[1].matchAll(/"([^"]+)"/g)].map(x => x[1]) : [];
-    return [fams.every(f => offered.includes(f)) && offered.every(v => fams.includes(v)), `offered ${offered.join(' ')}`];
   });
   await check('wands: site/sparkle-bridge.js maps "crystal" to the crystal wand and every cursor variant to a real family (or the heart alias)', async () => {
     const m = fs.readFileSync(path.join(ROOT, 'site/sparkle-bridge.js'), 'utf8').match(/cursor:[\s\S]*?variants:\s*\{([^}]*)\}/);

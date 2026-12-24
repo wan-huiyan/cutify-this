@@ -511,7 +511,7 @@ try {
     const r = await page.evaluate(() => ({ th: document.documentElement.dataset.theme, ls: localStorage.getItem('stp:theme'), dark: SparkleThatPage.ambientFloaters.state().dark, pressed: document.getElementById('theme').getAttribute('aria-pressed') }));
     return [!a.dark && r.th === 'dark' && r.ls === 'dark' && r.dark === true && r.pressed === 'true', JSON.stringify(r)];
   });
-  report(await page.evaluate(() => [...document.querySelectorAll('a')].some(a => /demo\.html$/.test(a.getAttribute('href'))) && [...document.querySelectorAll('a')].some(a => /references\/floaters\.md$/.test(a.getAttribute('href')))), 'floaters gallery: links to demo.html and to references/floaters.md');
+  report(await page.evaluate(() => [...document.querySelectorAll('a')].some(a => /cutify-this\/site\/#floaters$/.test(a.getAttribute('href'))) && [...document.querySelectorAll('a')].some(a => /references\/floaters\.md$/.test(a.getAttribute('href')))), 'floaters gallery: links to the live page and to references/floaters.md');
   await page.__ctx.close();
   page = await open(`${ORIGIN}/nojs/floaters.html`, {}, false); await sleep(400);
   await check('floaters gallery: without ambient_floaters.js next to it, it says so instead of showing an empty page', async () => { const t = await page.evaluate(() => document.getElementById('out').textContent); return [/ambient_floaters\.js was not found/.test(t), t.slice(0, 80)]; });

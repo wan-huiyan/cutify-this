@@ -455,7 +455,7 @@ try {
     report(gal.cards === gal.want && gal.cards === WANT.length * 3 && gal.motions === MOTIONS.length && gal.stills === gal.cards * 3, 'confetti gallery: one card per family x palette, with 3 still pictures each and a switch for every motion', JSON.stringify(gal));
     const words = await page.evaluate(() => ({ brief: [...document.querySelectorAll('.fam .brief')].filter(b => !b.textContent.trim()).length, notes: [...document.querySelectorAll('#motions button')].filter(b => !b.title || b.title === 'undefined').length, text: document.querySelector('.sub').textContent, meta: document.querySelector('meta[name=description]').content }));
     report(words.brief === 0 && words.notes === 0 && words.text.startsWith(`${WANT.length} families`) && words.meta.includes(`${WANT.length} families`) && words.meta.includes(`${WORD[MOTIONS.length]} motions`) && src.includes(`What falls (${WANT.length} families`), 'confetti gallery: a sentence for every family and motion, and the counts in the page and the file header match the code', JSON.stringify(words));
-    report(gal.links.includes('./demo.html') && gal.links.includes('../references/confetti.md'), 'confetti gallery: links to demo.html and references/confetti.md', gal.links.join());
+    report(gal.links.includes('https://wan-huiyan.github.io/cutify-this/site/#confetti') && gal.links.includes('../references/confetti.md'), 'confetti gallery: links to the live page and references/confetti.md', gal.links.join());
     const attrs0 = await page.evaluate(() => JSON.stringify({ ...document.documentElement.dataset }));
     const card = page.locator('.card:has(button.fire[aria-label*="leaf confetti, autumn"])');
     await card.scrollIntoViewIfNeeded();

@@ -1,9 +1,9 @@
-/* sparkle-bridge.js — drives sparkle-that-page's REAL effect modules from the landing pages.
+/* sparkle-bridge.js — drives sparkle-that-page's REAL effect modules from the pages in site/, and writes the lines to copy.
  *
  * The repo modules (plugins/.../examples/*.js) are auto-init IIFEs: each reads its config
  * from <html data-*> once on load, self-runs, and registers window.SparkleThatPage.<name>
  * with a .destroy(). They are NOT factories — you don't call them with options. So we drive
- * them exactly the way the repo's own examples/demo.html does:
+ * them the way a visitor's own page would:
  *   set data-* on <html>  →  inject the module <script>  →  call .destroy() to stop.
  * That reuses the shipped modules verbatim (rather than the prototype's sparkle-fx.js).
  *
@@ -39,7 +39,25 @@ export const EFFECT_SPECS = {
                        love:   ['miss you 💕', '💕'],
                        sleepy: ['zzz… 😴', '😴'],
                        ghost:  ['boo! 👻', '👻'] } },
+  sounds:   { file: 'cute_sounds.js',        win: 'sounds' },
+  secret:   { file: 'secret_word.js',        win: 'secretWord' },
+  sky:      { file: 'sky_switch.js',         win: 'skySwitch' },
 };
+
+/* The <html data-*> settings one effect runs with, as { name: value }; '' means "take it off".
+ * startFx puts them on the page and setupLines writes them out, so what you copy is what you saw. */
+export function settingsFor(key, variant, { sparse = false } = {}) {
+  const spec = EFFECT_SPECS[key], out = {};
+  if (spec.attr) out[spec.attr] = spec.variants[variant] || Object.values(spec.variants)[0];
+  if (spec.climbers) out.scrollMascot = spec.climbers[variant] || '';
+  if (spec.moods) [out.peekabooMsg, out.peekabooFavicon] = spec.moods[variant] || spec.moods.shy;
+  if (key === 'floaters') out.floatersCount = '28';
+  // These pages promise a dense trail and "every click bursts", so they opt in to both
+  // (the shipped defaults are a sparse trail, and confetti only on [data-celebrate] / [data-confetti]).
+  if (key === 'trail') out.trailDensity = sparse ? '' : 'storm';
+  if (key === 'confetti') out.confettiOn = '*';
+  return out;
+}
 
 let _n = 0;
 const wanted = new Set();  // keys a page has started and not stopped
@@ -83,27 +101,14 @@ function inTurn(win, job) {
 
 /* High-level start/stop used by both pages. Sets the data-* the module reads, then injects it.
  * Resolves once the effect is running (or has declined to run on this device). */
-export function startFx(key, variant) {
+export function startFx(key, variant, opts) {
   const spec = EFFECT_SPECS[key];
   if (!spec) return Promise.resolve();
   wanted.add(key);
   return inTurn(spec.win, async () => {
     destroyEffect(spec.win);
     const ds = document.documentElement.dataset;
-    if (spec.attr) ds[spec.attr] = (spec.variants && spec.variants[variant]) || Object.values(spec.variants)[0];
-    if (spec.climbers) {
-      if (spec.climbers[variant]) ds.scrollMascot = spec.climbers[variant]; else delete ds.scrollMascot;
-    }
-    if (spec.moods) {
-      const m = spec.moods[variant] || spec.moods.shy;
-      ds.peekabooMsg = m[0];
-      ds.peekabooFavicon = m[1];
-    }
-    if (key === 'floaters') ds.floatersCount = '28';
-    // The landing copy promises a dense trail and "every click bursts", so opt in to both explicitly
-    // (the shipped defaults are sparse trail + confetti only on [data-celebrate] / [data-confetti]).
-    if (key === 'trail') ds.trailDensity = 'storm';
-    if (key === 'confetti') ds.confettiOn = '*';
+    for (const [k, v] of Object.entries(settingsFor(key, variant, opts))) if (v) ds[k] = v; else delete ds[k];
     await injectEffect(spec.file, spec.win);
   });
 }
@@ -154,6 +159,30 @@ export function loadArt(key) {
 export function liveFx(key) {
   const spec = EFFECT_SPECS[key];
   return (spec && window.SparkleThatPage && window.SparkleThatPage[spec.win]) || null;
+}
+
+/* The lines that put the same setup on someone else's page. `picks` is { effect key: variant }, plus
+ * icon (a cutify-that-tab file name) and trim (true for cute_chrome.css). */
+export function setupLines(picks, { palette = '', sparse = false, skyHead = '' } = {}) {
+  const keys = Object.keys(EFFECT_SPECS).filter((k) => picks[k]), at = '/static/', attrs = {}, head = [];
+  if (!keys.length && !picks.icon && !picks.trim) return '';
+  if (palette && (keys.length || picks.trim)) attrs.palette = palette;
+  for (const k of keys) Object.assign(attrs, settingsFor(k, picks[k], { sparse }));
+  const list = Object.entries(attrs).filter(([, v]) => v).map(([k, v]) => ` data-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}="${v}"`).join('');
+  if (picks.icon) head.push(`<link rel="icon" type="image/svg+xml" href="${at}${picks.icon}.svg">`);
+  if (picks.trim) head.push(`<link rel="stylesheet" href="${at}cute_chrome.css">`);
+  if (picks.sky && skyHead) head.push(`<script>${skyHead}</script>`);
+  const out = ['<!-- My cutify-this setup, from https://wan-huiyan.github.io/cutify-this/site/', `     Copy the files named below to ${at} (or change the paths). They live in github.com/wan-huiyan/cutify-this:`];
+  if (keys.length || picks.trim) out.push('     plugins/sparkle-that-page/skills/sparkle-that-page/examples/');
+  if (picks.icon) out.push('     plugins/cutify-that-tab/skills/cutify-that-tab/examples/  (the tab icon)');
+  out[out.length - 1] += ' -->';
+  if (list) out.push('<!-- Add these to the html tag of your page: -->', `<html${list}>`);
+  if (head.length) out.push('<!-- Inside the head: -->', ...head);
+  if (keys.length) out.push('<!-- Just before </body>: -->', ...keys.map((k) => `<script src="${at}${EFFECT_SPECS[k].file}"></script>`));
+  if (picks.confetti) out.push('<!-- Every click bursts, as on the page you tried. On a page people use all day, take out data-confetti-on="*"', '     and put data-celebrate on the few buttons that deserve it. -->');
+  if (picks.trim) out.push('<!-- For the loading dots: <span class="stp-spinner"></span> -->');
+  if (picks.sounds) out.push('<!-- Sounds stay off until a visitor presses the speaker. -->');
+  return out.join('\n');
 }
 
 /* prototype-only helper: eases an element toward the cursor when the pointer is near it. */

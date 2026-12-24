@@ -442,7 +442,7 @@ try {
 
   // ---- 6. the gallery --------------------------------------------------------------------------------------------
   const G = 'plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html';
-  await check('scroll gallery: loads without errors; a card per look with its four states as stills; links to the demo and the guide', async () => {
+  await check('scroll gallery: loads without errors; a card per look with its four states as stills; links to the live page and the guide', async () => {
     const pg = await open(G);
     const r = await pg.evaluate(() => ({
       cards: [...document.querySelectorAll('.card[data-family]')].map(c => [c.getAttribute('data-family') + (c.getAttribute('data-mascot') ? ':' + c.getAttribute('data-mascot') : ''), c.querySelectorAll('.states svg').length]),
@@ -450,7 +450,7 @@ try {
     const errs = pg.__errors.length; await close(pg);
     const want = [...MASCOTS.map(m => 'mascot:' + m), ...FAMS.filter(f => f !== 'mascot')];   // exactly one card per look: 20
     const names = r.cards.map(c => c[0]);
-    const ok = errs === 0 && want.length === 20 && names.length === 20 && want.every(w => names.includes(w)) && r.cards.every(c => c[1] >= 4) && r.links.some(h => /demo\.html$/.test(h)) && r.links.some(h => /references\/scroll-mascots\.md$/.test(h)) && r.tall > 3;
+    const ok = errs === 0 && want.length === 20 && names.length === 20 && want.every(w => names.includes(w)) && r.cards.every(c => c[1] >= 4) && r.links.some(h => /cutify-this\/site\/#scroll$/.test(h)) && r.links.some(h => /references\/scroll-mascots\.md$/.test(h)) && r.tall > 3;
     return [ok, `errors ${errs}, cards ${JSON.stringify(r.cards)}, tall ${r.tall.toFixed(1)}`];
   });
   await check('scroll gallery: clicking a card puts that companion live on the page; the toggle flips the page dark, saves it under stp:theme, and the companion repaints', async () => {

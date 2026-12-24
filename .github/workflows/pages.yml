@@ -26,7 +26,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble site (landing pages + demo, module paths preserved)
+      - name: Assemble site (front page + galleries, module paths preserved)
         run: |
           set -euo pipefail
           ex="plugins/sparkle-that-page/skills/sparkle-that-page/examples"
@@ -36,7 +36,7 @@ jobs:
           cp site/*.html site/*.js "_site/site/"
           cp -R site/slides "_site/site/slides"
           mkdir -p _site/docs/readme && cp -R docs/readme/scenes _site/docs/readme/scenes   # the two small pages behind the README clips
-          # Canonical effect modules + stylesheet + the raw demo, referenced in place
+          # Canonical effect modules + stylesheet + the galleries, referenced in place
           # (single source of truth — no duplication).
           cp "$ex"/*.js "$ex"/*.css "$ex"/*.html "_site/$ex/"
           # The references (wands.md, the guide behind wands.html) are published next to the examples.
@@ -68,9 +68,12 @@ jobs:
           pop="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces"
           mkdir -p "_site/$pop"
           cp -R "$pop"/. "_site/$pop/"
-          # Front door → the page that shows everything; friendly /demo.html → the raw effects demo.
+          # Front door → the page that shows everything; both addresses of the old effects demo → the same page.
           printf '<!doctype html><meta charset="utf-8"><title>cutify-this</title><meta http-equiv="refresh" content="0; url=./site/">\n' > _site/index.html
-          printf '<!doctype html><meta charset="utf-8"><title>sparkle that page — demo</title><meta http-equiv="refresh" content="0; url=./%s/demo.html">\n' "$ex" > _site/demo.html
+          for f in demo.html "$ex/demo.html"; do
+            to="https://wan-huiyan.github.io/cutify-this/site/"
+            printf '<!doctype html><meta charset="utf-8"><title>This demo has moved</title><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s"><p>Moved to <a href="%s">every cute thing, on one page</a>.</p>\n' "$to" "$to" "$to" > "_site/$f"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
