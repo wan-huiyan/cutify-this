@@ -16,7 +16,7 @@
       "name": "sparkle-that-page",
       "source": "./plugins/sparkle-that-page",
       "description": "Cute zero-dep page effects: 23 wand cursors, 19 pointer trails, 20 scroll companions, 27 kinds of confetti, 22 ambient floaters, 40 slider buddies, tab-title peekaboo, cute-chrome touches.",
-      "version": "1.7.2"
+      "version": "1.8.0"
     },
     {
       "name": "adopt-that-buddy",

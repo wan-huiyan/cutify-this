@@ -2,6 +2,8 @@
 
 Newest first. The skill itself is in `SKILL.md`.
 
+- **v1.8.0** (2026-12-24) — A slider buddy's sign can say something: `data-buddy-wear="sign" data-buddy-sign="Thanks"`, up to 6
+  letters. A sign without words was blank; it now says `Hi`, as in `adopt-that-buddy`.
 - **v1.7.2** (2026-12-23) — The `sign` a slider buddy can hold no longer covers an eye: it is held out beside the face, on all
   40 characters.
 - **v1.7.1** (2026-12-23) — The `fairydust` trail is retired: it is faint on light pages, and `glints` does it better. It is out
