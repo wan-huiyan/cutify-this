@@ -591,7 +591,7 @@ Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feat
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 938 checks:
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 941 checks:
 
 - **Favicons:** the checker's 21-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).

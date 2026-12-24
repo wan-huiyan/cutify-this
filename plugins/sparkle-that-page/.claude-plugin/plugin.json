@@ -1,7 +1,7 @@
 {
   "name": "sparkle-that-page",
   "description": "Add cute, zero-dependency page effects to a web app: 23 wand cursors, 19 pointer trails, 20 scroll companions, tab-title peekaboo, 27 kinds of click confetti, 22 ambient floaters, 40 slider buddies, and cute-chrome touches (::selection, wobble hover, kawaii spinner).",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "author": { "name": "Huiyan Wan" },
   "repository": "https://github.com/wan-huiyan/cutify-this",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "adopt-that-buddy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Little drawn characters for any web page: 40 buddies with 15 moods, clothes and props. Drop one in with a data attribute, let it fill an empty state, guard a form, peek over a card or bring a toast, or save it as a plain SVG for decks, READMEs and tab icons. One file, no dependencies.",
   "author": {
     "name": "Huiyan Wan"

@@ -6,7 +6,7 @@
  *   <div class="card" data-buddy-peek="bunny">           hides behind the card and peeks over its top edge on hover or keyboard focus
  *   <form data-buddy-guard="panda">                      sits on the form: reads along as you type, covers its eyes for passwords,
  *                                                        worries about a field that will not validate
- * API: AdoptThatBuddy.start() (also picks up elements added later) / .destroy() / .toast('Saved', { buddy, mood, wear, ms })
+ * API: AdoptThatBuddy.start() (also picks up elements added later) / .destroy() / .toast('Saved', { buddy, mood, wear, sign, ms })
  *   .picker(element, { name, value, only: 'animal food plant sky thing', key: 'localStorage key' }) a radio group to choose one; fires "change"
  *   .make(name): a loose one, { el, mood(), wear(), walk(), stand(), look(), hop(), poke(), destroy() }
  *   .still(name, { mood, wear, says, edge, size }): one still SVG string     .buddies / .moods / .wear / .hold / .spots: the names
@@ -15,7 +15,8 @@
 (() => {
   'use strict';
   /* ---- buddy core: the drawings, the moods and the way they move. It lives here, in adopt-that-buddy/examples/buddy.js;
-     sparkle-that-page/examples/slider_buddy.js carries a copy. Change it here, then: node scripts/sync_core.mjs ---- */
+     sparkle-that-page/examples/slider_buddy.js carries a copy. Change it here, then: node scripts/sync_core.mjs
+     The swoosh-that-deck repo carries one too, in its kit/buddy.js: once this is on main, run node scripts/sync_core.mjs there as well. ---- */
   const NS = 'http://www.w3.org/2000/svg', INK = '#2b201b', calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HEART = 'M0 4.6C-5.6 1-5-4.4-2-4.4-.8-4.4 0-3.2 0-2.6 0-3.2.8-4.4 2-4.4 5-4.4 5.6 1 0 4.6Z', SPARK = 'M0-5Q.8-.8 5 0 .8.8 0 5-.8.8-5 0-.8-.8 0-5Z';
   const both = d => d + `<g transform="matrix(-1 0 0 1 64 0)">${d}</g>`;          // draw the left half, mirror it
@@ -145,13 +146,15 @@
     daisy: st('M0 5C1-3 1-8 0-13', INK, 4.6) + st('M0 5C1-3 1-8 0-13', '#7cc46b', 1.8) + `<g transform="translate(0-16)">${WEAR.flower.d.replaceAll('#fffaf5', '#f7a8c9')}</g>`,
     wand: limb('M-2 5 5-9', '#b79af0', 2) + `<g transform="translate(8-15) scale(.36) translate(-32-31)">${o('M28.7 9.5Q32 3.5 35.3 9.5L40.3 19.7 51.8 21.5Q58.5 23 54 28L46 36.3 47.8 47.8Q48.5 55 42 52L32 47 22 52Q15.5 55 16.2 47.8L18 36.3 10 28Q5.5 23 12.2 21.5L23.7 19.7Z', '#ffd15c', 6)}</g>`,
     mail: w2('M-7-9H11V4H-7Z', '#fffaf5') + st('M-6-8 2-2 10-8', INK, 1.8) + `<path d="${HEART}" transform="translate(2 -1) scale(.55)" fill="#ee6c8a"/>`,
-    sign: limb('M0 6V-9', '#d9a878', 2) + w2('M-15-27H15Q17-27 17-25V-11Q17-9 15-9H-15Q-17-9-17-11V-25Q-17-27-15-27Z', '#fffaf5')          // data-says puts up to 6 letters on it
+    sign: limb('M0 5 11-8', '#d9a878', 2) + w2('M5.5-22H34.5Q36.5-22 36.5-20V-8Q36.5-6 34.5-6H5.5Q3.5-6 3.5-8V-20Q3.5-22 5.5-22Z', '#fffaf5')          // held out to the side, clear of the widest eyes even when the face turns that way
   };
+  const words = says => { const t = String(says).slice(0, 6), wide = [...t].reduce((n, c) => n + (/[MWmw@%]|[^\x00-\u024f]/.test(c) ? 8.6 : /[A-Z\d&]/.test(c) ? 6.8 : /[iltfjrI1.,!':;| ]/.test(c) ? 3.4 : 5.6), 0);          // about how wide it comes out: long words are squeezed to stay on the board
+    return `<text x="20" y="-10.8" text-anchor="middle" font-family="ui-rounded,Nunito,system-ui,sans-serif" font-weight="800" font-size="9"${wide > 29 ? ' textLength="28" lengthAdjust="spacingAndGlyphs"' : ''} fill="${INK}">${t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</text>`; };
   function wearing(L, list, says) {
-    const [gap, y] = L.eye, put = (x, yy, d, c = '') => `<g transform="translate(${x} ${yy})"><g class="by-wear ${c}">${d}</g></g>`; let front = '', hold = '', back = '', low = 0;
+    const [gap, y] = L.eye, put = (x, yy, d, c = '') => `<g transform="translate(${x} ${yy})"><g class="by-wear ${c}">${d}</g></g>`; let front = '', hold = '', back = '', low = 0, far = 74;
     for (const n of list) {
       if (Object.hasOwn(HOLD, n)) {
-        hold += put(L.arm === 0 ? 50 : 54, 45, HOLD[n] + (n === 'sign' && says ? `<text x="0" y="-14.5" text-anchor="middle" font-family="ui-rounded,Nunito,system-ui,sans-serif" font-weight="800" font-size="9" fill="${INK}">${String(says).slice(0, 6).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</text>` : ''), 'by-hold'); continue; }
+        if (n === 'sign') far = 92; hold += put(L.arm === 0 ? 50 : 54, 45, HOLD[n] + (n === 'sign' && says ? words(says) : ''), 'by-hold'); continue; }
       const W = Object.hasOwn(WEAR, n) && WEAR[n]; if (!W) continue;
       if (W.at === 'head') front += put(32, (L.hat || L.top) + 2, L.hatk ? `<g transform="scale(${L.hatk})">${W.d}</g>` : W.d, 'by-hat');
       if (W.at === 'side') front += put(32 + (L.side || 13), (L.hat || L.top) + 4, `<g transform="rotate(16)">${W.d}</g>`);
@@ -162,7 +165,7 @@
       if (n === 'hearts') front += [-1, 1].map(s => `<path d="${HEART}" transform="translate(${32 + s * gap} ${y}) scale(1.75)" fill="#ee6c8a" fill-opacity=".9" stroke="${INK}" stroke-width="1.2"/>`).join('') + st(`M${32 - gap + 7} ${y - 3}H${32 + gap - 7}`, INK, 2);
       if (W.at === 'ears') { const h = L.half || 22, t = L.hat || L.top; back += st(`M${32 - h} ${y}C${32 - h} ${t - 12} ${32 + h} ${t - 12} ${32 + h} ${y}`, INK, 6.4) + st(`M${32 - h} ${y}C${32 - h} ${t - 12} ${32 + h} ${t - 12} ${32 + h} ${y}`, '#ee6c8a', 2.8); front += [-1, 1].map(s => eo(32 + s * h, y, 4.6, 7.4, '#ee6c8a', 2.4)).join(''); }
     }
-    return { front, hold, back, low };
+    return { front, hold, back, low, far };
   }
   const shades = L => { const [g, y] = L.eye, w = Math.min(7.5, g - .5); return [-1, 1].map(s => o(`M${32 + s * g - w} ${y - 4}H${32 + s * g + w}V${y}Q${32 + s * g + w} ${y + 5.5} ${32 + s * g} ${y + 5.5}T${32 + s * g - w} ${y}Z`, '#3a3040', 2)).join('') + st(`M${32 - g} ${y - 3.6}H${32 + g}`, INK, 2.4) + [-1, 1].map(s => st(`M${32 + s * g - 3} ${y - 1}l2.5-1.5`, '#fff', 1.6)).join(''); };
   const MOODS = ['sleepy', 'happy', 'focus', 'hmm', 'worried', 'sad', 'wow', 'love', 'party', 'whee', 'dizzy', 'wink', 'shy', 'grumpy', 'cool'];
@@ -306,7 +309,7 @@
   }
   // a square that holds the whole drawing: tall ears, hats, props and what floats around the head
   still.box = (L, m, W, fx, edge, feet) => { let [l, t, r, b] = L.box; if (!feet && b <= 63 && m !== 'shy') b = Math.min(b, 60.5); b = Math.max(b, W.low);
-    if (/by-hat/.test(W.front) || (fx && m === 'party')) t = Math.min(t, (L.hat || L.top) - 22); if (/<g/.test(W.front)) t = Math.min(t, L.top - 9); if (W.hold) { r = Math.max(r, 74); t = Math.min(t, -1); } if (W.back) { t = Math.min(t, L.top - 11); l -= 1; r += 1; }
+    if (/by-hat/.test(W.front) || (fx && m === 'party')) t = Math.min(t, (L.hat || L.top) - 22); if (/<g/.test(W.front)) t = Math.min(t, L.top - 9); if (W.hold) { r = Math.max(r, W.far); t = Math.min(t, -1); } if (W.back) { t = Math.min(t, L.top - 11); l -= 1; r += 1; }
     if (fx && !['happy', 'focus', 'whee', 'wink', 'shy', 'cool'].includes(m)) { r = Math.max(r, 67); l = Math.min(l, 0); t = Math.min(t, m === 'dizzy' ? L.top - 17 : -3); } if (fx && m === 'party') { l = Math.min(l, -4); r = Math.max(r, 69); t = Math.min(t, -8); }
     if (edge) { t -= 4; l -= 4; r += 4; b += 4; } const s = Math.max(r - l, b - t); return [(l + r - s) / 2, b - s, s, s].map(n => +n.toFixed(1)); };
   /* ---- end of buddy core ---- */
@@ -330,10 +333,11 @@
 @media (prefers-reduced-motion:reduce){.atb-peek>.buddy,.atb-toast{transition:none}}`;
   let styled = false, watch = null, toasts = null, ac = null, due = 0, picks = 0; const live = new Map(), peeks = new Map(), guards = new Map(), bread = new Set();          // one element can have a buddy, a peek and a guard
   const style = () => { if (!styled) { styled = true; addCSS(SHEET); } }, own = (o, k) => Object.hasOwn(o, k) ? o[k] : null;
+  const room = (b, z) => { b.el.style.marginRight = b.el.querySelector('.by-hold text') ? z * .43 + 'px' : ''; };          // a sign reaches past the buddy: keep the words next to it clear
   function dress(el, o) {          // read the attributes, every time one changes
     const d = el.dataset, s = own(SPOTS, d.spot) || ['happy', ''], size = +d.size || 96;
     if (o.name !== d.buddy) { const old = o.b; o.name = d.buddy; o.b = buddy(d.buddy); old ? (old.el.replaceWith(o.b.el), old.destroy()) : el.prepend(o.b.el); }
-    o.b.mood(d.mood || s[0]).wear(d.wear ?? s[1], d.sign || 'Hi'); o.b.el.style.width = o.b.el.style.height = size + 'px'; el.style.setProperty('--atb-size', size + 'px');
+    o.b.mood(d.mood || s[0]).wear(d.wear ?? s[1], d.sign || 'Hi'); o.b.el.style.width = o.b.el.style.height = size + 'px'; el.style.setProperty('--atb-size', size + 'px'); room(o.b, size);
     if ('walk' in d || (s[2] && d.walk !== 'off')) o.b.walk(1); else o.b.stand();
     if (d.say) { if (!o.say) { o.say = document.createElement('span'); o.say.className = 'atb-say'; el.append(o.say); } if (o.say.textContent !== d.say) o.say.textContent = d.say; } else { o.say?.remove(); o.say = null; }
   }
@@ -346,15 +350,15 @@
   const hold = (el, cls) => { const box = document.createElement('span'); box.className = cls; box.setAttribute('aria-hidden', 'true'); const h = hosts.get(el) || { n: 0, was: el.style.position }; if (!h.n++) hosts.set(el, h); if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; return { box, back: () => { if (!--h.n) { el.style.position = h.was; hosts.delete(el); } } }; };
   function peek(el) {
     const b = buddy(el.dataset.buddyPeek), z = +el.dataset.size || 72, { box, back } = hold(el, 'atb-peek'), on = new AbortController(), up = v => () => { box.classList.toggle('up', v); b.mood(v ? 'happy' : 'sleepy'); };
-    box.append(b.el); b.el.style.width = b.el.style.height = z + 'px'; b.wear(el.dataset.wear || ''); el.prepend(box);
+    box.append(b.el); b.el.style.width = b.el.style.height = z + 'px'; b.wear(el.dataset.wear || '', el.dataset.sign || 'Hi'); el.prepend(box);
     // it stands behind the top edge, so only the part above the card shows: the box ends exactly at the edge
-    const edge = parseFloat(getComputedStyle(el).borderTopWidth) || 0; b.el.style.top = z * .3 + 'px'; Object.assign(box.style, { width: z * 1.3 + 'px', height: z * .92 + 'px', right: '14px', top: -z * .92 - edge + 'px', zIndex: 0 }); b.el.style.left = z * .15 + 'px';          // headroom for ears and hats
+    const edge = parseFloat(getComputedStyle(el).borderTopWidth) || 0; b.el.style.top = z * .3 + 'px'; Object.assign(box.style, { width: z * (b.el.querySelector('.by-hold text') ? 1.6 : 1.3) + 'px', height: z * .92 + 'px', right: '14px', top: -z * .92 - edge + 'px', zIndex: 0 }); b.el.style.left = z * .15 + 'px';          // headroom for ears and hats, and room beside it for a sign
     for (const [t, v] of [['pointerenter', 1], ['focusin', 1], ['pointerleave', 0], ['focusout', 0]]) el.addEventListener(t, up(!!v), { signal: on.signal });
     peeks.set(el, { b, off() { on.abort(); b.destroy(); box.remove(); back(); } });
   }
   function guard(el) {
     const b = buddy(el.dataset.buddyGuard), z = +el.dataset.size || 84, { box, back } = hold(el, 'atb-guard'), on = new AbortController(), ear = (t, f) => el.addEventListener(t, f, { signal: on.signal, capture: true });
-    box.append(b.el); b.el.style.width = b.el.style.height = box.style.width = box.style.height = z + 'px'; b.wear(el.dataset.wear || ''); el.prepend(box);
+    box.append(b.el); b.el.style.width = b.el.style.height = box.style.width = box.style.height = z + 'px'; b.wear(el.dataset.wear || '', el.dataset.sign || 'Hi'); el.prepend(box);
     Object.assign(box.style, { left: `calc(50% - ${z / 2}px)`, top: -z * .955 + 'px' });
     const text = t => t.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),textarea'), secret = t => t.matches?.('input[type=password]');
     const see = t => { if (!text(t)) return; if (secret(t)) return b.mood('shy'); b.mood('focus'); const f = Math.min(1, (t.selectionStart ?? t.value.length) / Math.max(12, t.size || 20)); b.look(f * 2 - 1, .8); };
@@ -371,8 +375,8 @@
       watch.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-buddy', 'data-buddy-peek', 'data-buddy-guard', 'data-mood', 'data-wear', 'data-sign', 'data-say', 'data-size', 'data-walk', 'data-spot'] });
       let q = 0, ev = null; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calm()) return; ev = e; q ||= requestAnimationFrame(() => { q = 0; for (const o of live.values()) if (o.look) { const r = o.b.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; const c = v => Math.max(-1, Math.min(1, v / 220)); o.b.look(c(ev.clientX - r.left - r.width / 2), c(ev.clientY - r.top - r.height / 2)); } }); }, { signal: ac.signal, passive: true }); },
     destroy() { document.removeEventListener('DOMContentLoaded', api.start); cancelAnimationFrame(due); due = 0; ac?.abort(); ac = null; watch?.disconnect(); for (const [, , m] of kinds) { for (const o of m.values()) o.off(); m.clear(); } for (const eat of bread) eat(); toasts?.remove(); toasts = null; },
-    toast(text, { buddy: n = 'star', mood = 'happy', wear = '', ms = 3200 } = {}) { style(); if (!toasts?.isConnected) { toasts = document.createElement('div'); toasts.className = 'atb-toasts'; toasts.setAttribute('role', 'status'); document.body.append(toasts); }
-      const t = document.createElement('div'), f = document.createElement('span'), w = document.createElement('span'), b = buddy(n); f.className = 'atb-face'; b.mood(mood).wear(wear); b.el.style.width = b.el.style.height = '52px'; f.append(b.el); w.textContent = text; t.className = 'atb-toast off'; t.append(f, w); toasts.append(t);
+    toast(text, { buddy: n = 'star', mood = 'happy', wear = '', sign = 'Hi', ms = 3200 } = {}) { style(); if (!toasts?.isConnected) { toasts = document.createElement('div'); toasts.className = 'atb-toasts'; toasts.setAttribute('role', 'status'); document.body.append(toasts); }
+      const t = document.createElement('div'), f = document.createElement('span'), w = document.createElement('span'), b = buddy(n); f.className = 'atb-face'; b.mood(mood).wear(wear, sign); b.el.style.width = b.el.style.height = '52px'; room(b, 52); f.append(b.el); w.textContent = text; t.className = 'atb-toast off'; t.append(f, w); toasts.append(t);
       t.offsetWidth; t.classList.remove('off'); const wait = [setTimeout(() => b.hop(), 160)], eat = () => { wait.forEach(clearTimeout); b.destroy(); t.remove(); bread.delete(eat); }, end = () => { t.classList.add('off'); wait.push(setTimeout(eat, 240)); }; bread.add(eat); if (ms) wait.push(setTimeout(end, ms)); return end; },
     picker(el, { name = '', value = '', only = '', key = '' } = {}) { style(); let was = value; try { was = (key && localStorage.getItem(key)) || value; } catch { /* storage is off */ }
       const set = document.createElement('fieldset'), want = only.split(/[\s,]+/).filter(Boolean); set.className = 'atb-pick'; set.innerHTML = Object.keys(LOOKS).filter(n => !want.length || want.includes(LOOKS[n].kind) || want.includes(n)).map(n => `<label title="${n}"><input type="radio" value="${n}" aria-label="${n}"${n === was ? ' checked' : ''}>${still(n, { size: 56 })}</label>`).join('');
