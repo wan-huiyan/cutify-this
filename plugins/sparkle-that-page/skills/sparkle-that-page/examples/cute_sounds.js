@@ -88,21 +88,26 @@
   }
   function setEnabled(on) { enabled = !!on; store(enabled ? "on" : "off"); if (started) paint(); }
 
-  function eligible(t) { // mirrors click_confetti.js: the data-confetti-on selector, or the default one ("*" is not sound-worthy)
-    var sel = ds.confettiOn && ds.confettiOn !== "*" ? ds.confettiOn : DEFAULT_ON, el = t.closest && t.closest(sel);
+  // hit() and comesAgain() are the same as in click_confetti.js, so a sound plays exactly when a stamp or a burst does
+  function hit(e, sel) { return e.composedPath().find(function (n) { return n.matches && n.matches(sel); }); }
+  function comesAgain(e, el) {
+    var l = hit(e, "label"), c = l && l.control;
+    return !!c && !c.disabled && !e.defaultPrevented && l.contains(c) && el.contains(c) && !hit(e, "a[href],button,input,select,textarea");
+  }
+  function eligible(e) { // mirrors click_confetti.js: the data-confetti-on selector, or the default one ("*" is not sound-worthy)
+    var el = hit(e, ds.confettiOn && ds.confettiOn !== "*" ? ds.confettiOn : DEFAULT_ON);
     return el && el !== document.documentElement ? el : null;
   }
   function later(fn, ms) { var id = setTimeout(function () { timers.splice(timers.indexOf(id), 1); fn(); }, ms); timers.push(id); }
   function onClick(e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    if (t.closest("[data-sound-toggle]")) { setEnabled(!enabled); if (enabled) play("on"); return; }
+    if (hit(e, "[data-sound-toggle]")) { setEnabled(!enabled); if (enabled) play("on"); return; }
     var cc = window.SparkleThatPage && window.SparkleThatPage.clickConfetti;
     if (!enabled || !cc || !cc.active || !cc.active()) return; // sounds follow confetti: not running (even if destroy()ed with its key left behind), no chime
-    if (t.closest("[data-stamp]")) { later(function () { play("chime"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220); return; }
-    var el = eligible(t);
-    if (el && el.hasAttribute("data-celebrate")) { play("tick"); later(function () { play("chime"); }, 90); }
-    else if (el) play("chime");
+    var el = hit(e, "[data-stamp]") || eligible(e);
+    if (!el || comesAgain(e, el)) return;
+    if (el.hasAttribute("data-stamp")) { later(function () { play("chime"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220); return; }
+    if (el.hasAttribute("data-celebrate")) { play("tick"); later(function () { play("chime"); }, 90); }
+    else play("chime");
   }
   function onReady() { build(); paint(); }
 

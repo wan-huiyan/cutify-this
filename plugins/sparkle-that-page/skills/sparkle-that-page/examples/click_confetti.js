@@ -30,7 +30,8 @@
  *   rotated rubber-stamp label that lands on it with a squash, plus a confetti burst from burst(x, y). It works with
  *   or without data-confetti-on, and replaces the normal burst for that click. The label is decorative (aria-hidden)
  *   and removes itself after ~1.6 s; it takes its color from --stp-c1, and it follows its element if the page scrolls
- *   meanwhile. Reduced motion: the label just appears and is removed again after the same ~1.6 s — no slam, no fade,
+ *   meanwhile. If your own handler calls stopPropagation(), the click never gets here: call burst(x, y) yourself.
+ *   Reduced motion: the label just appears and is removed again after the same ~1.6 s — no slam, no fade,
  *   no confetti.
  * Reduced motion: exactly one small drawn shape (the family's) fades in place at the click point (~400 ms, no movement).
  * API: SparkleThatPage.clickConfetti.start() / .destroy() / .burst(x, y [, { family, palette, motion }]) / .active()
@@ -408,17 +409,24 @@
     later(function () { follow(); burst(cx, cy); }, 220); // on the landing
   }
 
-  var before = new WeakMap();  // per click: the stamp button and its middle, read before the page's own handler can hide, move or remove it
+  // Nearest match on the click's own path. The path still holds the button when the page's handler has removed it, or swapped the
+  // icon or label inside it that was clicked ("Copy" becomes "Copied!"); closest() from e.target would miss both.
+  function hit(e, sel) { return e.composedPath().find(function (n) { return n.matches && n.matches(sel); }); }
+  // A click on a <label>'s text comes again as a click on its checkbox: if el holds both, only the second one counts.
+  function comesAgain(e, el) {
+    var l = hit(e, "label"), c = l && l.control;
+    return !!c && !c.disabled && !e.defaultPrevented && l.contains(c) && el.contains(c) && !hit(e, "a[href],button,input,select,textarea");
+  }
+  var before = new WeakMap();  // per click: the middle of what was pressed, read before the page's own handler can hide, move or remove it
   function onPress(e) {
-    var st = e.target.closest && e.target.closest("[data-stamp]"), r = st && st.getBoundingClientRect();
-    if (st) before.set(e, { el: st, x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    var p = hit(e, "[data-stamp]") || e.target, r = p.getBoundingClientRect && p.getBoundingClientRect();
+    if (r) before.set(e, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   }
   function onClick(e) {
-    var st = e.target.closest && e.target.closest("[data-stamp]"), b = before.get(e);
-    if (b && (st === b.el || (!st && b.el.hasAttribute("data-stamp")))) { stamp(b.el, b.x, b.y); return; }
-    if (st) { stamp(st); return; }
-    var on = ds.confettiOn || DEFAULT_ON;
-    if (on !== "*") { var t = e.target.closest && e.target.closest(on); if (!t || t === document.documentElement) return; } // <html data-confetti> is the variant, not a target
+    var st = hit(e, "[data-stamp]"), b = before.get(e) || { x: e.clientX, y: e.clientY };
+    if (st) { if (!comesAgain(e, st)) stamp(st, b.x, b.y); return; }
+    var on = ds.confettiOn || DEFAULT_ON, t = on === "*" ? root : hit(e, on);
+    if (!t || (on !== "*" && t === root) || comesAgain(e, t)) return; // <html data-confetti> is the variant, not a target
     burst(e.clientX, e.clientY);
   }
   function onEnd(e) { if (e.target === root || e.target === document.body) repaint(); }  // a background transition

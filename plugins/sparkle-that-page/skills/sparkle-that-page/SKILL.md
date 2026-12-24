@@ -276,6 +276,8 @@ palettes, how to add a family). **Gallery:** `examples/confetti.html` (click any
   scrolls meanwhile, and removes itself after ~1.6 s.
   Reduced motion: the label simply appears and goes away — no slam, no confetti. Good for
   "Mark done", "Paid!", "Saved" buttons. `<button data-stamp="Paid!">Pay invoice</button>`
+  If the page's own click handler calls `stopPropagation()`, neither the stamp nor the burst sees the click: call
+  `SparkleThatPage.clickConfetti.burst(x, y)` from that handler instead.
 
 ### 6 · Ambient floaters — `ambient_floaters.js`
 
