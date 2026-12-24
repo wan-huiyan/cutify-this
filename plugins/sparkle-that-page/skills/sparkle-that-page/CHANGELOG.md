@@ -5,7 +5,8 @@ Newest first. The skill itself is in `SKILL.md`.
 - **v1.9.3** (2026-12-24) — Click cases that 1.9.2 got wrong, each with a browser check. Confetti fires when the page swaps the
   label inside the button on the click ("Copy" becomes "Copied!"). A button that gets `data-stamp` and is hidden by the same click is
   stamped where it was. A `<label>` with a checkbox gets one stamp and one chime, not two, and with a selector such as
-  `data-confetti-on=".done"` its text no longer fires when it is unticked.
+  `data-confetti-on=".done"` its text no longer fires when it is unticked, if the page sets the class in a click handler (a `change`
+  handler runs too late for the click to see it).
 - **v1.9.2** (2026-12-24) — 1.9.1 broke two things, fixed here. A stamp again follows a button that the page moves on the same click.
   Confetti again fires after the page's own click handler, so `data-confetti-on=".done"` bursts when a click marks something done
   (1.9.1 burst when it was unmarked). A hidden or removed button still gets its stamp where it was. New browser checks for each case.

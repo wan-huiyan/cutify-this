@@ -89,11 +89,11 @@
   function setEnabled(on) { enabled = !!on; store(enabled ? "on" : "off"); if (started) paint(); }
 
   // Nearest match once the page's own handlers have run. If what was clicked is gone (the page removed the button, or swapped the icon
-  // or label inside it: "Copy" becomes "Copied!"), look along the path the click took instead.
+  // or label inside it: "Copy" becomes "Copied!"), look along the path the click took: for that button, not for a list around it.
   function hit(e, sel) {
-    var t = e.target;
+    var t = e.target, is = Element.prototype.matches;
     if (t.isConnected && t.closest) return t.closest(sel);
-    return e.composedPath().find(function (n) { return n.nodeType === 1 && Element.prototype.matches.call(n, sel); });
+    return e.composedPath().find(function (n) { return n.nodeType === 1 && is.call(n, sel) && (!n.isConnected || is.call(n, "button,a,label,summary,[role=button]")); });
   }
   function eligible(e) { // mirrors click_confetti.js: the data-confetti-on selector, or the default one ("*" is not sound-worthy)
     var el = hit(e, ds.confettiOn && ds.confettiOn !== "*" ? ds.confettiOn : DEFAULT_ON);
@@ -117,7 +117,7 @@
     var l = hit(e, "label"), box = l && l.control;
     if (!box || box.contains(e.target) || !el.contains(box)) { go(); return; }
     var h = held = { box: box };
-    later(function () { if (!h.off) go(); }, 0);
+    later(function () { if (held === h) held = null; if (!h.off) go(); }, 0);
   }
   function onReady() { build(); paint(); }
 
