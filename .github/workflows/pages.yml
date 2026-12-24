@@ -35,6 +35,7 @@ jobs:
           # URL, so site/ and plugins/ MUST stay siblings — mirror the repo layout, don't flatten.
           cp site/*.html site/*.js "_site/site/"
           cp -R site/slides "_site/site/slides"
+          mkdir -p _site/docs/readme && cp -R docs/readme/scenes _site/docs/readme/scenes   # the two small pages behind the README clips
           # Canonical effect modules + stylesheet + the raw demo, referenced in place
           # (single source of truth — no duplication).
           cp "$ex"/*.js "$ex"/*.css "$ex"/*.html "_site/$ex/"
