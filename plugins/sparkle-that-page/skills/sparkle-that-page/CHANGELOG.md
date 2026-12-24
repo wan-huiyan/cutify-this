@@ -2,6 +2,9 @@
 
 Newest first. The skill itself is in `SKILL.md`.
 
+- **v1.9.2** (2026-12-24) — 1.9.1 broke two things, fixed here. A stamp again follows a button that the page moves on the same click.
+  Confetti again fires after the page's own click handler, so `data-confetti-on=".done"` bursts when a click marks something done
+  (1.9.1 burst when it was unmarked). A hidden or removed button still gets its stamp where it was. New browser checks for each case.
 - **v1.9.1** (2026-12-24) — A stamp (`data-stamp`) stays where its button was when the page hides or removes the button on the
   same click. It used to land in the top-left corner. Found on TodoMVC's "Clear completed" button.
 - **v1.9.0** (2026-12-24) — `examples/demo.html` is retired. Everything it did is on the

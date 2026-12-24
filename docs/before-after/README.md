@@ -15,12 +15,16 @@ none; the icon in the right-hand tab is the app's real [`favicon.svg`](favicon.s
 - `click_confetti.js` from `sparkle-that-page`, unchanged, limited to a box that has just been ticked
   (`data-confetti-on=".todo-list .toggle:checked"`).
 
+The red lines and the cross around a ticked row are the app's own focus and hover styles. They show only on the right because
+one mouse clicks the left copy first and then the right one.
+
 ## Where following the skill went wrong
 
 `sparkle-that-page` suggests `data-stamp` for "done" buttons, so `data-stamp="Done!"` was first put on **Clear completed**.
 The stamp landed half off the top-left corner of the window. The app hides that button in its own click handler, and the
 effect reads the button's position after that, when a hidden element reports `0, 0`. The stamp was taken out of this recording.
-Version 1.9.1 of `sparkle-that-page` reads the position first, so the stamp now stays where the button was.
+Since version 1.9.2 `sparkle-that-page` reads the position first, so the stamp stays where the button was, and follows it if
+it moves.
 
 ## Record it again
 

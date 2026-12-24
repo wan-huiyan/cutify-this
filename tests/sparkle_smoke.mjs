@@ -38,6 +38,9 @@ const wholePage = (htmlAttr, head, body) => `<!doctype html><html${htmlAttr}><he
 const SCRIPTS = ['fairy_cursor', 'sparkle_trail', 'scroll_indicator', 'tab_title_peekaboo', 'click_confetti', 'ambient_floaters', 'cute_sounds', 'secret_word', 'sky_switch'];
 // an app that hides its button in its own click handler ("Clear completed"), which runs before the effect's
 fs.writeFileSync(path.join(TMP, 'stamp-gone.html'), page_('', `<button id="s1" data-stamp style="margin:160px;padding:20px">clear</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.style.display = 'none'; })</script>`));
+for (const [name, act] of [['removed', 's1.remove()'], ['moved', "s1.insertAdjacentHTML('beforebegin', '<div style=\"height:240px\"></div>')"]])
+  fs.writeFileSync(path.join(TMP, `stamp-${name}.html`), page_('', `<button id="s1" data-stamp style="margin:100px 160px;padding:20px">clear</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { ${act}; })</script>`));
+fs.writeFileSync(path.join(TMP, 'state.html'), page_(' data-confetti-on=".done"', `<button id="s1" style="margin:160px;padding:20px">done</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.classList.toggle('done'); })</script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-star.html'), page_(' data-confetti-on="*"', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:100vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-tall.html'), page_('', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:300vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'calm.html'), page_('', `<div style="height:200vh">x</div>${['sparkle_trail', 'ambient_floaters', 'scroll_indicator'].map(f => `<script src="${EX}/${f}.js"></script>`).join('')}`));
@@ -203,14 +206,35 @@ try {
   report((await stampsNow()).length === 0, 'sparkle stamp: labels remove themselves');
   await ctx.close();
 
-  // 8b. the stamp lands where the button was, even when the page hides it on the same click
+  // 8b. the page hides, removes or moves the button on the same click: the stamp and its confetti land where the button was,
+  // or, if it moved, where it is now
+  for (const [file, says] of [['gone', 'hidden'], ['removed', 'removed'], ['moved', 'moved']]) {
+    ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
+    page = await ctx.newPage();
+    await page.goto(`${ORIGIN}/__tmp__/stamp-${file}.html`);
+    await page.evaluate(() => { window.lands = null;
+      const seen = () => { const c = document.querySelector('canvas.stp-confetti'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, k = c.width / innerWidth; let n = 0, x = 0, y = 0;
+        for (let i = 3; i < d.length; i += 4) if (d[i]) { const q = (i - 3) / 4; n++; x += q % c.width; y += q / c.width | 0; }
+        if (n) window.lands = [x / n / k, y / n / k]; else requestAnimationFrame(seen); };
+      seen(); });
+    const was = await page.locator('#s1').boundingBox();
+    await page.click('#s1');
+    await page.waitForFunction(() => window.lands);
+    const where = file === 'moved' ? await page.locator('#s1').boundingBox() : was;
+    const got = await page.evaluate(() => { const r = document.querySelector('.stp-stamp').getBoundingClientRect(); return { stamp: [r.x + r.width / 2, r.y + r.height / 2], confetti: window.lands }; });
+    const off = p => Math.hypot(p[0] - where.x - where.width / 2, p[1] - where.y - where.height / 2);
+    report((file !== 'moved' || where.y - was.y > 200) && off(got.stamp) < 20 && off(got.confetti) < 90, `sparkle stamp: a button ${says} by its own click gets the stamp and the confetti in the right place`, `${Math.round(off(got.stamp))} and ${Math.round(off(got.confetti))} px off`);
+    await ctx.close();
+  }
+
+  // 8c. a selector for a state that the page sets on the click fires on the click that sets it, not on the one that clears it
   ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
   page = await ctx.newPage();
-  await page.goto(`${ORIGIN}/__tmp__/stamp-gone.html`);
-  const was = await page.locator('#s1').boundingBox();
-  await page.click('#s1'); await sleep(450);
-  const at = await page.evaluate(() => { const r = document.querySelector('.stp-stamp').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
-  report(Math.hypot(at[0] - was.x - was.width / 2, at[1] - was.y - was.height / 2) < 20, 'sparkle stamp: a button hidden by its own click still gets the stamp where it was', `${at.map(Math.round)}`);
+  await page.goto(`${ORIGIN}/__tmp__/state.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
+  const burstOn = async () => { await page.click('#s1'); await sleep(80); const n = await pixels(page); await page.evaluate(() => { window.SparkleThatPage.clickConfetti.destroy(); window.SparkleThatPage.clickConfetti.start(); }); return n; };
+  const marked = await burstOn(), cleared = await burstOn();
+  report(marked > 0 && cleared === 0, 'sparkle confetti: data-confetti-on=".done" fires when the click marks it done, not when it clears it', `${marked} then ${cleared} pixels`);
   await ctx.close();
 
   // 9. data-stamp under reduced motion: the label appears (no slam), no confetti

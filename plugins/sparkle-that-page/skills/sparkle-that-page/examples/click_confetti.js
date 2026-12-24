@@ -380,9 +380,8 @@
   // re-centred on its element on every scroll (capture: also scrolling inside a nested container), so it never drifts.
   function later(fn, ms) { var id = setTimeout(function () { timers.splice(timers.indexOf(id), 1); fn(); }, ms); timers.push(id); }
   var T = "translate(-50%,-50%) ";
-  function stamp(target) {
-    var cx, cy;
-    function centre() { var r = target.getBoundingClientRect(); if (!r.width && !r.height) return; /* hidden or removed: stay where it was */ cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+  function stamp(target, cx, cy) {  // cx, cy: where it was before the page handled the click
+    function centre() { var r = target.getBoundingClientRect(); if (!r.width && !r.height) return; /* hidden or removed: keep the last place */ cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
     centre();
     var s = document.createElement("span");
     s.className = "stp-stamp";
@@ -395,6 +394,7 @@
     addEventListener("scroll", follow, { passive: true, capture: true });
     document.body.appendChild(s); stamps.push({ el: s, off: function () { removeEventListener("scroll", follow, true); } });
     function gone() { s.remove(); removeEventListener("scroll", follow, true); for (var i = 0; i < stamps.length; i++) if (stamps[i].el === s) { stamps.splice(i, 1); break; } }
+    later(follow, 40);  // a page may move the button just after the click
     if (reduced()) { later(gone, 1600); return; } // no slam, no confetti
     var R = " rotate(-8deg)";
     s.animate([
@@ -405,11 +405,17 @@
       { transform: T + "scale(1)" + R, opacity: 1, offset: .78 },                                                           // holds
       { transform: T + "scale(1.05)" + R, opacity: 0, offset: 1 }
     ], { duration: 1600, fill: "both" }).onfinish = gone;
-    later(function () { centre(); burst(cx, cy); }, 220); // on the landing
+    later(function () { follow(); burst(cx, cy); }, 220); // on the landing
   }
 
+  var before = null;  // the stamp button and its middle, read before the page's own handler can hide, move or remove it
+  function onPress(e) {
+    var st = e.target.closest && e.target.closest("[data-stamp]"), r = st && st.getBoundingClientRect();
+    before = st ? { el: st, x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+  }
   function onClick(e) {
-    var st = e.target.closest && e.target.closest("[data-stamp]");
+    var st = e.target.closest && e.target.closest("[data-stamp]"), b = before; before = null;
+    if (b && (!st || st === b.el)) { stamp(b.el, b.x, b.y); return; }
     if (st) { stamp(st); return; }
     var on = ds.confettiOn || DEFAULT_ON;
     if (on !== "*") { var t = e.target.closest && e.target.closest(on); if (!t || t === document.documentElement) return; } // <html data-confetti> is the variant, not a target
@@ -425,7 +431,8 @@
     cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483602";
     size(); addEventListener("resize", size, { passive: true });
     document.body.appendChild(cv);
-    addEventListener("click", onClick, { passive: true, capture: true });  // before the page's own handler can hide the button
+    addEventListener("click", onPress, { passive: true, capture: true });  // first: remembers the place, changes nothing
+    addEventListener("click", onClick, { passive: true });                 // last: after the page's own handlers
     repaint();
     mo = new MutationObserver(repaint);  // never starts the frame loop: it only updates the light/dark flag
     mo.observe(root, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
@@ -437,7 +444,7 @@
   function destroy() {
     document.removeEventListener("DOMContentLoaded", start);
     if (!cv) return;
-    removeEventListener("click", onClick, true); removeEventListener("resize", size);
+    removeEventListener("click", onPress, true); removeEventListener("click", onClick); removeEventListener("resize", size);
     mo.disconnect(); mo = null; removeEventListener("load", repaint); root.removeEventListener("transitionend", onEnd);
     if (mq.removeEventListener) mq.removeEventListener("change", repaint); else mq.removeListener(repaint);
     mq = null;
