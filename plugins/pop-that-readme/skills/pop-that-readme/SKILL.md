@@ -40,10 +40,12 @@ can come further down.
 | The project's value is… | Open with | Worked example |
 |---|---|---|
 | **how it looks** (a page, a deck, a theme, a game) | a **GIF of it moving**, linked to the live thing. Several styles: a gallery, one tile each | [cutify-this](https://github.com/wan-huiyan/cutify-this) |
-| **what it does for you** (it reads your notes and writes a debrief; it checks something) | a **small film**: what goes in, what happens, what you get. 3 to 7 captioned steps, 30 to 40 seconds | [rewind-that-call](https://github.com/wan-huiyan/rewind-that-call), a scrapbook whose pages turn |
+| **what it does for you** (it reads your notes and writes a debrief; it turns one thing into another) | a **small film**: what goes in, what happens, what you get. 3 to 7 captioned steps, 30 to 40 seconds | [rewind-that-call](https://github.com/wan-huiyan/rewind-that-call), a scrapbook whose pages turn |
 | **that it works better** (a clearer diagram, a caught mistake, a faster result) | **before and after**, side by side, both real, with the command that shows the difference | [wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram), the dull diagram beside the loop it became |
 
-The test: cover the words. If the picture alone does not say what the project is for, it is the wrong opening. A GIF of
+| **what it prints** (a command line tool, a checker) | **before and after**, with its real output as text the reader can copy, or a picture drawn from that output. `record_gif.py` films web pages, not terminals | the favicon check at the top of [cutify-this](https://github.com/wan-huiyan/cutify-this) |
+
+The test: cover the text around it. If the opening alone does not say what the project is for, it is the wrong one. A GIF of
 a tool's *output* fails this for a tool whose point is the *process*; that is when to make the film.
 How to make one, three ways: [`references/small-films.md`](references/small-films.md).
 
@@ -133,7 +135,7 @@ tiles keep their shape as the column narrows, and keep it to three tiles a row.
 Chromium, plays a key/click script at real speed, and encodes a looping GIF:
 
 ```bash
-uv run --with playwright python examples/record_gif.py deck.html docs/readme/garden.gif \
+uv run --with playwright python SKILL_FOLDER/examples/record_gif.py deck.html docs/readme/garden.gif \
   --size 1280x720 --width 720 --lead 2 --keys "ArrowRight*14:1.9" --tail 1.5 --poster docs/readme/garden.png
 # first run only: uv run --with playwright playwright install chromium   (ffmpeg must be on PATH)
 ```
@@ -205,10 +207,12 @@ tile linking to the working deck on GitHub Pages.
 
 `examples/check_readme.py` catches what a quick look misses. Each rule is there because a real README broke it.
 
+Run it from your own repo; `SKILL_FOLDER` is the folder this file is in.
+
 ```bash
-python examples/check_readme.py README.md        # before the push: empty or huge pictures, dead #links, no alt text,
+python SKILL_FOLDER/examples/check_readme.py README.md   # before the push: empty or huge pictures, dead #links, no alt text,
                                                  # blank first frames, repeats, code cut off at the side, table order
-uv run --with playwright python examples/check_readme.py \
+uv run --with playwright python SKILL_FOLDER/examples/check_readme.py \
   --live https://github.com/OWNER/REPO/tree/BRANCH --shots shots/    # after it: what GitHub really shows
 ```
 
@@ -261,8 +265,8 @@ set.
 ## Baked-in hero recipe
 
 The **fallback** for projects with nothing visual to show (a library, a parser, a
-CLI with no interesting output): two zero-dependency heroes you can drop in. Anything
-that moves gets a GIF hero instead (**Show it moving** above). (For richer banners — animated pixel
+CLI with no interesting output): two zero-dependency heroes you can drop in. If there is
+something to show, pick an opening from the table at the top instead. (For richer banners — animated pixel
 scenes — hand off to the `pixel-art` and `css-animated-svg-scenes` skills; see
 `examples/hero_examples.md` for both heroes in full.)
 
@@ -395,7 +399,7 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 - [ ] Value prop is **one bold sentence**, concrete, names the audience.
 - [ ] Every feature-table claim has a number or a specific (no "fast / powerful / easy").
 - [ ] Install command is copy-paste correct and appears above the fold-ish.
-- [ ] Every GIF links to something live (GitHub Pages or a demo URL you opened), is at or
+- [ ] Every GIF of something live links to it (GitHub Pages or a demo URL you opened). Every GIF is at or
       under 4 MB, the page's GIFs total under about 10 MB, and six sampled frames were
       looked at (none blank, no text cut off).
 - [ ] With several styles, the GIF gallery sits right under the title and tagline, with no static hero image above it.

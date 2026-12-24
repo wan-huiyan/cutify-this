@@ -91,11 +91,14 @@ BLANK = 0.985   # a first frame with this share of one colour shows the reader n
 def parse_keys(spec: str) -> list[tuple[str, str, float]]:
     """'ArrowRight*3:2,click=#a:1,wait:2' -> [('key','ArrowRight',2.0), ...]"""
     steps: list[tuple[str, str, float]] = []
-    for part in [p.strip() for p in spec.split(",") if p.strip()]:
-        action, _, secs = part.rpartition(":")
-        if not action:
-            action, secs = part, "2"
-        wait = float(secs)
+    rest = spec.strip()
+    while rest:
+        # a click=, type= ... step runs up to its own ":SECONDS", so its text or selector may hold commas and colons
+        m = re.match(r"((?:%s)=(?:(?!,\s*(?:(?:%s)=|wait\b)).)+?):(\d+(?:\.\d+)?)\s*(?:,|$)" % (("|".join(TARGETED),) * 2), rest)
+        m = m or re.match(r"([^,]+?)(?::(\d+(?:\.\d+)?))?\s*(?:,|$)", rest)
+        if not m:
+            sys.exit(f"cannot read the key script at {rest!r}")
+        action, wait, rest = m.group(1).strip(), float(m.group(2) or 2), rest[m.end():].strip()
         times = 1
         kind, eq, arg = action.partition("=")
         if "*" in action and not (eq and kind in TARGETED):
@@ -246,6 +249,9 @@ def self_test() -> int:
     expect(parse_keys("scroll=#b:1.2,drag=#t>>-40x0:1.5,type=a*b:2") ==
            [("scroll", "#b", 1.2), ("drag", "#t>>-40x0", 1.5), ("type", "a*b", 2.0)],
            "parse_keys does not read scroll=, drag= and type=")
+    expect(parse_keys("type=hello, world:2,click=#a, #b:1,click=li:nth-child(2):1.5,click=.c,wait:1,Enter") ==
+           [("type", "hello, world", 2.0), ("click", "#a, #b", 1.0), ("click", "li:nth-child(2)", 1.5), ("click", ".c", 2.0), ("wait", "", 1.0), ("key", "Enter", 2.0)],
+           "parse_keys cuts text or selectors at a comma or colon")
     try:
         parse_keys("drag=#t:1")
         expect(False, "drag= without a distance is accepted")

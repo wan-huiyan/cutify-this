@@ -3,12 +3,13 @@
 
     uv run --with fonttools --with brotli python docs/readme/scenes/pop_film.py
 
-Copy this file to make your own: change SHOTS, the captions and the drawings. Every time below is in seconds of one loop, and
+Copy this file and the fonts/ folder beside it to make your own: set OUT, then change CAPTIONS and the drawings. Every time below is in seconds of one loop, and
 at() turns seconds into keyframes, so moving a shot is one number. It refuses to write a film whose captions leave too fast
 to read. The characters come from adopt-that-buddy; the font is Outfit (OFL), cut down to the letters used."""
 import base64, html, io, pathlib, re, subprocess, sys
 from fontTools import subset, ttLib
-ROOT = pathlib.Path(__file__).resolve().parents[3]
+ROOT = pathlib.Path(__file__).resolve().parents[min(3, len(pathlib.Path(__file__).resolve().parents) - 1)]
+OUT = ROOT / 'docs/readme/pop-film.svg'
 BUDDY = ROOT / 'plugins/adopt-that-buddy/skills/adopt-that-buddy/scripts/still.mjs'
 FONTS = pathlib.Path(__file__).with_name('fonts')
 T, STILL = 40.0, 38.0                       # length of the loop; the second shown to people who asked for less motion
@@ -37,6 +38,7 @@ def text(x, y, s, size=24, weight=400, fill=INK, anchor='start'):
     words.append(s); return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{html.escape(s)}</text>'
 def box(x, y, w, h, fill=PAGE, r=14, stroke=INK, sw=3): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
 def buddy(name, mood, size, extra=()):
+    if not BUDDY.is_file(): sys.exit(f'no such file: {BUDDY}\nPoint BUDDY at adopt-that-buddy\'s scripts/still.mjs, or return your own drawing from buddy().')
     s = subprocess.run(['node', str(BUDDY), name, '--mood', mood, *extra], capture_output=True, text=True, check=True).stdout.strip()
     return re.sub(r'<svg [^>]*viewBox="([^"]+)"[^>]*>', lambda m: f'<svg viewBox="{m.group(1)}" x="{-size / 2}" y="{-size}" width="{size}" height="{size}" overflow="visible">', s, count=1)
 def bars(rows, x, y, gap, fill=GREY): return ''.join(f'<rect x="{x}" y="{y + i * gap}" width="{w}" height="9" rx="4.5" fill="{fill}"/>' for i, w in enumerate(rows))
@@ -108,10 +110,10 @@ alt = 'A small film. A cat visits the README of crumbly, a made-up app: a wall o
 
 
 def font(weight, letters):
-    f = ttLib.TTFont(FONTS / f'Outfit-{weight}.ttf'); s = subset.Subsetter(subset.Options(layout_features=['kern'], flavor='woff2')); s.populate(text=letters); s.subset(f)
+    f = ttLib.TTFont(FONTS / f'Outfit-{weight}.ttf', recalcTimestamp=False); s = subset.Subsetter(subset.Options(layout_features=['kern'], flavor='woff2')); s.populate(text=letters); s.subset(f)
     f.flavor = 'woff2'; b = io.BytesIO(); f.save(b); return base64.b64encode(b.getvalue()).decode()
 letters = ''.join(sorted(set(''.join(words))))
 faces = ''.join(f"@font-face{{font-family:Outfit;font-weight:{w};src:url(data:font/woff2;base64,{font(n, letters)}) format('woff2')}}" for w, n in ((400, 'Regular'), (700, 'Bold')))
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="{html.escape(alt)}"><title>What pop-that-readme does</title><style>{faces}text{{font-family:Outfit,system-ui,sans-serif}}'
        + ''.join(css) + f'@media (prefers-reduced-motion:reduce){{*{{animation-delay:-{STILL}s!important;animation-play-state:paused!important}}}}</style><clipPath id="edge"><rect width="960" height="540" rx="22"/></clipPath><g clip-path="url(#edge)">{body}</g></svg>')
-out = ROOT / 'docs/readme/pop-film.svg'; out.write_text(svg, encoding='utf-8'); print(f'{out.name}: {len(svg) // 1000} KB, {T:.0f} s, {len(css)} moves'); print(alt)
+OUT.write_text(svg, encoding='utf-8'); print(f'{OUT.name}: {len(svg) // 1000} KB, {T:.0f} s, {len(css)} moves'); print(alt)

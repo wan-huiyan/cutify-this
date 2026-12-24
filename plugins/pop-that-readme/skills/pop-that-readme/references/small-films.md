@@ -22,14 +22,22 @@ Start with A. It is the lightest, it stays sharp, and it needs nothing installed
 **A. Animated SVG.** CSS keyframes inside an SVG play in a README `<img>` with no script. Copy
 [`pop_film.py`](https://github.com/wan-huiyan/cutify-this/blob/main/docs/readme/scenes/pop_film.py), the script behind this
 skill's own film: every time is in seconds, one helper turns them into keyframes, and it refuses to write a film with a
-caption that leaves too fast. Its cat comes from adopt-that-buddy; put your own drawings in its place. Inside an `<img>`, outside fonts and scripts never load, so it embeds only the letters used.
-
-**B. A wiggle loop.** [wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram) is a separate skill. Ask it
-to "animate this diagram": its default is one live HTML loop with a caption per step. Publish the page, then film it from
-the skill's folder (this gave a 440 KB GIF from a 35-second loop):
+caption that leaves too fast. To make your own, copy the script with the `fonts/` folder beside it, set `OUT` at the top, and
+replace the drawings (its cat comes from adopt-that-buddy; `BUDDY` points at that skill's `scripts/still.mjs`). Then:
 
 ```bash
-uv run --with playwright python scripts/style-c/gif.py loop.html --out docs/readme/loop.gif --width 640 --fps 5
+uv run --with fonttools --with brotli python pop_film.py
+```
+
+Inside an `<img>`, outside fonts and scripts never load, so it embeds only the letters used.
+
+**B. A wiggle loop.** [wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram) is a separate skill. Ask it
+to "animate this diagram": its default is one live HTML loop with a caption per step. Publish the page, then film it, from your own
+repo (this gave a 440 KB GIF from a 35-second loop; `WIGGLE` is that skill's folder):
+
+```bash
+uv run --with playwright python WIGGLE/scripts/style-c/gif.py loop.html \
+  --out docs/readme/loop.gif --width 640 --fps 5
 ```
 
 **C. A long film.** Ask wiggle for "an explainer film"; it renders a silent MP4. Then make the GIF:
@@ -53,10 +61,11 @@ keep. A first draft that showed the tool fixing a misheard number was true but t
 wrong story; the tool's point was the retro around it. Ask the owner "what is this for, in
 one sentence?" and check every beat serves that sentence.
 
-**2. Real examples, anonymised.** Generic placeholders ("Insight 1") sell nothing. Take
-the examples from a real run of the tool, then paraphrase them so no client, person, figure
-or date survives, and put a small label in the frame: "Based on a real call, details
-changed." Then list every visible string in the finished file and scan it for names.
+**2. Real in shape, invented in content.** "Insight 1" sells nothing, so start from a real run of the tool: what kind of
+thing went in, what kind of thing came out, where the surprise was. Then invent everything a reader sees: names, quotes,
+numbers, setting. If the real run was private (a client, a colleague), swapping the names is not enough. Have someone who
+did not write the film compare it with the source beat by beat, as SKILL.md asks for demos, and start over if the story can
+be recognised. Say in the frame that it is made up. Last, list every visible string in the finished file and scan it for names.
 
 **3. Draw it in the project's own current style.** If the tool produces decks in a
 scrapbook look, the intro is a scrapbook. A style picked for its own sake (a cassette tape,
@@ -81,7 +90,7 @@ Let the caption name what the picture is already doing.
   `@media (prefers-reduced-motion:reduce){*{animation-delay:-35s!important;animation-play-state:paused!important}}`.
 - **Pictures are drawn** (see SKILL.md): no emoji anywhere in the SVG.
 - **The first frame says something.** It is what people see while it loads, and wherever motion is off.
-- **Say what is made up**, inside the frame: "crumbly is made up", "Based on a real call, details changed."
+- **Say what is made up**, inside the frame: "crumbly is made up".
 
 **7. Look at it the way visitors will.** Take 16 frames spread over the loop, plus one on each side of every cut, and look
 at them on one sheet: nothing cut off, no empty beat between shots, no title drawn twice while two versions swap. Then look
