@@ -6,7 +6,7 @@
 <title>Every scroll companion — sparkle-that-page</title>
 <meta name="description" content="Every scroll companion in sparkle-that-page: seven pixel climbers, a boba cup that empties, a bookworm, a snail, a spider, a train, a pufferfish, a sprout, a rocket, a caterpillar, a moon and a balloon, each in four states, on light and dark pages. Click one and scroll to watch it travel.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2140' d='M3 2h2v1H3zM11 2h2v1h-2zM2 3h1v2H2zM13 3h1v2h-1zM2 5h12v9H2z'/%3E%3Cpath fill='%23fff' d='M3 3h2v2H3zM11 3h2v2h-2zM3 5h10v8H3z'/%3E%3Cpath fill='%231f2937' d='M5 8h1v2H5zM10 8h1v2h-1zM7 11h2v1H7z'/%3E%3Cpath fill='%23f472b6' d='M4 11h1v1H4zM11 11h1v1h-1z'/%3E%3C/svg%3E">
-<!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html -->
+<!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as sky_switch.js -->
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
 <style>
   :root, [data-theme="light"] {
@@ -108,7 +108,7 @@
 </header>
 
 <main>
-  <a class="back" href="./demo.html">← back to the live demo</a>
+  <a class="back" href="https://wan-huiyan.github.io/cutify-this/site/#scroll">← every effect, live</a>
   <h1>Every scroll companion</h1>
   <p class="sub">Eighteen little companions that show how far down the page you are, plus the two classics. Click a card and that one joins this page: scroll slowly to see it move, flick fast to see it hold on, and reach the bottom to see it cheer.</p>
   <p class="sub">Each card shows the four states the companion goes through, drawn by the same <code>SparkleThatPage.scrollIndicator.svg()</code> the live one uses, then the same four at their real size on a white page and on a dark one.</p>

@@ -3,7 +3,7 @@
 // hover or keyboard focus makes that wand the real <html> cursor, the page's dark toggle redraws the cards and the cursor,
 // the copy-paste attributes are right and copyable, it works from file:// and http, has no console errors, no horizontal
 // scroll at 375 px, a visible keyboard focus ring, no motion under prefers-reduced-motion, no off-site requests,
-// the no-mouse hint on a touch device, the dark toggle remembered across a reload, and demo.html links to it.
+// the no-mouse hint on a touch device, the dark toggle remembered across a reload, and the link back to the live page.
 // Run: node tests/sparkle_wands_gallery_smoke.mjs   (GALLERY_DIR=/path/to/copy points it at another copy of the examples
 // folder, to prove a check can fail)
 // Prints one "PASS name" / "FAIL name" line per assertion. Exit 0 = all pass, 1 = a FAIL, 2 = Playwright or Chrome missing.
@@ -275,16 +275,13 @@ await check('the dark toggle is remembered: a choice made on a light system surv
   return [out.every(o => o.start === o.sys && o.stored === o.pick && o.after[0] === o.pick && o.after[1] === String(o.pick === 'dark')), JSON.stringify(out)];
 });
 
-await check('demo.html has a "See every wand" link that reaches wands.html', async () => {
-  const { ctx, page: d } = await open({ viewport: { width: 1280, height: 900 } }, ORIGIN + '/demo.html', 'demo');
-  await d.waitForSelector('#controls .ctl', { timeout: 3000 }).catch(() => {});
-  const links = await d.$$eval('a[href]', ns => ns.filter(n => /wands\.html$/.test(n.getAttribute('href'))).map(n => ({ href: n.href, text: n.textContent.trim(), near: !!n.closest('#panel') })));
-  const status = links.length ? (await d.request.get(links[0].href)).status() : 0;
-  await ctx.close();
-  return [links.length === 1 && /see every wand/i.test(links[0].text) && links[0].near && status === 200, JSON.stringify(links) + ' status ' + status];
+await check('links back to the live page that shows everything', async () => {
+  const { ctx, page: d } = await open({ viewport: { width: 1280, height: 900 } });
+  const links = await d.$$eval('a.back', ns => ns.map(n => n.href)); await ctx.close();
+  return [links.includes('https://wan-huiyan.github.io/cutify-this/site/#wands'), links.join()];
 });
 
-await check('no console errors, page errors, failed or 4xx requests on ANY page the test opened (1280, 375, file://, reduced motion, demo.html)', () => [!problems.length, problems.slice(0, 3).join(' | ')]);
+await check('no console errors, page errors, failed or 4xx requests on ANY page the test opened (1280, 375, file://, reduced motion)', () => [!problems.length, problems.slice(0, 3).join(' | ')]);
 
 await browser.close(); server.close();
 process.exit(failed ? 1 : 0);

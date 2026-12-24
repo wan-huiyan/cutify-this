@@ -6,7 +6,7 @@
 <title>cutify-this: every cute thing on one page</title>
 <meta name="description" content="Every drawing in cutify-this on one page: buddies, wands, pointer trails, confetti, floaters, scroll companions, tab icons, slide pieces and README pieces. Tap one to try it here.">
 <link rel="icon" type="image/svg+xml" href="../plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_cat.svg">
-<script>(function(){var t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script>
+<script>(function(){var r=document.documentElement,c=r.getAttribute("data-theme"),t;if(c&&c!=="light"&&c!=="dark")return;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
 <style>
   :root{color-scheme:light;--bg:#fdf4ec;--fg:#2b201b;--mute:#6f5f55;--card:#fffdf9;--line:#ecdccd;--link:#a3324f;--pick:#f9a94b}
   [data-theme="dark"]{color-scheme:dark;--bg:#1d1720;--fg:#f6ebe1;--mute:#b9a9a6;--card:#2a2230;--line:#43384b;--link:#f7a9bb;--pick:#f9a94b}
@@ -29,38 +29,53 @@
   .tile[aria-pressed="true"]{border-color:var(--pick);box-shadow:inset 0 0 0 2px var(--pick)} .tile:active{transform:scale(.97)}
   @media (hover:hover){.tile:hover{border-color:var(--fg)}}
   .tile svg,.tile img,.tile canvas{display:block;max-width:100%;margin:auto} .tile .b{width:72px;height:72px;margin:auto} .tile .b svg{width:72px;height:72px;overflow:visible}
-  .wide{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))} .slides{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+  .seven{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))} .wide{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))} .slides{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
   .slides .tile{padding:0 0 10px;overflow:hidden} .slides img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#f5ebe4}
   .icons{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px} .icons .tile{min-height:64px;padding:8px;border-radius:14px} .icons img{width:40px;height:40px} .icons [data-name$="_dark"]{background:#202124}
-  .long{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))} .long .tile{min-height:92px}
-  .bar{position:fixed;inset:auto 12px 16px;margin-inline:auto;width:fit-content;z-index:30;display:flex;align-items:center;gap:12px;max-width:100%;box-sizing:border-box;padding:8px 8px 8px 18px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:15px} .bar[hidden]{display:none}
-  .bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bar button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--bg);color:var(--fg);font-weight:600}
+  .long{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))} .long .tile{min-height:92px} .long img[width]{height:auto}
+  .bar{position:fixed;inset:auto 12px 16px;margin-inline:auto;width:fit-content;z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:8px 8px 8px 18px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:15px} .bar[hidden]{display:none}
+  .bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bar [data-sound-toggle]:not([hidden]){display:grid;place-items:center;width:44px;padding:0} .bar button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--bg);color:var(--fg);font-weight:600}
   pre{margin:16px 0 0;padding:18px 20px;border-radius:18px;background:#2b201b;color:#fff3e4;overflow:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
-  footer.in{padding-block:64px 112px}
-  @media (max-width:640px){.line .stp:nth-child(n+6){display:none} .grid{gap:8px} .grid:not(.slides,.icons,.long,.wide){grid-template-columns:repeat(4,1fr)} .slides,.wide{grid-template-columns:repeat(2,1fr)} .tile{min-height:96px;padding-inline:4px;font-size:12px} .tile .b,.tile .b svg{width:60px;height:60px} section{padding-top:48px}}
+  .stp-toast{bottom:88px!important}
+  footer.in{padding-block:0 112px} footer>h2{margin-top:64px}
+  .opts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin-top:20px} .opts label{display:grid;gap:4px;font-size:15px;font-weight:600}
+  select{font:inherit;font-weight:400;color:inherit;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+  #note{margin-top:12px} .go{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:600} .go:disabled,select:disabled{opacity:.45;cursor:default}
+  @media (max-width:640px){.line .stp:nth-child(n+6){display:none} .grid{gap:8px} .grid:not(.slides,.icons,.long,.wide,.seven){grid-template-columns:repeat(4,1fr)} .slides,.wide,.seven{grid-template-columns:repeat(2,1fr)} .bar{flex-wrap:wrap;justify-content:flex-end;gap:8px;border-radius:26px;padding:12px} .bar span#now{flex:1 1 100%;padding:0 8px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2} .stp-toast{bottom:136px!important} footer.in{padding-bottom:168px} section .row>a{display:flex;align-items:center;min-height:44px} .tile{min-height:96px;padding-inline:4px;font-size:12px} .tile .b,.tile .b svg{width:60px;height:60px} section{padding-top:48px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .tile{transition:none}}
 </style>
 </head>
 <body>
 <header class="in">
-  <div class="row"><span class="name">cutify-this</span><button class="theme" id="theme" type="button">Light / dark</button></div>
+  <div class="row"><span class="name">cutify-this</span><button class="theme" id="theme" type="button" data-sky-toggle>Light / dark</button></div>
   <h1>Every cute thing, on one page</h1>
-  <p class="sub">Tap anything to try it right here: a wand becomes your pointer, a trail follows it, a tab icon jumps into this tab.</p>
+  <p class="sub">Tap anything to try it right here: a wand becomes your pointer, a trail follows it, a tab icon jumps into this tab. Keep what you like: <b>Copy my setup</b> gives you the lines for your own page.</p>
   <div class="line" id="line" aria-hidden="true"></div>
 </header>
 <nav aria-label="Kinds"><div class="in" id="nav"></div></nav>
 <main class="in" id="main"></main>
 <footer class="in">
+  <section id="setup">
+    <h2>Your setup</h2>
+    <p class="sub">Everything you switch on lands here, ready to paste into your page or hand to Claude.</p>
+    <div class="opts">
+      <label>Colours <select id="palette" autocomplete="off"><option value="">Each one's own</option><option value="candy">Candy</option><option value="neon">Neon</option><option value="meadow">Meadow</option></select></label>
+      <label>Trail <select id="density" autocomplete="off" disabled><option value="">Dense</option><option value="sparse">Light, for everyday tools</option></select></label>
+      <button class="go stp-wobble" id="copy" type="button" disabled>Copy my setup</button>
+    </div>
+    <p class="sub" id="note">Colours change the confetti, the dust and sparkle trails, the sounds, and the pastel trim with its dots. The other drawings keep their own.</p>
+    <pre id="code" tabindex="0" aria-label="The lines to copy"></pre>
+  </section>
   <h2>Use them in your own project</h2>
   <p class="sub">They are Claude Code skills. Add the bundle, install the ones you want, then ask Claude to make something cute.</p>
   <pre>/plugin marketplace add wan-huiyan/cutify-this
 /plugin install sparkle-that-page@wan-huiyan-cutify-this</pre>
   <p><a href="https://github.com/wan-huiyan/cutify-this">All seven skills on GitHub</a></p>
 </footer>
-<div class="bar" id="bar" role="status" hidden><span id="now"></span><button type="button" id="stop">Turn off</button></div>
+<div class="bar" id="bar" role="status" hidden><span id="now"></span><button type="button" id="speaker" data-sound-toggle aria-label="Sounds" hidden></button><button type="button" id="copybar">Copy my setup</button><button type="button" id="stop">Turn off</button></div>
 <script src="../plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/buddy.js"></script>
 <script type="module">
-import { startFx, stopFx, loadArt, liveFx } from './sparkle-bridge.js';
+import { startFx, stopFx, loadArt, liveFx, setupLines } from './sparkle-bridge.js';
 const EX = '../plugins/', SPARKLE = EX + 'sparkle-that-page/skills/sparkle-that-page/examples/', TAB = EX + 'cutify-that-tab/skills/cutify-that-tab/examples/', DECK = EX + 'inspire-that-deck/skills/inspire-that-deck/examples/gallery.html', PIECES = EX + 'pop-that-readme/skills/pop-that-readme/examples/pieces/', ADOPT = EX + 'adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html';
 const root = document.documentElement, $ = q => document.querySelector(q), dark = () => root.dataset.theme === 'dark', A = window.AdoptThatBuddy;
 const uri = s => 'data:image/svg+xml,' + encodeURIComponent(s.includes('xmlns=') ? s : s.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
@@ -76,9 +91,28 @@ const words = s => s.replace(/^(pixel|buddy|blob|style)_/, '').replace(/[-_]/g, 
 const on = {};      // what is running on this page: kind -> name
 const redraw = [];  // drawings that differ on a light and a dark page
 function bar() {
+  clearTimeout(copy.t); $('#speaker').hidden = !on.sounds;
   const list = Object.entries(on); $('#bar').hidden = !list.length; $('#now').textContent = list.map(([k, n]) => words(n) + ' ' + k).join(', ');
   document.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(on[b.dataset.kind] === b.dataset.name)));
+  const lines = setup(); $('#code').textContent = lines || 'Nothing is switched on yet. Tap a wand, a trail or anything above, and its lines appear here.';
+  $('#copy').disabled = !lines; $('#density').disabled = !on.trail;
 }
+// what is on, as the lines for someone else's page
+const KEY = { wand: 'cursor', trail: 'trail', confetti: 'confetti', floaters: 'floaters', 'scroll companion': 'scroll', 'tab icon': 'icon', 'tab title': 'tab', sounds: 'sounds', 'secret word': 'secret', 'page trim': 'trim', 'sky switch': 'sky' };
+const opts = () => ({ palette: $('#palette').value, sparse: $('#density').value === 'sparse' });
+const setup = () => setupLines(Object.fromEntries(Object.entries(on).map(([k, n]) => [KEY[k], n])), { ...opts(), skyHead: document.querySelector('head script').textContent });
+async function copy() {
+  let said = 'Copied. Ready to paste';
+  try { await navigator.clipboard.writeText(setup()); }
+  catch { // the clipboard is blocked: select the lines, so one key press copies them
+    getSelection().selectAllChildren($('#code'));
+    if (!document.execCommand('copy')) { $('#code').scrollIntoView({ block: 'center' }); said = 'Selected below: press Ctrl+C or Cmd+C'; }
+  }
+  tell(said); copy.t = setTimeout(bar, 4000);
+}
+const tell = t => { clearTimeout(copy.t); $('#now').textContent = t; };
+const sky = startFx('sky');   // the real sky_switch.js runs the Light / dark button
+const flipSky = async () => { await sky; liveFx('sky')?.set(dark() ? 'light' : 'dark'); };
 function section(id, title, count, text, link, cls = '') {
   $('#nav').insertAdjacentHTML('beforeend', `<a href="#${id}">${title}</a>`);
   const s = document.createElement('section'); s.id = id; s.innerHTML = `<div class="row"><div><h2>${title} <b>${count}</b></h2><p class="sub">${text}</p></div>${link ? `<a href="${link[0]}">${link[1]}</a>` : ''}</div><ul class="grid ${cls}"></ul>`;
@@ -94,9 +128,10 @@ function tile(ul, name, art, { kind, href, click, label = words(name), hide = fa
 const pic = (src, size = '', lazy = true) => `<img src="${src}" alt="" ${size}${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 async function toggle(key, kind, name) {
   if (on[kind] === name) { delete on[kind]; bar(); return stopFx(key); }
-  on[kind] = name; bar(); await startFx(key, name);
-  if (key !== 'confetti' && calm.matches) $('#now').textContent = words(name) + ' stays still: your device asks for less motion';
-  else if ((key === 'cursor' || key === 'trail') && touch.matches) $('#now').textContent = words(name) + ' ' + kind + ' needs a mouse, so open this on a computer';
+  on[kind] = name; bar(); await startFx(key, name, opts()); liveFx('sounds')?.play(key === 'confetti' ? 'chime' : 'tick');
+  if (on[kind] !== name) return;
+  if (key !== 'confetti' && calm.matches) tell(words(name) + ' stays still: your device asks for less motion');
+  else if ((key === 'cursor' || key === 'trail') && touch.matches) tell(words(name) + ' ' + kind + ' needs a mouse, so open this on a computer');
 }
 
 // buddies: one tap changes the face
@@ -139,6 +174,25 @@ const ready = Promise.all(slots.map(async s => {
   s.ul.parentElement.querySelector('h2 b').textContent = names.length;
 }));
 
+// the small extras: each switches on the real file, like the shelves above
+{
+  const ink = 'fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"', art = (inner, box = '0 0 88 64') => `<svg viewBox="${box}" width="88" height="64" aria-hidden="true"><g ${ink}>${inner}</g></svg>`;
+  const ul = section('extras', 'Extras', 7, 'The little touches. Tap one to switch it on; the stamp and the slider buddies have pages of their own.', ['https://github.com/wan-huiyan/cutify-this#-sparkle-that-page--cute-page-effects', 'How each one works'], 'seven');
+  const flip = (kind, name, start, stop) => ({ kind, async click() { if (on[kind]) { delete on[kind]; bar(); return stop(); } on[kind] = name; bar(); const said = await start(); if (said && on[kind]) tell(said); } });
+  tile(ul, 'speaker', art('<path fill="#f7a9bb" d="M22 25v14h10l14 11V14L32 25z"/><path d="M55 25q6 7 0 14M63 18q12 14 0 28"/>'), { label: 'little sounds', ...flip('sounds', 'speaker', async () => { await startFx('sounds'); const s = liveFx('sounds'); if (!s || !on.sounds) return; s.setEnabled(true); s.play('on'); return 'Sounds are on. Now tap some confetti'; }, () => { liveFx('sounds')?.setEnabled(false); return stopFx('sounds'); }) });
+  tile(ul, 'magic', art('<rect x="3" y="26" width="15" height="19" rx="4.5" fill="#ffd97a"/><rect x="20" y="22" width="15" height="19" rx="4.5" fill="#f7a9bb"/><rect x="37" y="20" width="15" height="19" rx="4.5" fill="#b9d8f5"/><rect x="54" y="22" width="15" height="19" rx="4.5" fill="#c9e8b0"/><rect x="71" y="26" width="15" height="19" rx="4.5" fill="#d9c8f5"/><path stroke="#2b201b" stroke-width="2.4" d="M7 40v-8l3.5 4 3.5-4v8M24 36l3.5-8 3.5 8M25.5 33.5h4M47.5 27.5q-5-3-6 2 1 6 6 3.5v-2.5h-2.5M61.5 28v8M81 33q-5-2-5.5 2.5 1 5 5.5 2.5"/>'), { label: 'a secret word', ...flip('secret word', 'magic', async () => { await startFx('secret'); liveFx('secret')?.finale('A secret party!'); return touch.matches ? 'Needs a keyboard: typing the word magic starts the party' : 'Type the word magic for another party'; }, () => stopFx('secret')) });
+  tile(ul, 'peekaboo', art('<path fill="var(--card)" d="M6 50h10V24q0-8 8-8h40q8 0 8 8v26h10"/><g stroke="#2b201b"><ellipse cx="35" cy="35" rx="7" ry="9" fill="#fff"/><ellipse cx="53" cy="35" rx="7" ry="9" fill="#fff"/><path stroke-width="8" d="M37 37h.1M55 37h.1"/></g>'), { label: 'a tab that misses you', ...flip('tab title', 'peekaboo', async () => { await startFx('tab', 'shy'); return 'Go to another tab, then look up at this one'; }, () => stopFx('tab')) });
+  const dots = document.createElement('span'); dots.style.cssText = 'width:55px;height:40px;display:grid;place-items:center;margin:auto;zoom:1.6;--stp-c1:#f472b6;--stp-c2:#c084fc;--stp-c4:#8fa4fb';
+  dots.attachShadow({ mode: 'open' }).innerHTML = `<link rel="stylesheet" href="${SPARKLE}cute_chrome.css"><span class="stp-spinner" style="display:block"></span>`;   // the real file, kept off the page until asked for
+  const again = () => Promise.all(slots.filter(s => on[s.kind]).map(s => startFx(s.key, on[s.kind], opts())));   // colours are read when an effect starts
+  tile(ul, 'pastel', dots, { label: 'loading dots, pastel trim', ...flip('page trim', 'pastel', async () => { const l = Object.assign(document.createElement('link'), { id: 'trim', rel: 'stylesheet', href: SPARKLE + 'cute_chrome.css' }); await new Promise(r => { l.onload = l.onerror = r; document.head.append(l); }); await again(); return 'Look at the scroll bar, or select some words'; }, () => { $('#trim')?.remove(); return again(); }) });
+  tile(ul, 'sun and moon', art('<circle cx="30" cy="32" r="10" fill="#ffd97a"/><path d="M30 12v3M30 49v3M10 32h3M16 18l2 2M16 46l2-2"/><path fill="#c9b8f0" d="M66 42A17 17 0 0 1 50 15a18 18 0 1 0 16 27z"/>'), { label: 'a sun and moon switch', ...flip('sky switch', 'sun and moon', flipSky, flipSky) });
+  tile(ul, 'stamp', art('<g transform="rotate(-8 44 32)"><rect x="8" y="17" width="72" height="30" rx="8" stroke="#d6336c"/><path stroke="#d6336c" d="M18 39V25h4q7 0 7 7t-7 7zM41 25q7 0 7 7t-7 7-7-7 7-7M54 39V25l9 14V25M76 25h-7v14h7M69 32h5"/></g>'), { label: 'a stamp on a button', href: '../docs/readme/scenes/stamp.html' });
+  const sl = document.createElement('span'), fr = live('frog', '', 'happy')[0]; sl.style.cssText = 'position:relative;width:100%;max-width:120px;height:64px;display:block;margin:auto;border-bottom:5px solid var(--line)'; fr.style.cssText = 'position:absolute;right:14px;bottom:-4px;width:54px;height:54px'; fr.querySelector('svg').style.cssText = 'width:54px;height:54px'; sl.append(fr);
+  tile(ul, 'slider buddy', sl, { label: 'a buddy on a slider', href: SPARKLE + 'buddies.html' });
+  for (const id of ['palette', 'density']) $('#' + id).addEventListener('change', () => { const p = $('#palette').value; if (p) root.dataset.palette = p; else delete root.dataset.palette; bar(); again(); });
+}
+
 // tab icons, slide pieces, README pieces
 {
   const icons = [...A.buddies.map(n => 'buddy_' + n), ...PIXEL, ...OTHER], ul = section('tabs', 'Tab icons', icons.length, 'Tap one and look up: it moves into this browser tab.', [TAB + 'builder.html', 'Build your own'], 'icons');
@@ -146,12 +200,15 @@ const ready = Promise.all(slots.map(async s => {
   const sl = section('slides', 'Slide pieces', Object.keys(SLIDES).length, 'Ideas to borrow for one slide at a time. These are stills; the gallery has them moving.', [DECK, 'See them move'], 'slides');
   for (const [id, label] of Object.entries(SLIDES)) tile(sl, id, pic(`slides/${id}.webp`, 'width="480" height="320"'), { label, href: DECK + '#s-' + id });
   const all = Object.values(README).join(' ').split(' ').length, rd = section('readme', 'README pieces', all, 'Dividers, badges and banners that move gently on GitHub. Banners take your project name.', [PIECES + 'index.html', 'Copy one'], 'long');
-  for (const [k, list] of Object.entries(README)) for (const n of list.split(' ')) tile(rd, n, pic(`${PIECES}${k}/${n}.svg`, k === 'badges' ? 'height="28"' : ''), { href: PIECES + 'index.html' });
+  for (const [k, list] of Object.entries(README)) for (const n of list.split(' ')) tile(rd, n, pic(`${PIECES}${k}/${n}.svg`, { badges: 'height="28"', dividers: 'width="800" height="72"', banners: 'width="1200" height="300"' }[k]), { href: PIECES + 'index.html' });
 }
 
 const paint = () => redraw.forEach(f => f());
-$('#theme').addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage.setItem('stp:theme', root.dataset.theme); } catch { /* storage is off */ } paint(); });
-$('#stop').addEventListener('click', () => { for (const s of slots) if (on[s.kind]) stopFx(s.key); for (const k in on) delete on[k]; document.querySelector('link[rel=icon]').href = TAB + 'buddy_cat.svg'; bar(); });
+root.addEventListener('stp:theme', paint);
+$('#speaker').addEventListener('click', () => setTimeout(() => tell(liveFx('sounds')?.enabled() ? 'Sounds are on' : 'Sounds are off until you press the speaker again')));
+$('#copy').addEventListener('click', copy); $('#copybar').addEventListener('click', copy);
+$('#nav').insertAdjacentHTML('beforeend', '<a href="#setup">Your setup</a>'); bar();
+$('#stop').addEventListener('click', () => { if (on['sky switch']) flipSky(); $('#palette').value = $('#density').value = ''; root.removeAttribute('data-palette'); for (const s of slots) if (on[s.kind]) stopFx(s.key); liveFx('sounds')?.setEnabled(false); for (const k of ['sounds', 'secret', 'tab']) stopFx(k); $('#trim')?.remove(); for (const k in on) delete on[k]; document.querySelector('link[rel=icon]').href = TAB + 'buddy_cat.svg'; bar(); });
 await ready; paint(); root.dataset.ready = '1';
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 </script>

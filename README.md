@@ -20,7 +20,7 @@
 
 <p align="center">
   <a href="https://wan-huiyan.github.io/cutify-this/site/"><img src="docs/readme/hero.gif" width="880" alt="A page of every cute thing in the bundle: a click turns the pointer into a cat's paw, ducklings start to follow it, cookies and ladybirds burst out on a click, then the page flips to dark with the characters still standing in a row"/></a>
-  <br/><sub>Every buddy, wand, trail, confetti, tab icon and slide piece is on one live page. Tap one and it starts. <a href="https://wan-huiyan.github.io/cutify-this/site/"><b>Play with them all →</b></a></sub>
+  <br/><sub>Every buddy, wand, trail, confetti, tab icon and slide piece is on one live page. Tap one and it starts; <b>Copy my setup</b> gives you the lines for your own page. <a href="https://wan-huiyan.github.io/cutify-this/site/"><b>Play with them all →</b></a></sub>
 </p>
 
 ## 🚀 Install
@@ -47,7 +47,7 @@ done
 
 | | Skill | Say this to Claude | You get | Try it |
 |---|---|---|---|---|
-| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (23 wands, 19 trails, 27 confetti, 22 floaters, 20 scroll companions, slider buddies, a stamp, sounds…), 3 palettes, zero dependencies | [live demo](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/demo.html) |
+| ✨ | [**sparkle-that-page**](#-sparkle-that-page--cute-page-effects) | "make this page more magical" | 11 drop-in effects (23 wands, 19 trails, 27 confetti, 22 floaters, 20 scroll companions, slider buddies, a stamp, sounds…), 3 palettes, zero dependencies | [live page](https://wan-huiyan.github.io/cutify-this/site/) |
 | 🎀 | [**cutify-that-tab**](#-cutify-that-tab--a-cute-favicon-that-survives-the-tab) | "put something cute in the browser tab" | 1 SVG favicon from 102 starters in 8 styles, checked against 4 Chrome tab colours; a builder; icons that sleep at night | [builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [style gallery](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) |
 | 🐾 | [**adopt-that-buddy**](#-adopt-that-buddy--a-character-with-a-job) | "add a little animal to this page" | 40 drawn characters with 15 moods, clothes and props, for empty states, forms, cards and toasts; or as a plain SVG | [dress one](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) |
 | 🎟️ | [**inspire-that-deck**](#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template) | "make my slides cute" | principles plus 27 deck elements shown working (tape, a stamp, an XP bar, a penguin holding your number, a jar that fills…), each with when it fits and when to skip it | [gallery](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) |
@@ -86,8 +86,8 @@ Each picture below is the skill's own work. Click one to try it or read more.
 ## ✨ sparkle-that-page — cute page effects
 
 Eleven self-contained, **zero-dependency** effects: one short vanilla file each, no npm, no build. Wire them with `<script>` / `<link>`,
-then choose options with `data-*` attributes on `<html>`. The [demo page](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/demo.html) has a **tweak drawer**: try things live, then
-press **Copy my setup** for the exact lines to paste.
+then choose options with `data-*` attributes on `<html>`. On the [live page](https://wan-huiyan.github.io/cutify-this/site/), tap what you like,
+then press **Copy my setup** for the exact lines to paste.
 
 <table>
 <tr>
@@ -527,7 +527,7 @@ Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the di
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 983 checks.
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,012 checks.
 
 <details><summary>What each one proves</summary>
 
@@ -537,7 +537,7 @@ One script runs every check, on every push and pull request (the **tests** badge
   prove the icon sleeps at bedtime, wakes at 07:00, and lets a page-state face win.
 - **Builder:** a browser test (38 checks) shows the page's pass/fail agrees with `check-favicon.py` on all 132
   builder icons and on 194 shipped files and fixtures, and that copy and download give the right file.
-- **Sparkle:** a real Chromium clicks, types and scrolls around the demo and checks 73 things, among them: confetti
+- **Sparkle:** a real Chromium clicks, types and scrolls around small test pages and checks 73 things, among them: confetti
   only on celebrate buttons by default; the trail's animation loop stops when idle; the stamp lands and follows its
   button; no sound system exists before the speaker is pressed; the secret word works on the page but not in a text
   box; the theme is set before the first paint; and reduced motion makes everything calmer. Each check was shown to
@@ -554,6 +554,9 @@ One script runs every check, on every push and pull request (the **tests** badge
   real input still work, right-to-left and disabled sliders behave, and reduced motion changes only the face.
 - **The page that shows everything (39 checks, in Chromium, Firefox and Safari's engine):** each shelf holds every piece in the skills' code and folders,
   a tap really starts each effect, one button turns them all off, and a phone never scrolls sideways.
+- **Copy my setup (51 checks, in the same three browsers):** the copied lines, pasted into a blank page, start the same effects with the same
+  settings; every wand, trail, confetti, floater and scroll companion copies under its own name; it still works with the clipboard or storage
+  blocked; and both addresses of the retired demo lead to the new page.
 - **The two older landing pages (55 checks):** both offer every family and draw the whole collection with the real
   effects; a tap puts that design on the page; the shelves really appear when scrolled to; a double-click or five
   quick taps leave one copy of each effect running, not several; and nothing scrolls sideways on a phone.

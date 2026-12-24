@@ -6,7 +6,7 @@
 <title>Every wand — sparkle-that-page</title>
 <meta name="description" content="Every fairy-wand cursor in sparkle-that-page: 23 families, 3 palettes each, on light and dark pages, plain and as they look over a link. Hover one to wear it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
-<!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html -->
+<!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as sky_switch.js -->
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
 <style>
   :root, [data-theme="light"] {
@@ -100,7 +100,7 @@
 </header>
 
 <main>
-  <a class="back" href="./demo.html">← back to the live demo</a>
+  <a class="back" href="https://wan-huiyan.github.io/cutify-this/site/#wands">← every effect, live</a>
   <h1>Every wand</h1>
   <p class="sub">23 families, 3 palettes each. Hover a card, or tab to it, and that wand becomes your cursor on this page. Every picture is drawn by the same <code>SparkleThatPage.fairyCursor.svg()</code> the cursor uses.</p>
   <p class="sub">In each pair the left wand is the plain cursor and the right is its twin, shown over links and buttons (try the toggle above). The first 11 twins glow. The other 12 do something: the pencil scribbles, the ice pop gets bitten, the net catches a butterfly.</p>

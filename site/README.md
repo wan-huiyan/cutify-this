@@ -1,7 +1,9 @@
 # The cutify-this site
 
 `index.html` is the front page: every element in the bundle on one page, drawn by the skills' own code, and each one can be
-tried there. `tests/site_home_smoke.mjs` fails if a new buddy, wand, trail, icon, slide piece or README piece is missing from it.
+tried there. What a visitor has switched on is their setup: `setupLines()` in `sparkle-bridge.js` turns it into the lines
+**Copy my setup** gives, from the same settings `startFx()` puts on the page (`tests/site_setup_smoke.mjs` pastes them into a
+blank page and compares). `tests/site_home_smoke.mjs` fails if a new buddy, wand, trail, icon, slide piece or README piece is missing from it.
 `slides/*.webp` are stills of the slide pieces in `inspire-that-deck`'s gallery; retake them when a piece changes.
 
 `aurora.html` and `bubblegum.html` are the two older landing pages for **sparkle-that-page** only. Nothing links to them any
@@ -25,8 +27,8 @@ The two directions cross-link via the pill switcher (bottom-center on Aurora, to
 The pages drive the repo's **real, shipped effect modules** in
 `plugins/sparkle-that-page/skills/sparkle-that-page/examples/` — **not** the prototype's
 `sparkle-fx.js`. Those modules are auto-init IIFEs configured by `<html data-*>` that register
-`window.SparkleThatPage.<name>.destroy()`. `sparkle-bridge.js` drives them exactly the way the
-repo's own `examples/demo.html` does:
+`window.SparkleThatPage.<name>.destroy()`. `sparkle-bridge.js` drives them the way a
+visitor's own page would:
 
 ```
 set data-* on <html>  →  inject the module <script>  →  call .destroy() to stop
@@ -50,7 +52,7 @@ python3 -m http.server 8137      # then open http://localhost:8137/site/  (or /s
 mirrors the repo layout into `_site` rather than flattening — `site/` and the canonical
 `plugins/.../examples/` modules stay **siblings**, so `sparkle-bridge.js`'s `EFFECTS_DIR`
 (`../plugins/...`) and each page's `cute_chrome.css` link resolve unchanged. Root `/` redirects
-to the chooser (`/site/`); `/demo.html` redirects to the raw effects demo. Single source of
+to the front page (`/site/`), and so do both addresses of the retired effects demo. Single source of
 truth — the modules are referenced in place, never copied into `site/`. If the site ever needs
 to ship **standalone**, copy the six `examples/*.js` + `cute_chrome.css` into `site/assets/` and
 repoint `EFFECTS_DIR` in `sparkle-bridge.js`.

@@ -6,7 +6,7 @@
 <title>Every pointer trail - sparkle-that-page</title>
 <meta name="description" content="Every pointer trail in sparkle-that-page: paw prints, ducklings in a row, a kitten, a train, a paper plane and more, on light and dark pages. Point at one to try it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg fill='%23c9764a'%3E%3Cpath d='M9 8.6C11.6 8.6 14.2 11.4 14.2 13.8 14.2 15.6 12.8 16.4 11.4 16.4 10.4 16.4 9.9 16 9 16S7.6 16.4 6.6 16.4C5.2 16.4 3.8 15.6 3.8 13.8 3.8 11.4 6.4 8.6 9 8.6Z'/%3E%3Ccircle cx='2.9' cy='8.4' r='2.1'/%3E%3Ccircle cx='6.5' cy='4.3' r='2.1'/%3E%3Ccircle cx='11.5' cy='4.3' r='2.1'/%3E%3Ccircle cx='15.1' cy='8.4' r='2.1'/%3E%3C/g%3E%3C/svg%3E">
-<!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as demo.html -->
+<!-- runs before first paint so the saved (or system) theme is on <html> before anything is drawn; same key as sky_switch.js -->
 <script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem("stp:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)})()</script>
 <style>
   :root, [data-theme="light"] {
@@ -99,7 +99,7 @@
 </header>
 
 <main>
-  <a class="back" href="./demo.html">&larr; back to the live demo</a>
+  <a class="back" href="https://wan-huiyan.github.io/cutify-this/site/#trails">&larr; every effect, live</a>
   <h1>Every pointer trail</h1>
   <p class="sub"><span id="count"></span> trails. Point at a card, or tab to it, then move the mouse: that trail follows your pointer on this page. Click to see what it does with a click.</p>
   <p class="sub">Each card shows the drawings enlarged, then the trail at its real size on a light page and on a dark one. Every picture comes from the same <code>SparkleThatPage.sparkleTrail.svg()</code> the trail uses.</p>

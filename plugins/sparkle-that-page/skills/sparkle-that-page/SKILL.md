@@ -375,7 +375,7 @@ is the point:
 
 - **Style the page from the attribute**, and set `color-scheme` so form controls follow:
   `[data-theme="dark"] { color-scheme: dark; --bg: …; }`. Give cards and panels their own dark backgrounds, not just
-  the page (light cards under light text are unreadable). `demo.html` shows the pattern with CSS variables.
+  the page (light cards under light text are unreadable). CSS variables set under `[data-theme]` keep it to one place.
 - **No saved choice:** the page follows the computer's light / dark setting, live, until the visitor presses the button.
 - **Your own theme names are left alone.** If `<html data-theme>` already holds something other than `light` / `dark`
   (daisyUI's `cupcake`, a Tailwind theme, …), neither the head snippet nor `sky_switch.js` touches it on load or when the
@@ -449,16 +449,14 @@ element, not on `<html>`. **Gallery:** `examples/buddies.html`.
 
 ## Verify — at real interaction, in a real browser
 
-Like the favicon skill's "file previews lie" rule, but harder: a `cursor:url()`
-and rAF sparkle trails are nearly invisible to DOM snapshots. Open
-`examples/demo.html` (it composes the effects with toggles, a palette selector, and
-variant dropdowns — it's both the showcase and the verify tool) and check:
+A `cursor:url()` and rAF sparkle trails are nearly invisible to DOM snapshots, so open **the page you added the effects
+to**, in a real browser, and check the lines that apply to it. To see an effect on its own first, open its gallery in
+`examples/` (wands, trails, confetti, floaters, scroll, buddies). The rest, such as sounds and the secret word, are on the [live page](https://wan-huiyan.github.io/cutify-this/site/).
 
-- [ ] Each effect turns on/off; variants and palettes switch live.
-- [ ] Fairy cursor on: hover the link / a button / the checkbox in the "glow" section — the
-      wand lights up over them and is plain over text.
-- [ ] Click confetti on: click the **Mark done** / **Pay invoice** buttons — a rotated stamp
-      lands with a squash and confetti bursts; the stamp removes itself after ~1.6 s.
+- [ ] Each effect you added starts, and looks right on this page's own colours, light and dark.
+- [ ] Fairy cursor: hover a link, a button and a checkbox — the wand lights up over them and is plain over text.
+- [ ] Click confetti: click a `[data-celebrate]` button and it bursts; click a `[data-stamp]` button and a rotated stamp
+      lands with a squash and a burst, then removes itself after ~1.6 s.
 - [ ] Scroll indicator on: scroll to the very bottom — it cheers and has class `is-end`; scroll up, it clears.
 - [ ] Trail idle: with the trail on and the mouse still, DevTools shows no animation-frame
       activity once the dust has faded (`node tests/sparkle_smoke.mjs` checks this and the rest).
@@ -471,16 +469,13 @@ variant dropdowns — it's both the showcase and the verify tool) and check:
 - [ ] **Eyeball it.** Programmatic checks can't prove "cute" — look at the
       cursor, the trail, a confetti burst, the floaters.
 
-**Gotcha — local cache during iteration.** `demo.html` re-injects effect
-scripts with a `?v=<n>` counter that resets each page load. If you reload after
-editing a file, the browser can serve the *stale* cached script/page (same URL)
-and you'll "verify" the old version. When iterating locally, serve from a fresh
-port each time (`python3 -m http.server <new-port>`) or hard-reload bypassing
-cache. In production this is a non-issue — the files don't change between loads.
+**Gotcha — local cache during iteration.** If you reload after editing a file, the browser can serve the *stale* cached
+script (same URL) and you'll "verify" the old version. When iterating locally, serve from a fresh port each time
+(`python3 -m http.server <new-port>`) or hard-reload bypassing cache.
 
 ## Examples directory
 
-`examples/` ships eleven effect files, the live demo and six galleries (wands, trails, confetti, floaters, scroll, buddies). Every `.js` file auto-starts and
+`examples/` ships eleven effect files and six galleries (wands, trails, confetti, floaters, scroll, buddies). Every `.js` file auto-starts and
 exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 
 | File | Effect | Key `data-*` |
@@ -498,7 +493,6 @@ exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 | `cute_chrome.css` | selection/wobble/spinner/scrollbar + palette tokens + the sky switch's look | `.stp-wobble`, `.stp-spinner` classes, `--stp-c1…c5` |
 | `references/wands.md` (next to `examples/`) | how to draw a wand cursor: anatomy, quality bar, the families and their small-size traps, palette rules, sources to study with licences | — |
 | `references/confetti.md`, `floaters.md`, `scroll-mascots.md`, `trails.md` | the same kind of guide for confetti, floaters, scroll companions and trails | — |
-| `demo.html` | live showcase + verify tool (stamp buttons, a link to hover for the glow, room to scroll to the bottom, the speaker + sun/moon toggles, the secret word; themed from `data-theme`) and the **tweak drawer** (below) | `localStorage` `stp:tweaks` |
 | `wands.html` | the wand gallery: all 23 families × 3 palettes on light, dark and the page's own theme, plain and glowing; hover a card to wear that wand | `data-wand`, `data-wand-palette` (set on hover) |
 | `trails.html` | the trail gallery: every trail; move over a card to try it | `data-trail` |
 | `confetti.html` | the confetti gallery: every family × palette, light and dark; click a card to fire it; a motion switch | `burst(x, y, { family, palette, motion })` |
@@ -506,18 +500,15 @@ exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 | `scroll.html` | the scroll gallery: every look in its four states; click one to put it on the page and scroll | `data-scroll`, `data-scroll-mascot` (set on click) |
 | `buddies.html` | the buddy gallery: drag one, pick another, four real controls, every face | `data-buddy`, `data-buddy-moods` |
 
-### The tweak drawer in `demo.html`
+### Try everything, then copy your setup
 
-A small tab on the right edge of the demo pulls out a drawer: pick a wand, a trail (and its density),
-a palette, a scroll buddy, petals and sounds, and watch the page change. **Copy my setup** puts the exact
-lines for those choices on the clipboard (and shows them): the `data-*` attributes for your `<html>` tag, plus one
-`<script>` line per effect (and the `cute_chrome.css` link when the palette is neon or meadow). Paths start with
-`/static/`; change them to where you put the files. The drawer drives the "Toggle effects" panel, so the effects
-need no changes: every option goes through the same enable / disable code as the panel. Choices are kept in
-`localStorage` under one key, `stp:tweaks` (inside try/catch, so the page works when storage is blocked). It closes
-with Esc or its close button, keeps Tab inside while open, follows `data-theme`, and skips its slide under
-`prefers-reduced-motion`. `node tests/sparkle_tweaks_smoke.mjs` opens it, changes things, reloads, then puts the copied
-snippet into a blank page and checks that the chosen effects start.
+The [live page](https://wan-huiyan.github.io/cutify-this/site/) has every effect in this skill. Tap things to switch them on; a bar at the
+bottom lists what is on. **Copy my setup** puts the lines for exactly that on the clipboard: the `data-*` attributes for your
+`<html>` tag, what goes in the `<head>`, and one `<script>` line per effect. "Your setup", at the end of the page, shows the
+lines and has the two choices that are not a tap: the colours (candy, neon, meadow) and how dense the trail is. Paths start
+with `/static/`; change them to where you put the files. When someone pastes such a block to you, copy the files it names
+from `examples/` (a tab icon comes from `cutify-that-tab`'s `examples/`; the address is in the first comment), put each part where its comment says, and apply the delight budget: on a page people use all day, take out
+`data-confetti-on="*"` and `data-trail-density="storm"`.
 
 ## Prior art / see also
 
@@ -539,9 +530,8 @@ Internal inspiration: the `neon` palette + glowing fairy-dust come from
 **token-torch** ("neon mission control"); the `meadow` palette comes from a
 colleague's **Common Ground** team warm-up.
 
-The demo's tweak drawer (a pull-out panel of a few grouped options whose defaults are the finished
-design, remembered in `localStorage`) follows the Tweaks idea in **huashu-design**
-(MIT, `references/tweaks-system.md`). The code here is written fresh.
+Choosing options live and copying them out follows the Tweaks idea in **huashu-design** (MIT,
+`references/tweaks-system.md`). The code here is written fresh.
 
 Sibling skill: **`cutify-that-tab`** — the cute favicon half of the
 `cutify-this` bundle. Broader UI guidance: **`frontend-design`**.

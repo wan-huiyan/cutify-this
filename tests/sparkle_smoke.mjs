@@ -43,6 +43,13 @@ fs.writeFileSync(path.join(TMP, 'limit.html'), page_(' data-confetti="star" data
 for (const v of ['ring', 'comet']) fs.writeFileSync(path.join(TMP, `scroll-${v}.html`), page_(` data-scroll="${v}"`, `<div style="height:300vh">tall</div><script src="${EX}/scroll_indicator.js"></script>`));
 // a strict Content-Security-Policy: blocks injected <style> elements (and inline style="" in markup, so this page has none); the CSSOM is still allowed
 fs.writeFileSync(path.join(TMP, 'csp.html'), wholePage('', `<meta http-equiv="Content-Security-Policy" content="style-src 'self'">`, `<a id="lnk" href="#x">link</a><p id="txt">text</p><script src="${EX}/fairy_cursor.js"></script>`));
+// the bench: one page with the buttons, the speaker, the secret word, the sky switch and a box that switches confetti on.
+// Its <head> snippet is the one SKILL.md tells people to paste.
+const SNIPPET = (/<script>\(function\(\)\{var r=document\.documentElement[\s\S]*?<\/script>/.exec(fs.readFileSync(path.join(ROOT, EX, '../SKILL.md'), 'utf8')) || [''])[0];
+fs.writeFileSync(path.join(TMP, 'bench.html'), wholePage(' data-palette="candy" data-confetti-on="*"', `${SNIPPET}<link rel="stylesheet" href="${EX}/cute_chrome.css"><style>[data-theme=light]{color-scheme:light;--bg:#fdf2f8;--ink:#4c1d63}[data-theme=dark]{color-scheme:dark;--bg:#1a1430;--ink:#f1e9ff}body{margin:0;padding:60px 80px;min-height:200vh;background:var(--bg);color:var(--ink)}</style>`,
+  `<h1>bench</h1><label><input type="checkbox" id="chk-clickConfetti"> confetti</label><p><button data-celebrate>celebrate</button> <button data-stamp="Paid!">pay</button></p>
+<script src="${EX}/cute_sounds.js"></script><script src="${EX}/secret_word.js"></script><script src="${EX}/sky_switch.js"></script>
+<script>document.getElementById('chk-clickConfetti').onchange = () => { const s = document.createElement('script'); s.src = '${EX}/click_confetti.js'; document.body.append(s); }</script>`));
 fs.writeFileSync(path.join(TMP, 'head.html'), wholePage('', SCRIPTS.map(n => `<script src="${EX}/${n}.js"></script>`).join(''), '<div style="height:200vh">page</div>'));
 fs.writeFileSync(path.join(TMP, 'head-destroy.html'), wholePage('', `<script src="${EX}/click_confetti.js"></script><script>SparkleThatPage.clickConfetti.destroy()</script>`, '<p>page</p>'));
 fs.writeFileSync(path.join(TMP, 'peek.html'), wholePage(' data-peekaboo-msg="come back!" data-peekaboo-favicon="\u{1F97A}"', '<link rel="icon" href="data:,">', `<script src="${EX}/tab_title_peekaboo.js"></script>`));
@@ -74,23 +81,23 @@ catch { try { browser = await chromium.launch({ channel: 'chrome' }); }
         catch (e) { console.log('no browser available: ' + e.message.split('\n')[0]); server.close(); process.exit(2); } }
 
 try {
-  // 1+2. the shipped demo: loads clean, and (it opts in with data-confetti-on="*") a plain click draws confetti
+  // 1+2. the bench loads clean, and (it opts in with data-confetti-on="*") a plain click draws confetti
   const errors = [];
   let ctx = await browser.newContext({ viewport: { width: 1000, height: 800 } });
   let page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', e => errors.push(String(e)));
-  await page.goto(`${ORIGIN}${EX}/demo.html`);
-  await page.check('#chk-clickConfetti');                       // the demo injects the module when ticked
+  await page.goto(`${ORIGIN}/__tmp__/bench.html`);
+  await page.check('#chk-clickConfetti');                       // the bench loads the module when ticked
   await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
   await sleep(200);
-  report(errors.length === 0, 'sparkle demo.html: no console errors', errors.join(' | '));
+  report(errors.length === 0, 'sparkle bench: no console errors', errors.join(' | '));
   const h1 = await page.locator('h1').boundingBox();
   const before = await pixels(page);
   await page.mouse.click(h1.x + h1.width / 2, h1.y + h1.height / 2);
   await sleep(80);
   const demoPx = await pixels(page);
-  report(before === 0 && demoPx > 0, 'sparkle demo.html: click on a plain spot draws confetti', `${before} -> ${demoPx} pixels`);
+  report(before === 0 && demoPx > 0, 'sparkle: with data-confetti-on="*", a click on a plain spot draws confetti', `${before} -> ${demoPx} pixels`);
   await ctx.close();
 
   // 3+4. minimal page, no data-confetti-on: plain click draws nothing, [data-celebrate] draws
@@ -300,7 +307,7 @@ try {
   page = await ctx.newPage();
   errors.length = 0;
   page.on('pageerror', e => errors.push(String(e)));
-  await page.goto(`${ORIGIN}${EX}/demo.html`);
+  await page.goto(`${ORIGIN}/__tmp__/bench.html`);
   await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.sounds);
   const snd = '[data-sound-toggle]';
   const pressed = () => page.getAttribute(snd, 'aria-pressed');
@@ -329,7 +336,7 @@ try {
     'sparkle sounds: each palette has its own oscillator voice (meadow triangle, neon sine, candy square)', JSON.stringify(Object.fromEntries(Object.entries(voices).map(([k, v]) => [k, v.types.join()]))));
   report(Object.values(voices).every(v => v.peak > 0 && v.peak <= 0.081) && voices.candy.peak < voices.meadow.peak, 'sparkle sounds: quiet (peak gain <= 0.08, candy square lower)', Object.entries(voices).map(([k, v]) => `${k} ${v.peak}`).join(', '));
   report(Object.values(voices).every(v => v.eff > 0 && v.eff <= 0.081), 'sparkle sounds: quiet where it counts - the detuned neon pair (two oscillators, one gain node) sums to <= 0.08 too', Object.entries(voices).map(([k, v]) => `${k} ${+v.eff.toFixed(3)}`).join(', '));
-  // celebrate click ticks then chimes (demo has click confetti running only after it is ticked on)
+  // celebrate click ticks then chimes (the bench has click confetti running only after it is ticked on)
   await page.check('#chk-clickConfetti');
   await page.waitForFunction(() => window.SparkleThatPage.clickConfetti);
   await page.evaluate(() => { document.documentElement.dataset.palette = 'candy'; window.__osc.length = 0; });   // candy: one oscillator per note, so tick 1 + chime 3
@@ -337,11 +344,11 @@ try {
   await sleep(300);
   const celOsc = await page.evaluate(() => window.__osc.length);
   await page.evaluate(() => { window.__osc.length = 0; });
-  await page.click('h1');                                    // demo sets data-confetti-on="*": a plain click bursts, but must stay silent
+  await page.click('h1');                                    // the bench sets data-confetti-on="*": a plain click bursts, but must stay silent
   await sleep(300);
   const plainOsc = await page.evaluate(() => window.__osc.length);
   report(celOsc === 4 && plainOsc === 0, 'sparkle sounds: [data-celebrate] click makes a tick (1 voice) + chime (3 voices); a plain click (confetti-on="*") stays silent', `${celOsc} voices vs ${plainOsc}`);
-  report(errors.length === 0, 'sparkle sounds/secret/sky in demo: no console errors', errors.join(' | '));
+  report(errors.length === 0, 'sparkle sounds/secret/sky on one page: no console errors', errors.join(' | '));
   await page.evaluate(() => window.SparkleThatPage.sounds.destroy());
   report(await page.locator(snd).count() === 0 && await page.evaluate(() => window.SparkleThatPage.sounds.play('chime')) === false, 'sparkle sounds: destroy() removes the button and silences play()');
   await ctx.close();
@@ -350,7 +357,7 @@ try {
   ctx = await browser.newContext({ viewport: { width: 1000, height: 800 } });
   await ctx.addInitScript(SPY_AUDIO, 'on');
   page = await ctx.newPage();
-  await page.goto(`${ORIGIN}${EX}/demo.html`);
+  await page.goto(`${ORIGIN}/__tmp__/bench.html`);
   await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.sounds);
   await sleep(150);
   const rem0 = [await acCount(page), await page.evaluate(() => window.SparkleThatPage.sounds.enabled()), await pressed()];
@@ -422,7 +429,7 @@ try {
   report(rs[0] === 0 && /secret/i.test(rs[1] || '') && rs[2] === 'status', 'sparkle secret word reduced-motion: no confetti, just a calm status message', `${rs[0]} px, toast "${rs[1]}", role ${rs[2]}`);
   await ctx.close();
 
-  // 14. sky switch + head snippet, against the real demo.html. sky_switch.js is blocked, so only the <head> snippet can set the theme;
+  // 14. sky switch + the head snippet from SKILL.md, on the bench. sky_switch.js is blocked, so only the <head> snippet can set the theme;
   // a MutationObserver (installed before any page script) records whether <body> existed when data-theme was first set.
   const SPY_THEME = (stored) => {
     if (stored) { try { localStorage.setItem('stp:theme', stored); } catch (e) {} }
@@ -443,7 +450,7 @@ try {
     await ctx.addInitScript(SPY_THEME, stored);
     await ctx.route('**/sky_switch.js*', r => r.abort());
     page = await ctx.newPage();
-    await page.goto(`${ORIGIN}${EX}/demo.html`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${ORIGIN}/__tmp__/bench.html`, { waitUntil: 'domcontentloaded' });
     const th = await page.evaluate(() => [document.documentElement.dataset.theme, window.__first, !!window.SparkleThatPage.skySwitch]);
     const px = await lum(page, 40, 400);
     const ok = th[0] === want && th[1] && th[1].value === want && th[1].bodyExisted === false && !th[2] && (want === 'dark' ? px < 70 : px > 200);
@@ -455,7 +462,7 @@ try {
   ctx = await browser.newContext({ viewport: { width: 1000, height: 800 }, colorScheme: 'light' });
   await ctx.addInitScript(SPY_THEME, null);
   page = await ctx.newPage();
-  await page.goto(`${ORIGIN}${EX}/demo.html`);
+  await page.goto(`${ORIGIN}/__tmp__/bench.html`);
   await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.skySwitch);
   const sky = '[data-sky-toggle]', theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   const s0 = [await theme(), await page.getAttribute(sky, 'aria-pressed'), await page.getAttribute(sky, 'aria-label'), await lum(page, 40, 400)];
@@ -551,7 +558,7 @@ try {
   ctx = await browser.newContext({ viewport: { width: 1000, height: 800 } });
   await ctx.addInitScript(SPY_AUDIO, 'on');
   page = await ctx.newPage();
-  await page.goto(`${ORIGIN}${EX}/demo.html`);
+  await page.goto(`${ORIGIN}/__tmp__/bench.html`);
   await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.sounds);
   await page.check('#chk-clickConfetti');
   await page.waitForFunction(() => window.SparkleThatPage.clickConfetti);
@@ -578,8 +585,8 @@ try {
   report(shadowIn[0] === 0 && !shadowIn[1] && shadowOut[0] > 0 && /secret/i.test(shadowOut[1] || ''), 'sparkle secret word: typed inside a shadow-root text input does nothing; on the page it still fires', `in shadow input ${shadowIn[0]} px, on page ${shadowOut[0]} px`);
   await ctx.close();
 
-  // 15h. a theme name the page already owns (data-theme="cupcake") is left alone by the real head snippet (taken from demo.html) and by sky_switch.js, also on a system change
-  const snippet = (/<script>\(function\(\)\{var r=document\.documentElement[\s\S]*?<\/script>/.exec(fs.readFileSync(path.join(ROOT, EX, 'demo.html'), 'utf8')) || [''])[0];
+  // 15h. a theme name the page already owns (data-theme="cupcake") is left alone by the real head snippet (taken from SKILL.md) and by sky_switch.js, also on a system change
+  const snippet = SNIPPET;
   fs.writeFileSync(path.join(TMP, 'cupcake.html'), wholePage(' data-theme="cupcake"', snippet, `<p>themed</p><script src="${EX}/sky_switch.js"></script>`));
   ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, colorScheme: 'light' });
   page = await ctx.newPage();

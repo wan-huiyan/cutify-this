@@ -2,6 +2,12 @@
 
 Newest first. The skill itself is in `SKILL.md`.
 
+- **v1.9.0** (2026-12-24) — `examples/demo.html` is retired. Everything it did is on the
+  [live page](https://wan-huiyan.github.io/cutify-this/site/), which shows every effect: sounds, the secret word, the tab that says
+  "come back", the pastel trim and the sun and moon switch are now tiles there, and **Copy my setup** gives the lines for
+  whatever you switched on, confetti and tab icon included. Both old addresses lead there. Not carried over: your picks are
+  no longer remembered after a reload. Two fixes: `cute_sounds.js` no longer throws in Firefox when sounds are switched off
+  right after being switched on, and the message from `secret_word.js` no longer shrinks to an empty pill as it fades. The galleries link to the live page, and "Verify" now means your own page.
 - **v1.8.2** (2026-12-24) — The demo page's tweak drawer keeps the keyboard inside it in Safari: Shift+Tab used to jump to the page behind.
 - **v1.8.1** (2026-12-24) — The effect tests were run in Firefox and in Safari's engine (not on a real iPhone). In Firefox, `bubble` confetti had lost its outline and
   nearly vanished on white: fixed. In Safari, pressing Enter on a button dropped a trail there: fixed. The `crystal` wand and
