@@ -108,7 +108,7 @@
     var was = held && held.box === e.target ? held : null; if (was) was.off = true;
     held = null;
     var el = hit(e, "[data-stamp]") || eligible(e) || (was && !e.target.isConnected && was.el.closest("[data-stamp]," + (ds.confettiOn && ds.confettiOn !== "*" ? ds.confettiOn : DEFAULT_ON)));
-    if (!el || el === document.documentElement) return;
+    if (!el || (el === document.documentElement && !el.hasAttribute("data-stamp"))) return;
     function go() {
       if (el.hasAttribute("data-stamp")) { later(function () { play("chime"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220); return; }
       if (el.hasAttribute("data-celebrate")) { play("tick"); later(function () { play("chime"); }, 90); }

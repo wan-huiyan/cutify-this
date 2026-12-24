@@ -53,6 +53,8 @@ const LABELS = {
 for (const [name, js] of Object.entries(LABELS)) fs.writeFileSync(path.join(TMP, `label-${name}.html`), LABEL(js));
 // the mark is on the row around the label, and the page redraws the row when its checkbox is clicked
 for (const attr of ['celebrate', 'stamp']) fs.writeFileSync(path.join(TMP, `label-row-${attr}.html`), LABEL(`list.dataset.${attr} = ''; box.onclick = () => { list.innerHTML = '<b>task done</b>'; }`, ''));
+// data-stamp on <html> itself: every click stamps
+fs.writeFileSync(path.join(TMP, 'stamp-root.html'), LABEL('', '').replace('<html', '<html data-stamp="Yay!"'));
 // "done" follows the checkbox: only ticking it celebrates; a card that moves counts for the list it lands in; an id that shadows a method name
 fs.writeFileSync(path.join(TMP, 'label-state.html'), LABEL(`lab.addEventListener('click', () => lab.classList.toggle('done', box.checked))`, '').replace('<html', '<html data-confetti-on=".done"'));
 fs.writeFileSync(path.join(TMP, 'stamp-cards.html'), page_('', `<div id="todo" style="padding:40px"><button id="s1" style="padding:20px">card</button></div><div id="done" data-celebrate style="padding:40px"></div><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => (s1.parentNode.id === 'todo' ? done : todo).append(s1))</script>`));
@@ -292,6 +294,11 @@ try {
     await page.close();
   }
   page = await ctx.newPage();
+  await page.goto(`${ORIGIN}/__tmp__/stamp-root.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti && window.SparkleThatPage.sounds);
+  await page.mouse.click(400, 40); await sleep(350);
+  const rootStamps = await page.locator('.stp-stamp').count(), rootNotes = await page.evaluate(() => window.__notes);
+  report(rootStamps === 1 && rootNotes === 3, 'sparkle stamp: data-stamp on the html tag stamps and chimes on any click', `${rootStamps} stamps, ${rootNotes} notes`);
   await page.goto(`${ORIGIN}/__tmp__/label-state.html`);
   await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
   await page.click('#s1'); await sleep(120); const ticked = [await pixels(page), await page.locator('#lab.done').count()]; await sleep(2600);
