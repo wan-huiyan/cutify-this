@@ -36,6 +36,8 @@ fs.writeFileSync(path.join(TMP, 'secret-both.html'), page_('', `<input id="f" ty
 
 const wholePage = (htmlAttr, head, body) => `<!doctype html><html${htmlAttr}><head><meta charset="utf-8"><title>smoke</title>${head}</head><body>${body}</body></html>`;
 const SCRIPTS = ['fairy_cursor', 'sparkle_trail', 'scroll_indicator', 'tab_title_peekaboo', 'click_confetti', 'ambient_floaters', 'cute_sounds', 'secret_word', 'sky_switch'];
+// an app that hides its button in its own click handler ("Clear completed"), which runs before the effect's
+fs.writeFileSync(path.join(TMP, 'stamp-gone.html'), page_('', `<button id="s1" data-stamp style="margin:160px;padding:20px">clear</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.style.display = 'none'; })</script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-star.html'), page_(' data-confetti-on="*"', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:100vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-tall.html'), page_('', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:300vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'calm.html'), page_('', `<div style="height:200vh">x</div>${['sparkle_trail', 'ambient_floaters', 'scroll_indicator'].map(f => `<script src="${EX}/${f}.js"></script>`).join('')}`));
@@ -199,6 +201,16 @@ try {
   report(st2.includes('Paid!'), 'sparkle stamp: the label text comes from the attribute value', JSON.stringify(st2));
   await sleep(1700);
   report((await stampsNow()).length === 0, 'sparkle stamp: labels remove themselves');
+  await ctx.close();
+
+  // 8b. the stamp lands where the button was, even when the page hides it on the same click
+  ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
+  page = await ctx.newPage();
+  await page.goto(`${ORIGIN}/__tmp__/stamp-gone.html`);
+  const was = await page.locator('#s1').boundingBox();
+  await page.click('#s1'); await sleep(450);
+  const at = await page.evaluate(() => { const r = document.querySelector('.stp-stamp').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+  report(Math.hypot(at[0] - was.x - was.width / 2, at[1] - was.y - was.height / 2) < 20, 'sparkle stamp: a button hidden by its own click still gets the stamp where it was', `${at.map(Math.round)}`);
   await ctx.close();
 
   // 9. data-stamp under reduced motion: the label appears (no slam), no confetti
