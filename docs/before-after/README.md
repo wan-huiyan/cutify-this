@@ -20,7 +20,7 @@ none; the icon in the right-hand tab is the app's real [`favicon.svg`](favicon.s
 `sparkle-that-page` suggests `data-stamp` for "done" buttons, so `data-stamp="Done!"` was first put on **Clear completed**.
 The stamp landed half off the top-left corner of the window. The app hides that button in its own click handler, and the
 effect reads the button's position after that, when a hidden element reports `0, 0`. The stamp was taken out of this recording.
-Until `click_confetti.js` handles it, use `data-stamp` only on a button that stays on screen after the click.
+Version 1.9.1 of `sparkle-that-page` reads the position first, so the stamp now stays where the button was.
 
 ## Record it again
 

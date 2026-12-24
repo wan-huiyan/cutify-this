@@ -2,6 +2,8 @@
 
 Newest first. The skill itself is in `SKILL.md`.
 
+- **v1.9.1** (2026-12-24) — A stamp (`data-stamp`) stays where its button was when the page hides or removes the button on the
+  same click. It used to land in the top-left corner. Found on TodoMVC's "Clear completed" button.
 - **v1.9.0** (2026-12-24) — `examples/demo.html` is retired. Everything it did is on the
   [live page](https://wan-huiyan.github.io/cutify-this/site/), which shows every effect: sounds, the secret word, the tab that says
   "come back", the pastel trim and the sun and moon switch are now tiles there, and **Copy my setup** gives the lines for
