@@ -204,7 +204,7 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 | 🪄 | Fairy-wand cursor | `fairy_cursor.js` | `data-wand` = star · magical · wizard · garden · cosmic · candy · crystal · moon · ocean · lollipop · pixel · paw · pencil · paintbrush · net · bubble · dango · dumpling · fishing · mushroom · icepop · dandelion · honey; `data-wand-palette` picks 1 of 3 each; follows light and dark pages ([see all 69](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html)) |
 | ✨ | Sparkle trail | `sparkle_trail.js` | `data-trail` = ducklings · train · kitten · plane · yarn · ribbon (follow you) · paws · webfeet · hops (left behind) · bubbles · petals · leaves · notes · dandelion (drift) · sparkle · star · heart · pixel · glints ([try them](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html)); `data-trail-density="storm"` for the dense version |
 | 📜 | Scroll buddy | `scroll_indicator.js` | `data-scroll` = ring · comet · mascot (a cat, bunny, bear, frog, koala, octopus or sloth climber) · sprout · rocket · caterpillar · moon · balloon · boba · bookworm · snail · spider · train · puffer; each one moves, holds on during a fast scroll and cheers at the bottom ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html)) |
-| 🐱 | Slider buddy | `slider_buddy.js` | `data-buddy` = any of the 40 characters in adopt-that-buddy, on an `<input type="range">` or a `<progress>`; `data-buddy-moods="sad,hmm,happy,party"`, `data-buddy-wear="crown"` ([drag them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html)) |
+| 🐱 | Slider buddy | `slider_buddy.js` | `data-buddy` = any of the 40 characters in adopt-that-buddy, on an `<input type="range">` or a `<progress>`; `data-buddy-moods="sad,hmm,happy,party"`, `data-buddy-wear="crown"`, `data-buddy-sign="Thanks"` for the words on a held `sign` ([drag them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html)) |
 | 👀 | Tab-title peekaboo | `tab_title_peekaboo.js` | `data-peekaboo-msg`, `data-peekaboo-favicon` |
 | 🎉 | Click confetti | `click_confetti.js` | `data-confetti` = heart · star · confetti · paper · ribbon · sprinkles · petal · leaf · snow · bubble · note · paw · pixel · cookie · strawberry · cherry · mushroom · bonbon · fish · letter · crown · plane · tulip · cloud · ladybird · duck · butterfly; 3 palettes each; `data-confetti-motion` = burst · fountain · rain · pop · parachute · swirl · cannons ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html)) |
 | 🌸 | Ambient floaters | `ambient_floaters.js` | `data-floaters` = sakura · leaves · snowflake · bubbles · dust · fairydust · fireflies · dandelion · lanterns · stars · clouds · hearts · paperplanes · jellyfish · goldfish · umbrellas · butterflies · ghosts · kites · notes · planets · teabags, in three depth layers ([see them all](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html)) |
@@ -591,7 +591,7 @@ Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feat
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 940 checks:
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 942 checks:
 
 - **Favicons:** the checker's 21-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).
@@ -612,7 +612,7 @@ One script runs every check, on every push and pull request (the **tests** badge
   motions and the floaters' depth layers move the way they say; the scroll companions track progress and hold on
   during a fast scroll; and the old names still work. Each check was shown to fail when its feature is broken.
 - **Buddies on a page (32 checks):** every character, mood and garment draws whole, the form guard and toasts never block a click, and `destroy()` leaves the page as it was.
-- **Slider buddies (35 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
+- **Slider buddies (37 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
   real input still work, right-to-left and disabled sliders behave, and reduced motion changes only the face.
 - **Landing pages (55 checks):** both landing pages offer every family and draw the whole collection with the real
   effects; a tap puts that design on the page; the shelves really appear when scrolled to; a double-click or five

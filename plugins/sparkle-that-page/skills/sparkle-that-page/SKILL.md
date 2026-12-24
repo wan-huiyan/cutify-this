@@ -400,7 +400,9 @@ element, not on `<html>`. **Gallery:** `examples/buddies.html`.
 
 - `data-buddy`: `cat` (default) or any of the 40 characters drawn in the sibling skill `adopt-that-buddy`: animals, food and
   things (`fox`, `penguin`, `boba`, `cactus`, `robot`…). `SparkleThatPage.sliderBuddy.buddies` lists them.
-- `data-buddy-wear="crown"`: one of 21 hats, scarves and glasses.
+- `data-buddy-wear="crown"`: one of 21 hats, scarves and glasses, or something to hold (`sign`, `balloon`, `gift`…).
+- `data-buddy-sign="Thanks"`: the words on `data-buddy-wear="sign"`, up to 6 letters (default `Hi`). The sign reaches 28px past the
+  right end of the slider (0.44 of `--buddy-size`), so leave that much room there or the word is cut off at the edge of a phone.
 - `data-buddy-moods`: its faces from the low end to the high end (default `sleepy,happy,focus,love,party`). The first shows
   only at the very start, the last only at the very end; the others share the middle. Fifteen faces, among them: `sleepy` `happy`
   `focus` `hmm` `worried` `sad` `wow` `love` `party` `whee` `dizzy`.
@@ -486,7 +488,7 @@ exposes `start()` / `destroy()` on `window.SparkleThatPage.<name>`:
 | `fairy_cursor.js` | wand cursor + glowing wand over clickables; light/dark from the page | `data-wand` (23 families, section 1), `data-wand-palette`; `--stp-wand`, `--stp-wand-link` |
 | `sparkle_trail.js` | mouse trail | `data-trail` (19 kinds, section 2), `data-trail-density` (storm), `data-palette` |
 | `scroll_indicator.js` | scroll depth; cheers (`is-end`) at the bottom | `data-scroll` (14 kinds, section 3), `data-scroll-mascot` (7 climbers) |
-| `slider_buddy.js` | a character on a slider or progress bar (`SparkleThatPage.sliderBuddy`) | on the element: `data-buddy` (40 characters), `data-buddy-moods` (15 faces), `data-buddy-wear` (21) |
+| `slider_buddy.js` | a character on a slider or progress bar (`SparkleThatPage.sliderBuddy`) | on the element: `data-buddy` (40 characters), `data-buddy-moods` (15 faces), `data-buddy-wear` (21, plus things to hold), `data-buddy-sign` (words on the sign) |
 | `tab_title_peekaboo.js` | tab blur message | `data-peekaboo-msg`, `data-peekaboo-favicon` |
 | `click_confetti.js` | click burst + rubber-stamp | `data-stamp` (label text; default "Done!"), `data-confetti` (27 families), `data-confetti-palette`, `data-confetti-motion` (7 motions), `data-confetti-on` (`*` = every click; default `[data-celebrate], [data-confetti]`), `data-palette` |
 | `ambient_floaters.js` | background layer | `data-floaters` (22 families), `data-floaters-count`, `data-palette` |
