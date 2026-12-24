@@ -30,7 +30,8 @@
  *   rotated rubber-stamp label that lands on it with a squash, plus a confetti burst from burst(x, y). It works with
  *   or without data-confetti-on, and replaces the normal burst for that click. The label is decorative (aria-hidden)
  *   and removes itself after ~1.6 s; it takes its color from --stp-c1, and it follows its element if the page scrolls
- *   meanwhile. Reduced motion: the label just appears and is removed again after the same ~1.6 s — no slam, no fade,
+ *   meanwhile. If your own handler calls stopPropagation(), the click never gets here: call burst(x, y) yourself.
+ *   Reduced motion: the label just appears and is removed again after the same ~1.6 s — no slam, no fade,
  *   no confetti.
  * Reduced motion: exactly one small drawn shape (the family's) fades in place at the click point (~400 ms, no movement).
  * API: SparkleThatPage.clickConfetti.start() / .destroy() / .burst(x, y [, { family, palette, motion }]) / .active()
@@ -408,18 +409,33 @@
     later(function () { follow(); burst(cx, cy); }, 220); // on the landing
   }
 
-  var before = new WeakMap();  // per click: the stamp button and its middle, read before the page's own handler can hide, move or remove it
-  function onPress(e) {
-    var st = e.target.closest && e.target.closest("[data-stamp]"), r = st && st.getBoundingClientRect();
-    if (st) before.set(e, { el: st, x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  // Nearest match once the page's own handlers have run. If what was clicked is gone (the page removed the button, or swapped the icon
+  // or label inside it: "Copy" becomes "Copied!"), look along the path the click took: for that button, not for a list around it.
+  function hit(e, sel) {
+    var t = e.target, is = Element.prototype.matches;
+    if (t.isConnected && t.closest) return t.closest(sel);
+    return e.composedPath().find(function (n) { return n.nodeType === 1 && is.call(n, sel) && (!n.isConnected || is.call(n, "button,a,label,summary,[role=button]")); });
   }
+  var before = new WeakMap();  // per click: the stamp button (or what was pressed) and its middle, before the page's handler can hide, move or remove it
+  function onPress(e) {
+    var p = hit(e, "[data-stamp]") || e.target, r = p.getBoundingClientRect && p.getBoundingClientRect();
+    if (r && (r.width || r.height)) before.set(e, { el: p, x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  }
+  // A click on a <label>'s text is followed by a click on its checkbox. If the target holds both, celebrate once: on the second click,
+  // when the box has its new state, or on the first if the second never gets here (stopped, disabled, or its row is gone).
+  // If the page replaced the box on that second click, the mark found on the first still counts.
+  var held = null;
   function onClick(e) {
-    var st = e.target.closest && e.target.closest("[data-stamp]"), b = before.get(e);
-    if (b && (st === b.el || (!st && b.el.hasAttribute("data-stamp")))) { stamp(b.el, b.x, b.y); return; }
-    if (st) { stamp(st); return; }
-    var on = ds.confettiOn || DEFAULT_ON;
-    if (on !== "*") { var t = e.target.closest && e.target.closest(on); if (!t || t === document.documentElement) return; } // <html data-confetti> is the variant, not a target
-    burst(e.clientX, e.clientY);
+    var at = { x: e.clientX, y: e.clientY }, mid = before.get(e) || at, was = held && held.box === e.target ? held : null;
+    if (was) { was.off = true; at = was.at; mid = was.mid; }
+    held = null;
+    var st = hit(e, "[data-stamp]") || (mid.el && mid.el.hasAttribute("data-stamp") ? mid.el : null), on = ds.confettiOn || DEFAULT_ON, t = st || (on === "*" ? root : hit(e, on) || (was && !e.target.isConnected && was.t.closest(on)));
+    if (!t || (!st && on !== "*" && t === root)) return; // <html data-confetti> is the variant, not a target
+    function go() { if (st) stamp(st, mid.x, mid.y); else burst(at.x, at.y); }
+    var l = hit(e, "label"), box = l && l.control;
+    if (!box || box.contains(e.target) || !t.contains(box)) { go(); return; }
+    var h = held = { box: box, at: at, mid: mid, t: t };
+    later(function () { if (held === h) held = null; if (!h.off) go(); }, 0);
   }
   function onEnd(e) { if (e.target === root || e.target === document.body) repaint(); }  // a background transition
 
@@ -449,7 +465,7 @@
     if (mq.removeEventListener) mq.removeEventListener("change", repaint); else mq.removeListener(repaint);
     mq = null;
     cancelAnimationFrame(raf); raf = 0; parts = [];
-    timers.forEach(clearTimeout); timers = [];
+    timers.forEach(clearTimeout); timers = []; held = null;
     stamps.forEach(function (s) { s.off(); s.el.remove(); }); stamps = [];
     cv.remove(); cv = null;
   }
