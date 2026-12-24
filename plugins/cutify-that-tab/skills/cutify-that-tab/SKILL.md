@@ -15,7 +15,7 @@ description: |
   recipe, the dark-mode pair and cache-busting. Skip for a corporate or
   photographic logo.
 author: Huiyan Wan
-version: 1.15.2
+version: 1.15.3
 date: 2026-12-23
 ---
 

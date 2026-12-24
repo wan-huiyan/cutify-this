@@ -339,10 +339,9 @@
         if (!isOpen()) return;
         if (e.key === "Escape") { e.preventDefault(); setOpen(false); return; }
         if (e.key !== "Tab") return;
-        var f = focusables(), first = f[0], last = f[f.length - 1], a = document.activeElement;
-        if (!panel.contains(a)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
-        else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+        // every step is ours: Safari's own Tab skips buttons, so waiting for "the last one" would let focus out
+        var f = focusables(), i = f.indexOf(document.activeElement), n = f.length;
+        e.preventDefault(); f[i < 0 ? (e.shiftKey ? n - 1 : 0) : (i + (e.shiftKey ? n - 1 : 1)) % n].focus();
       });
 
       // ---- drive the existing panel ----
