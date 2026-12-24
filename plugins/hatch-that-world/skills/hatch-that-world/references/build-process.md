@@ -5,6 +5,8 @@ A small new page does not need it: the short steps under "The build process" in 
 
 These are the habits that kept a 6,000-line single file from breaking.
 
+- **Every look in the brief** (the worlds, the mascot, the caterpillar) was chosen from an options page the owner
+  ticked and pasted back.
 - **A dated plan file per change** (`YYYY-MM-DD-plan-<thing>.md`) with the owner's words, what it is, the rules,
   and the checks.
 - **One agent at a time on the shared file**, top tier, because the builder is one big file and two agents would
