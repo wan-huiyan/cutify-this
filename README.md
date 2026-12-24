@@ -36,7 +36,8 @@ Swap in any name from the table below, then ask in plain words.
 
 ```bash
 claude plugin marketplace add wan-huiyan/cutify-this
-for p in sparkle-that-page cutify-that-tab adopt-that-buddy inspire-that-deck hatch-that-world pop-that-readme cutify-that-terminal; do
+for p in sparkle-that-page cutify-that-tab adopt-that-buddy inspire-that-deck \
+  hatch-that-world pop-that-readme cutify-that-terminal; do
   claude plugin install "$p@wan-huiyan-cutify-this"
 done
 ```
@@ -51,7 +52,7 @@ done
 | 🐾 | [**adopt-that-buddy**](#-adopt-that-buddy--a-character-with-a-job) | "add a little animal to this page" | 40 drawn characters with 15 moods, clothes and props, for empty states, forms, cards and toasts; or as a plain SVG | [dress one](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) |
 | 🎟️ | [**inspire-that-deck**](#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template) | "make my slides cute" | principles plus 27 deck elements shown working (tape, a stamp, an XP bar, a penguin holding your number, a jar that fills…), each with when it fits and when to skip it | [gallery](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) |
 | 🐛 | [**hatch-that-world**](#-hatch-that-world--your-app-as-a-little-world) | "make this dashboard cute, like the morning brief" | your data drawn as a scene, switchable worlds, a mascot with moods | [morning-fairy](https://github.com/wan-huiyan/morning-fairy) |
-| 🪄 | [**pop-that-readme**](#-pop-that-readme--a-readme-that-pops) | "give my README a glow-up" | an 11-section front page in this house style, a fill-in template, and 26 drawn dividers, badges and banners | this page |
+| 🪄 | [**pop-that-readme**](#-pop-that-readme--a-readme-that-pops) | "give my README a glow-up" | the opening that fits (a GIF, a small film, or a before and after), a page recorder, a README checker, and 26 drawn dividers, badges and banners | this page |
 | ⌨️ | [**cutify-that-terminal**](#️-cutify-that-terminal--a-cute-terminal-that-provably-renders) | "make my terminal prettier" | a theme, a rounded Nerd Font, a Starship prompt, and a check for `?` boxes | macOS + zsh |
 
 🪱 **wiggle-that-diagram** (captioned explainer animations for slide decks and reports) now lives in its own repo,
@@ -110,8 +111,9 @@ press **Copy my setup** for the exact lines to paste.
 
 ```text
 You:    make the "mark as done" button feel good
-Claude: [adds data-stamp="Done!" and click_confetti.js, so a click lands a stamp with a small burst;
-         keeps confetti off every other click, since this is an all-day tool]
+Claude: [adds data-stamp="Done!" and click_confetti.js, so a click lands a stamp with
+         a small burst; keeps confetti off every other click, since this is an all-day
+         tool]
 ```
 
 <details><summary>🎛️ Every effect, its file and its options</summary>
@@ -197,10 +199,11 @@ browser screenshots: `python3 docs/icon-check/make_icon_check.py` rebuilds it.)
 
 ```
 You:    the browser tab is a blank square. can you put something cute in there?
-Claude: [picks 3 buddies that fit the app and draws one NES outline icon, runs the checker,
-         shows you all four at real tab size]
+Claude: [picks 3 buddies that fit the app and draws one NES outline icon, runs the
+         checker, shows you all four at real tab size]
 You:    the NES one
-Claude: [writes static/favicon.svg, wires the <link>, checks it on all 4 tab colours] Done. It passes on all four.
+Claude: [writes static/favicon.svg, wires the <link>, checks it on all 4 tab colours]
+         Done. It passes on all four.
 ```
 
 <details><summary>🖼️ All 102 starters</summary>
@@ -390,8 +393,9 @@ content, then borrows a piece only where a slide has a moment it fits.
 
 ```text
 You:    make my team retro deck cute
-Claude: [writes each slide's point first, then picks three pieces from the gallery: a stamp on the one decision,
-         torn paper for a customer's quote, a sticky note for next time; rebuilds them in your deck's colours]
+Claude: [writes each slide's point first, then picks three pieces from the gallery: a
+         stamp on the one decision, torn paper for a customer's quote, a sticky note
+         for next time; rebuilds them in your deck's colours]
 ```
 
 ---
@@ -416,8 +420,9 @@ starts from it:
 
 ```text
 You:    make my sales dashboard cute, like the morning brief
-Claude: [picks the axis (the last 30 days) and draws it as a garden: revenue is the hill's height, deals are
-         flowers, the mascot's mood follows the target; shows you an options page with your real numbers first]
+Claude: [picks the axis (the last 30 days) and draws it as a garden: revenue is the
+         hill's height, deals are flowers, the mascot's mood follows the target; shows
+         you an options page with your real numbers first]
 ```
 
 Needs Node, Playwright and Chrome for the scripts. Pairs with sparkle-that-page and cutify-that-tab.
@@ -426,16 +431,21 @@ Needs Node, Playwright and Chrome for the scripts. Pairs with sparkle-that-page 
 
 ## 🪄 pop-that-readme — a README that pops
 
-The skill behind *this* page. It gives Claude a recipe and a fill-in template for a cute, high-signal front page:
+<p align="center">
+  <img src="docs/readme/pop-film.svg" width="800" alt="A small film. A cat visits the README of crumbly, a made-up app: a wall of grey text. It gets sleepy and walks off. Someone types: give my README a glow-up. Three openings appear, how it looks, what it does, that it works, and the middle one, a short story, is picked. The page comes back with a picture of dough rising until a bell says Ready, one promise, an install line, and the long parts folded away. Three checks are ticked, and the cat comes back and loves it."/>
+  <br/><sub>What it does, in 40 seconds. It is an animated SVG of 55 KB, <a href="docs/readme/scenes/pop_film.py">drawn by one script</a> you can copy.</sub>
+</p>
+
+The skill behind *this* page. It starts from one question, what does a visitor need to see, and builds the page around the answer:
 
 | | Feature | The specifics |
 |---|---|---|
-| 🧱 | **An 11-section recipe** | hero → badges → one bold promise → captioned demo → why → feature table → install → usage → contributors → limitations → footer |
-| 🖼️ | **Ready-made heroes** | an ASCII box hero that works anywhere, and a copy-paste pixel-SVG hero |
-| ✍️ | **Voice rules** | the promise is one bold sentence; every claim earns a number; emoji as signposts, not decoration; a real limitations section |
-| ☑️ | **A pre-ship checklist** | first screen has the hero, 3+ badges and the promise; a visual project's first screen moves; every GIF links live and fits the budget; no 404 badges; badges are honest |
-| 🎞️ | **Show it moving** | a visual project's first screen is a GIF of it moving, linked to a live page; several styles get a gallery, one GIF tile each; `record_gif.py` records it at or under 4 MB a GIF |
-| 🤖 | **Hand-drawn status badges** | drawn pills for claims no service can measure, never a fake live metric; sized to sit in a shields.io row, readable on GitHub light and dark; 3 examples to copy |
+| 🎬 | **Three openings, pick one** | how it looks: a GIF of it moving, linked live · what it does: a small film, like the one above or [rewind-that-call's scrapbook](https://github.com/wan-huiyan/rewind-that-call) · that it works better: before and after, like [wiggle-that-diagram's](https://github.com/wan-huiyan/wiggle-that-diagram) |
+| 🎞️ | **A recorder** | `record_gif.py` films a page at or under 4 MB: it clicks, drags, types and scrolls, with a pointer you can see |
+| 🔎 | **A checker** | `check_readme.py` finds pictures that are missing, empty or blank at the start, dead links inside the repo and cut-off code; then it opens the page on GitHub and lists every picture that did not load |
+| 🧺 | **A tidy-up for long READMEs** | one overview, one order, one picture per point, lookup tables folded |
+| ✍️ | **Voice rules** | the promise is one bold sentence; every claim earns a number; a real limitations section |
+| 🤖 | **Hand-drawn status badges** | drawn pills for claims no service can measure, never a fake live metric; 3 examples to copy |
 
 <p align="center">
   <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/badges/robot-vouched.svg" height="24" alt="Robot vouched: an agent saw it work in a browser"/>
@@ -453,8 +463,9 @@ The skill behind *this* page. It gives Claude a recipe and a fill-in template fo
 
 ```text
 You:    give my README a glow-up, it's a wall of text
-Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feature table,
-         moves the long install notes into a fold, and adds a limitations section]
+Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feature
+         table, moves the long install notes into a fold, and adds a limitations
+         section]
 ```
 
 ---
@@ -478,8 +489,9 @@ when your `font-family` is wrong. The terminal you configured looks perfect; onl
 
 ```text
 You:    make my terminal prettier
-Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the diff, sets up Starship,
-         then runs verify-glyphs.sh on your real prompt] PASS: every icon is drawn by the Nerd Font.
+Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the diff,
+         sets up Starship, then runs verify-glyphs.sh on your real prompt] PASS: every
+         icon is drawn by the Nerd Font.
 ```
 
 > ⚠️ **One of these is not like the others.** The other skills drop a file into your project and you undo them by
@@ -515,7 +527,7 @@ Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the di
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 981 checks.
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 983 checks.
 
 <details><summary>What each one proves</summary>
 

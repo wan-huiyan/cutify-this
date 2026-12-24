@@ -159,6 +159,8 @@ fi
 
 echo "== pop-that-readme"
 check "pop: record_gif.py --self-test (cursor path starts, ends on target, stays in view, same seed same path)" "$PY" $POP/examples/record_gif.py --self-test
+check "pop: check_readme.py --self-test (a tidy README is clean, every slip is caught)" "$PY" $POP/examples/check_readme.py --self-test
+check "pop: this README has no broken, empty or huge picture, no dead link inside the repo, no missing alt text" "$PY" $POP/examples/check_readme.py README.md
 js_syntax "pop: node --check pieces/make-banner.mjs" $POP/examples/pieces/*.mjs
 browser_suite "pop: README pieces test" tests/readme_pieces_smoke.mjs
 

@@ -1,7 +1,7 @@
 {
   "name": "pop-that-readme",
-  "description": "Author a cute, high-signal GitHub README in a polished house style: a pixel/arcade hero, a badge row, a bold one-line value prop, a captioned demo image, an emoji feature table, a copy-paste install block, a contributors shoutout, and an honest limitations section. Ships a fill-in template, 26 drawn pieces (dividers, badges, banners you can name) + baked-in hero recipes (ASCII + pixel SVG).",
-  "version": "1.8.0",
+  "description": "Author a cute, high-signal GitHub README in a polished house style: a pixel/arcade hero, a badge row, a bold one-line value prop, the opening that fits (a GIF of it moving, a small film of what it does, or a before and after), an emoji feature table, a copy-paste install block, a contributors shoutout, and an honest limitations section. Ships a fill-in template, 26 drawn pieces (dividers, badges, banners you can name) + baked-in hero recipes, a page recorder, and a checker for the slips a quick look misses.",
+  "version": "1.9.0",
   "author": { "name": "Huiyan Wan" },
   "repository": "https://github.com/wan-huiyan/cutify-this",
   "license": "MIT",

@@ -26,6 +26,9 @@ Key script (--keys), comma separated, each step "ACTION:SECONDS-TO-WAIT-AFTER":
     ArrowRight*14:1.9       the same step 14 times
     click=#start:1.5        glide the cursor to the first element matching a CSS selector, then click it
     move=#card:1.2          glide to it and hover, no click (shows hover effects)
+    scroll=#prices:1.2      scroll smoothly until that element is near the top (scroll=0 goes back to the top)
+    drag=#thumb>>160x0:1.5  press on it, drag it 160 px right and 0 px down, let go
+    type=magic:2            type a word, one letter at a time, into whatever has the focus
     wait:3                  just wait
     A glide takes 0.5 to 0.8 s depending on distance, and that time is part of the step's
     wait, so the next step still fires on the same timetable.
@@ -37,11 +40,18 @@ Cursor
     puts a two-ring ripple where it clicks. The real mouse makes the same moves in small
     steps, so hover effects and mouse-following effects (a sparkle trail) show too. The path
     comes from a seeded generator, so the same command draws the same path every run.
+    If the page sets its own pointer picture (cursor: url(...), a wand or a paw), that picture is
+    drawn in place of the arrow, wherever the page would show it.
     If the page hides the pointer itself (computed cursor: none on html, body or the
     target, as sparkle-that-page's fairy cursor does), the arrow is not drawn, since the page
     draws its own; the real mouse still moves. --cursor off keeps the old behaviour: no
     glide, a plain click. --cursor on always draws the arrow. Run --self-test for the offline
     check of the path maths.
+
+Flat drawings
+    --flat keeps drawn art, pastel pages and small coloured text clean: no dot pattern over plain areas, and
+    the palette is built from whole frames instead of only from what moves. Leave it off for photos and
+    gradients. --scale 2 films at double resolution, so text stays sharp when --width shrinks it.
 
 Size budget
     Every visitor downloads every GIF that autoplays, so keep each GIF at or under
@@ -61,9 +71,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import collections
 import math
 import pathlib
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -72,27 +84,33 @@ import time
 import zlib
 
 MB = 1_000_000  # decimal megabytes, as macOS Finder reports file sizes
+TARGETED = ("click", "move", "scroll", "drag", "type")  # steps written KIND=ARGUMENT:SECONDS
+BLANK = 0.985   # a first frame with this share of one colour shows the reader nothing
 
 
 def parse_keys(spec: str) -> list[tuple[str, str, float]]:
     """'ArrowRight*3:2,click=#a:1,wait:2' -> [('key','ArrowRight',2.0), ...]"""
     steps: list[tuple[str, str, float]] = []
-    for part in [p.strip() for p in spec.split(",") if p.strip()]:
-        action, _, secs = part.rpartition(":")
-        if not action:
-            action, secs = part, "2"
-        wait = float(secs)
+    rest = spec.strip()
+    while rest:
+        # a click=, type= ... step runs up to its own ":SECONDS", so its text or selector may hold commas and colons
+        m = re.match(r"((?:%s)=(?:(?!,\s*(?:(?:%s)=|wait\b)).)+?):(\d+(?:\.\d+)?)\s*(?:,|$)" % (("|".join(TARGETED),) * 2), rest)
+        m = m or re.match(r"([^,]+?)(?::(\d+(?:\.\d+)?))?\s*(?:,|$)", rest)
+        if not m:
+            sys.exit(f"cannot read the key script at {rest!r}")
+        action, wait, rest = m.group(1).strip(), float(m.group(2) or 2), rest[m.end():].strip()
         times = 1
-        if "*" in action and not action.startswith(("click=", "move=")):
+        kind, eq, arg = action.partition("=")
+        if "*" in action and not (eq and kind in TARGETED):
             action, n = action.rsplit("*", 1)
             times = int(n)
         for _ in range(times):
             if action == "wait":
                 steps.append(("wait", "", wait))
-            elif action.startswith("click="):
-                steps.append(("click", action[len("click="):], wait))
-            elif action.startswith("move="):
-                steps.append(("move", action[len("move="):], wait))
+            elif eq and kind in TARGETED:
+                if kind == "drag" and not re.fullmatch(r".+>>-?\d+x-?\d+", arg):
+                    sys.exit(f"drag needs SELECTOR>>RIGHTxDOWN in px, e.g. drag=#thumb>>160x0:1.5 (got {arg!r})")
+                steps.append((kind, arg, wait))
             else:
                 steps.append(("key", action, wait))
     return steps
@@ -151,7 +169,7 @@ def cursor_path(start, end, vw, vh, seed, steps):
 CURSOR_JS = r"""
 (() => {
   if (window.__rgCursor) return;
-  let x = -100, y = -100, on = false, root, arrow;
+  let x = -100, y = -100, on = false, root, arrow, own, was = '';
   const make = () => {
     root = document.createElement('div');
     root.setAttribute('aria-hidden', 'true');
@@ -160,9 +178,19 @@ CURSOR_JS = r"""
       '<path d="M3.1 2.2 Q2.8 11 3 19.6 Q3.2 20.3 3.9 19.7 L7.4 16.1 L10.1 21.9 Q10.4 22.5 11.1 22.2 L12.9 21.3 Q13.5 21 13.2 20.4 L10.6 14.9 L15.9 14.7 Q16.9 14.6 16.2 13.8 L3.9 2 Q3.2 1.5 3.1 2.2 Z" ' +
       'fill="#1d1b2e" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>';
     arrow = root.firstChild;
+    own = root.appendChild(new Image()); own.style.cssText = 'position:absolute;display:none;max-width:none';
     document.documentElement.appendChild(root);
   };
-  const place = () => { if (root) root.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
+  // the page's own pointer picture (cursor: url(...)) takes the arrow's place wherever the page would show it
+  const dress = () => {
+    const e = on && document.elementFromPoint(x, y); if (!e) return;
+    const m = getComputedStyle(e).cursor.match(/^url\("((?:[^"\\]|\\.)*)"\)(?: ([\d.]+) ([\d.]+))?/), k = m ? m[0] : '';
+    if (k === was) return; was = k;
+    arrow.style.display = m ? 'none' : ''; own.style.display = m ? 'block' : 'none';
+    if (m) { own.src = m[1]; own.style.left = -(m[2] || 0) + 'px'; own.style.top = -(m[3] || 0) + 'px'; }
+  };
+  const place = () => { if (root) { root.style.transform = 'translate(' + x + 'px,' + y + 'px)'; dress(); } };
+  setInterval(dress, 80);   // a click can change the pointer without moving it
   addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; place(); }, true);
   addEventListener('mousedown', () => {
     if (!on) return;
@@ -218,20 +246,31 @@ def self_test() -> int:
     expect(parse_keys("move=#a:1,click=.b:2,ArrowRight*2:1") ==
            [("move", "#a", 1.0), ("click", ".b", 2.0), ("key", "ArrowRight", 1.0), ("key", "ArrowRight", 1.0)],
            "parse_keys does not read move= and click=")
+    expect(parse_keys("scroll=#b:1.2,drag=#t>>-40x0:1.5,type=a*b:2") ==
+           [("scroll", "#b", 1.2), ("drag", "#t>>-40x0", 1.5), ("type", "a*b", 2.0)],
+           "parse_keys does not read scroll=, drag= and type=")
+    expect(parse_keys("type=hello, world:2,click=#a, #b:1,click=li:nth-child(2):1.5,click=.c,wait:1,Enter") ==
+           [("type", "hello, world", 2.0), ("click", "#a, #b", 1.0), ("click", "li:nth-child(2)", 1.5), ("click", ".c", 2.0), ("wait", "", 1.0), ("key", "Enter", 2.0)],
+           "parse_keys cuts text or selectors at a comma or colon")
+    try:
+        parse_keys("drag=#t:1")
+        expect(False, "drag= without a distance is accepted")
+    except SystemExit:
+        pass
     for line in bad:
         print("FAIL", line)
     print("self-test:", "FAILED" if bad else f"ok ({len(cases)} paths, determinism, bounds, arc, settle, glide time, parse_keys)")
     return 1 if bad else 0
 
 
-async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cursor=False):
+async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cursor=False, scale=1.0):
     from playwright.async_api import async_playwright
 
     shots: list[tuple[float, pathlib.Path]] = []
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()
         ctx = await browser.new_context(viewport={"width": w, "height": h},
-                                        device_scale_factor=1, reduced_motion="no-preference")
+                                        device_scale_factor=scale, reduced_motion="no-preference")
         if cursor:
             await ctx.add_init_script(CURSOR_JS)
         page = await ctx.new_page()
@@ -243,6 +282,7 @@ async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cur
         await page.mouse.move(*pos)  # park the pointer away from hover effects
 
         stop = asyncio.Event()
+        still = asyncio.Lock()   # a picture taken in the middle of a scroll shows a sticky header in the wrong place
 
         async def grabber():
             t0 = time.monotonic()
@@ -254,7 +294,8 @@ async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cur
                     await asyncio.sleep(delay)
                 ts = time.monotonic() - t0
                 path = frames_dir / f"raw{len(shots):05d}.jpg"
-                await page.screenshot(path=str(path), type="jpeg", quality=92)
+                async with still:
+                    await page.screenshot(path=str(path), type="jpeg", quality=92)
                 shots.append((ts, path))
                 k = max(k + 1, int((time.monotonic() - t0) * fps))  # skip ticks we missed
 
@@ -272,11 +313,23 @@ async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cur
         if poster_raw:
             await page.screenshot(path=str(poster_raw))
 
+        async def bring(sel):
+            """Scroll the target into view between two pictures, never during one."""
+            loc = page.locator(sel).first
+            try:
+                await loc.wait_for(state="attached", timeout=8000)
+            except Exception:
+                stop.set()
+                sys.exit(f"nothing on the page matches {sel!r} (waited 8 s)")
+            async with still:
+                await loc.scroll_into_view_if_needed()
+                await page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            return loc
+
         async def glide_to(sel, idx, wait, at):
             """Move the real mouse to the middle of `sel` along the arc. Returns the end point."""
             nonlocal pos
-            loc = page.locator(sel).first
-            await loc.scroll_into_view_if_needed()
+            loc = await bring(sel)
             box = await loc.bounding_box()
             if not box:
                 sys.exit(f"step {idx + 1}: {sel!r} has no visible box to move to")
@@ -302,11 +355,48 @@ async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cur
             if kind == "key":
                 await page.keyboard.press(arg)
             elif kind in ("click", "move") and not cursor:
+                await bring(arg)
                 await (page.click(arg) if kind == "click" else page.hover(arg))
             elif kind in ("click", "move"):
                 x, y = await glide_to(arg, idx, wait, at)
                 if kind == "click":
                     await page.mouse.click(x, y, delay=70)
+            elif kind == "drag":
+                sel, _, by = arg.rpartition(">>")
+                dx, dy = (int(v) for v in by.split("x"))
+                if cursor:
+                    x, y = await glide_to(sel, idx, wait * 0.45, at)
+                else:
+                    await page.hover(sel)
+                    box = await page.locator(sel).first.bounding_box()
+                    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+                await page.mouse.down()
+                begin, secs = max(at + wait * 0.45, time.monotonic() - start), wait * 0.45
+                for i in range(1, 41):
+                    u = i / 40
+                    e = u * u * (3 - 2 * u)
+                    await until(begin + secs * u)
+                    await page.mouse.move(x + dx * e, y + dy * e)
+                await page.mouse.up()
+                pos = (x + dx, y + dy)
+            elif kind == "type":
+                gap = min(0.26, wait * 0.7 / max(1, len(arg)))
+                for i, ch in enumerate(arg):
+                    await until(at + gap * i)
+                    await page.keyboard.press("Space" if ch == " " else ch)
+            elif kind == "scroll":
+                y0, y1 = await page.evaluate("""(to) => { const max = document.documentElement.scrollHeight - innerHeight;
+                    const e = /^\\d+$/.test(to) ? null : document.querySelector(to);
+                    if (!e && !/^\\d+$/.test(to)) return [scrollY, null];
+                    return [scrollY, Math.min(max, Math.max(0, e ? e.getBoundingClientRect().top + scrollY - 40 : +to))]; }""", arg)
+                if y1 is None:
+                    sys.exit(f"step {idx + 1}: nothing on the page matches {arg!r}")
+                secs, u = wait * 0.8, 0.0
+                while u < 1:   # by the clock, not a step count: a slow picture skips steps instead of stretching the film
+                    u = min(1.0, max(0.0, (time.monotonic() - start - at) / secs)) if secs else 1.0
+                    async with still:   # wait two frames, until the scrolled page has been painted
+                        await page.evaluate("(y) => { scrollTo({top: y, behavior: 'instant'}); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }",
+                                            y0 + (y1 - y0) * u * u * (3 - 2 * u))
             at += wait
         await until(at + tail)
         stop.set()
@@ -317,8 +407,9 @@ async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cur
     return shots
 
 
-def resample(shots, fps, out_dir: pathlib.Path) -> int:
-    """Pick, for each output tick, the captured frame nearest in time. Returns frame count."""
+def resample(shots, fps, out_dir: pathlib.Path, open_at=0.0) -> int:
+    """Pick, for each output tick, the captured frame nearest in time. Returns frame count.
+    open_at turns the loop so that it begins that many seconds in, and what came before plays last."""
     for f in out_dir.glob("f*.jpg"):
         f.unlink()
     duration = shots[-1][0]
@@ -328,14 +419,22 @@ def resample(shots, fps, out_dir: pathlib.Path) -> int:
         t = i / fps
         while j + 1 < len(shots) and abs(shots[j + 1][0] - t) <= abs(shots[j][0] - t):
             j += 1
-        (out_dir / f"f{i:05d}.jpg").symlink_to(shots[j][1])
+        (out_dir / f"f{(i - round(open_at * fps)) % n:05d}.jpg").symlink_to(shots[j][1])
     return n
 
 
-def encode(seq_dir, fps, width, colors, out: pathlib.Path):
+def flat_share(picture) -> float:
+    """How much of a picture's first frame is one colour, 0 to 1. A GIF that opens blank looks broken."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(picture), "-frames:v", "1", "-vf", "scale=160:-2:flags=neighbor",
+                          "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
+    px = [(raw[i] >> 4, raw[i + 1] >> 4, raw[i + 2] >> 4) for i in range(0, len(raw) - 2, 3)]
+    return collections.Counter(px).most_common(1)[0][1] / len(px) if px else 1.0
+
+
+def encode(seq_dir, fps, width, colors, out: pathlib.Path, flat=False):
     graph = (f"scale={width}:-2:flags=lanczos,split[a][b];"
-             f"[a]palettegen=max_colors={colors}:stats_mode=diff[p];"
-             f"[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle")
+             f"[a]palettegen=max_colors={colors}:stats_mode={'full' if flat else 'diff'}[p];"
+             f"[b][p]paletteuse=dither={'none' if flat else 'bayer:bayer_scale=5'}:diff_mode=rectangle")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps),
                     "-i", str(seq_dir / "f%05d.jpg"), "-filter_complex", graph,
                     "-loop", "0", str(out)], check=True)
@@ -356,7 +455,11 @@ def main():
     ap.add_argument("--poster", help="also write the first settled frame as a PNG")
     ap.add_argument("--cursor", choices=("auto", "on", "off"), default="auto",
                     help="drawn pointer that glides to click=/move= targets: auto = when the key script has "
-                         "a click or move step (default); off = no glide, plain click")
+                         "a click, move or drag step (default); off = no glide, plain click")
+    ap.add_argument("--open-at", type=float, default=0.0, metavar="SECONDS",
+                    help="begin the loop at this second instead of the first, so the picture shown while it loads is a good one")
+    ap.add_argument("--flat", action="store_true", help="drawn art and plain colours: no dither, palette from whole frames")
+    ap.add_argument("--scale", type=float, default=1.0, help="film at this many device pixels per CSS px (default 1; 2 = sharper text)")
     ap.add_argument("--self-test", action="store_true", help="check the cursor path maths offline and exit")
     a = ap.parse_args()
 
@@ -368,7 +471,7 @@ def main():
         sys.exit("ffmpeg not found on PATH")
     w, h = (int(x) for x in a.size.lower().split("x"))
     steps = parse_keys(a.keys)
-    pointing = any(k in ("click", "move") for k, _, _ in steps)
+    pointing = any(k in ("click", "move", "drag") for k, _, _ in steps)
     cursor = a.cursor == "on" or (a.cursor == "auto" and pointing)
     out = pathlib.Path(a.out).expanduser().resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -376,7 +479,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="record_gif_") as tmp:
         tmp = pathlib.Path(tmp)
         poster_raw = tmp / "poster.png" if a.poster else None
-        shots = asyncio.run(capture(to_url(a.page), w, h, a.fps, a.lead, steps, a.tail, tmp, poster_raw, cursor))
+        shots = asyncio.run(capture(to_url(a.page), w, h, a.fps, a.lead, steps, a.tail, tmp, poster_raw, cursor, a.scale))
         span = shots[-1][0] - shots[0][0]
         got = (len(shots) - 1) / span if span else 0
         print(f"captured {len(shots)} frames in {span:.1f} s ({got:.1f}/s achieved, {a.fps}/s asked)")
@@ -395,8 +498,8 @@ def main():
 
         limit = a.max_mb * MB
         for n, (fps, width, colors) in enumerate(tries):
-            frames = resample(shots, fps, tmp)
-            encode(tmp, fps, width, colors, out)
+            frames = resample(shots, fps, tmp, a.open_at)
+            encode(tmp, fps, width, colors, out, a.flat)
             size = out.stat().st_size
             if size <= limit or n == len(tries) - 1:
                 break
@@ -405,6 +508,10 @@ def main():
             print(f"  settled on {fps} fps, {width} px, {colors} colours (asked {a.fps} fps, {a.width} px)")
         if size > limit:
             print(f"  warning: still {size / MB:.2f} MB, over {a.max_mb} MB. Shorten the key script.")
+
+        share = flat_share(out)
+        if share >= BLANK:
+            print(f"  warning: the first frame is {share:.0%} one colour. Readers see it while the GIF loads: begin the loop on something with --open-at SECONDS.")
 
         if a.poster:
             poster = pathlib.Path(a.poster).expanduser().resolve()
