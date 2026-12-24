@@ -27,8 +27,8 @@
     {
       "name": "pop-that-readme",
       "source": "./plugins/pop-that-readme",
-      "description": "Author a cute, high-signal GitHub README in a polished house style: pixel/arcade hero, badge row, bold value-prop, emoji feature table, copy-paste install block, contributors shoutout, honest limitations. Ships a fill-in template, 26 drawn pieces (dividers, badges, banners) + baked-in hero recipes.",
-      "version": "1.8.0"
+      "description": "Author a cute, high-signal GitHub README: the opening that fits (a GIF of it moving, a small film of what it does, or a before and after), badge row, bold value-prop, emoji feature table, copy-paste install block, honest limitations. Ships a fill-in template, a page recorder, a README checker and 26 drawn pieces (dividers, badges, banners).",
+      "version": "1.9.0"
     },
     {
       "name": "cutify-that-terminal",

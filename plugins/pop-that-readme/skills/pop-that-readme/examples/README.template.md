@@ -1,13 +1,29 @@
 <!-- pop-that-readme — fill-in template. Replace every <PLACEHOLDER>, delete unused
      sections, then run the quality checklist in SKILL.md. -->
 
-<!-- Hero: if the project has anything visual or animated, show it MOVING — a GIF linked to a
-     live page (see "Show it moving" in SKILL.md; record it with examples/record_gif.py).
-     Only a project with nothing to show uses the static fallback: <img src="docs/hero.svg" width="520" alt="..."/> -->
+<!-- Opening: keep ONE of the three, by what a visitor needs to see (SKILL.md, "First: what does a visitor need to see?").
+     Nothing to show at all? Use the static fallback: <img src="docs/hero.svg" width="520" alt="..."/> -->
+
+<!-- A. How it looks: a GIF of it moving, linked to a live page (record it with examples/record_gif.py). -->
 <p align="center">
   <a href="<LIVE-DEMO-URL>"><img src="docs/readme/hero.gif" width="720" alt="<WHAT MOVES, IN ONE SENTENCE>" /></a>
   <br/><sub><WHAT THE READER IS WATCHING.> <a href="<LIVE-DEMO-URL>">Try it live →</a></sub>
 </p>
+
+<!-- B. What it does: a small film, 3 to 7 captioned steps (references/small-films.md). -->
+<p align="center">
+  <img src="docs/readme/how-it-works.svg" width="800" alt="<EVERY STEP, IN ONE PARAGRAPH>" />
+  <br/><sub><WHAT IT SHOWS, IN ONE LINE.> The project in it is made up.</sub>
+</p>
+
+<!-- C. That it works better: before and after, both real. -->
+<table>
+<tr><th width="50%">Before</th><th width="50%">After</th></tr>
+<tr>
+<td><img src="docs/readme/before.png" width="100%" alt="<THE PROBLEM YOU CAN SEE>" /></td>
+<td><img src="docs/readme/after.gif" width="100%" alt="<THE SAME THING, FIXED>" /></td>
+</tr>
+</table>
 
 <h1 align="center"><PROJECT-NAME> <EMOJI></h1>
 
@@ -20,11 +36,8 @@
 
 > **<ONE BOLD SENTENCE: what it does + for whom, concretely — verbs + a specific.>**
 
-<!-- Several styles or variants? Use a gallery table instead: one GIF tile per style, a <sub> caption
-     and an "open live" link each (see "Show it moving" in SKILL.md). -->
-![<demo alt text>](docs/demo.png)
-
-<sub>☝️ <One line: what the reader is looking at in the demo above.></sub>
+<!-- Several styles or variants? Add a gallery table here: one GIF tile per style, a <sub> caption
+     and an "open live" link each (see "Show it moving" in SKILL.md). Never repeat the opening picture. -->
 
 ---
 
