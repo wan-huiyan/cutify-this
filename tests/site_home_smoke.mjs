@@ -26,6 +26,7 @@ try {
     let b; try { b = await pw[engine].launch(); } catch (e) { if (engine === 'chromium') { console.log('no Chromium for Playwright: ' + e.message.split('\n')[0]); process.exit(2); } console.log(`${engine} is not installed for Playwright: left out`); return; }
     const errs = [], p = await open(b, { viewport: { width: 1280, height: 900 }, colorScheme: 'light' }, errs);
     const faint = await p.evaluate(FAINT); ok(!faint.length, `${engine}: every confetti and floater picture is clearly drawn`, faint);
+    const row = await p.$$eval('#line svg', l => { const y = document.getElementById('line').getBoundingClientRect().bottom; return l.map(s => { const r = s.getBoundingClientRect(); return [Math.round(r.width), Math.round(y - r.bottom)]; }); }); ok(row.length > 4 && row.every(([w, gap]) => w > 40 && w < 130 && gap >= 0 && gap < 20), `${engine}: the characters under the heading stand on their line`, row.slice(0, 3));
     const off = []; for (const [id, name] of [['wands', 'paw'], ['trails', 'ducklings'], ['confetti', 'cookie'], ['floaters', 'jellyfish'], ['scroll', 'bear']]) { await p.click(`#${id} [data-name="${name}"]`); await p.waitForFunction(RUNNING[id], null, { timeout: 5000 }).catch(() => off.push(id)); }
     ok(!off.length, `${engine}: tapping a wand, a trail, confetti, a floater and a scroll companion starts each one`, off);
     await p.click('#tabs [data-name="pixel_fox"]'); ok(await p.evaluate(() => document.querySelector('link[rel=icon]').href.endsWith('/pixel_fox.svg')), `${engine}: tapping a tab icon moves it into the browser tab`);
