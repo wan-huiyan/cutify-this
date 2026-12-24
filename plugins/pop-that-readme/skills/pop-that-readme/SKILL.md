@@ -56,7 +56,7 @@ sections that don't apply, never reorder the top three.
 A README for something visual pops when the first screen **shows the thing working**.
 A still pixel hero and a diagram describe it; a GIF proves it. The
 [cutify-this README](https://github.com/wan-huiyan/cutify-this) is the worked example:
-its hero is a GIF of a landing page with the wand cursor, sparkle trail and confetti
+near the top is a GIF of a landing page with the wand cursor, sparkle trail and confetti
 running, and it links to that page live on GitHub Pages.
 
 **1. Decide what the first screen shows.** If the project has anything visual or
@@ -215,40 +215,29 @@ you use and embed them as base64 `@font-face` (only the characters in the file).
   `@media (prefers-reduced-motion:reduce){*{animation-delay:-35s!important;animation-play-state:paused!important}}`.
 - **Pictures are drawn** (section below): no emoji anywhere in the SVG.
 
-**5b. Or render it as a demo film (MP4 + GIF).** Offer the owner this instead of the SVG
-when the story needs more than keyframes do well: 40 to 60 seconds, dozens of moving pieces
-(dots flying out of a recording to build a person, a waveform that scrolls, questions sorted
-into lanes), an MP4 they also want for slides or Slack, or a sibling repo whose film this one
-should match. The cost is size: a GIF is megabytes, where the SVG is about 150 KB. The
-[clone-an-imposter README](https://github.com/wan-huiyan/clone-an-imposter) is the worked
-example; its source ships in `examples/film/`.
+**Want a rendered film instead?** When the story needs more than keyframes do well (dozens of moving pieces, or an
+MP4 for slides or Slack as well), offer the owner a film made with
+[wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram), a separate skill. Ask it for "an explainer
+film": its style D renders a silent MP4, and is made for 1 to 3 minutes. Install it with two commands:
 
-- **The kit.** `examples/film/kit.js` draws the film as one SVG per frame, each a pure
-  function of time, so two renders are identical. A film calls `setupFilm({durs:[...]})`,
-  then `shot(u => ...)` once per shot, and builds its picture from the kit's shapes: `wave`
-  (a recording), `dotFigure` / `dotTarget` (a person assembling from dots), `bubble`,
-  `avatar`, `docCard`, `tape` (a list), `gauge` (a score), `sticky` (feedback), `track` (a
-  loop), `cap` (the caption, one per shot), plus `cam` for a gentle push. The header and
-  caption sit outside the picture, so a push never covers them; keep pushes under about 5%.
-  Copy `examples/film/` next to the project, keep its fonts with their licence, and rewrite
-  `film.html`'s shots for this project's story (step 1's beats, one shot each).
-- **Check before rendering:** `python3 render.py film.html --check` runs every frame in node.
-  A script error leaves the browser page blank with an unhelpful message; the usual one is a
-  `const` that clashes with a kit name (`CAP`, `T`, `G`, `R`, `C`, `W`, `H`).
-- **Stills, then the film:** `uv run --with playwright python render.py film.html --stills 5.5,16,23`
-  at the last frame of every shot, tiled into one contact sheet; fix, then
-  `... render.py film.html --video docs/demo.mp4 --gif docs/demo.gif` (about two minutes for a
-  minute of film; the GIF steps down frame rate and width until it is under `--max-mb`, 4 by
-  default). Then tile a frame every four seconds of the MP4 itself and look once more: the
-  first clone-an-imposter cut had lane boxes off the right edge and magnifying glasses
-  parked on the text, and both showed only on the sheet.
-- **In the README:** the GIF near the top, linked to the MP4 for full resolution, with one
-  line saying the people and numbers in it are examples.
+```bash
+/plugin marketplace add wan-huiyan/wiggle-that-diagram
+/plugin install wiggle-that-diagram@wan-huiyan-wiggle-that-diagram
+```
+
+The cost is size: a GIF is megabytes, where the SVG is about 150 KB. To make the README's GIF from the MP4:
+
+```bash
+ffmpeg -i docs/demo.mp4 -vf "fps=8,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" docs/demo.gif
+```
+
+Keep it at or under 4 MB (lower `fps` to 6 or 5, then `scale` to 640). Put the GIF near the top, linked to the MP4 for
+full resolution, with one line saying the people and numbers in it are examples:
 
 ```html
 <p align="center">
-  <img src="docs/demo.gif" width="800" alt="Say every shot in one paragraph."/>
-  <br/><sub>53-second demo (<a href="docs/demo.mp4">MP4, full resolution</a>). The people and questions are examples.</sub>
+  <a href="docs/demo.mp4"><img src="docs/demo.gif" width="800" alt="Say every shot in one paragraph."/></a>
+  <br/><sub>Demo film (<a href="docs/demo.mp4">MP4, full resolution</a>). The people and questions are examples.</sub>
 </p>
 ```
 
@@ -403,14 +392,25 @@ Lead with the marketplace add; tuck variants in a `<details>`:
 /plugin install PLUGIN@MARKETPLACE
 ```
 
-<details><summary>Shell form / git clone</summary>
+<details><summary>From a terminal, or copy the skill by hand</summary>
 
 ```bash
 claude plugin marketplace add OWNER/REPO
-git clone https://github.com/OWNER/REPO ~/.claude/skills/REPO
+claude plugin install PLUGIN@MARKETPLACE
+```
+
+Without the plugin system, clone elsewhere and copy the folder that holds `SKILL.md`:
+
+```bash
+git clone --depth 1 https://github.com/OWNER/REPO.git /tmp/REPO
+mkdir -p ~/.claude/skills && cp -R /tmp/REPO/PATH-TO-THE-SKILL-FOLDER ~/.claude/skills/SKILL
 ```
 </details>
 ````
+
+Do not tell people to clone a repo straight into `~/.claude/skills/`: when `SKILL.md` sits in a sub-folder,
+Claude Code does not find it. After filling in the copy form, run it with `HOME` set to an empty folder and check
+that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 
 ## How to apply (existing repo)
 
@@ -458,8 +458,8 @@ git clone https://github.com/OWNER/REPO ~/.claude/skills/REPO
 - [ ] If the README has an intro animation: it tells the user's story in 3 to 5 beats, uses
       real examples paraphrased (with a "details changed" label), matches the project's own
       style, never zooms, freezes for reduced motion, and frames at 800 px and 390 px were
-      looked at with every title in view. If it is a rendered film instead: `--check` passed,
-      the last frame of every shot and a frame every four seconds of the MP4 were looked at,
+      looked at with every title in view. If it is a rendered film instead (wiggle-that-diagram):
+      its per-shot contact sheet and a frame every four seconds of the MP4 were looked at,
       the GIF is at or under 4 MB and links to the MP4.
 - [ ] A real **Limitations** section exists (not omitted).
 - [ ] Badge/owner/repo slugs resolve (no 404 shields).
@@ -474,7 +474,6 @@ git clone https://github.com/OWNER/REPO ~/.claude/skills/REPO
 
 - `README.template.md` — the full fill-in template (every section, `<PLACEHOLDER>`s).
 - `hero_examples.md` — the ASCII box hero + a worked pixel-SVG hero (the fallback), copy-and-edit.
-- `film/` — the demo-film kit (`kit.js`, `render.py`, Outfit fonts with their OFL licence) and a worked 53-second film (`film.html`, the clone-an-imposter demo). See step 5b of the intro animation.
 - `record_gif.py` — records a page or deck as a looping README GIF under a size budget, with a poster PNG and a drawn pointer for click steps (`--self-test` checks its path maths offline).
 - `pieces/` — 10 dividers, 10 badges, 6 banners, a gallery and `make-banner.mjs`.
 - `badges/` — three hand-drawn status-badge SVGs (robot, girl peeking over a wall, teacup) + how-to.
@@ -488,6 +487,9 @@ git clone https://github.com/OWNER/REPO ~/.claude/skills/REPO
 
 ## Changelog
 
+- **v1.8.0** (2026-12-24) — The demo-film kit (`examples/film/`) and step 5b are gone: wiggle-that-diagram makes
+  the film, and one `ffmpeg` line turns its MP4 into a README GIF. The install block now copies the folder that holds
+  `SKILL.md` instead of cloning a whole repo into `~/.claude/skills/`.
 - **v1.7.0** (2026-12-23) — 26 drawn pieces in `examples/pieces/`: dividers, badges, and banners that take your project's name.
 - **v1.6.0** (2026-11-26) — A demo film as the other way to build the intro animation
   (step 5b): the skill ships `examples/film/` (a frame-by-frame SVG film kit, a render

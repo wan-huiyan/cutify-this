@@ -1,8 +1,3 @@
-<p align="center">
-  <a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html"><img src="docs/readme/hero.gif" width="880" alt="A fairy wand glides across the dark purple Aurora landing page leaving a sparkle trail, a click bursts into confetti, and the page scrolls while a cat mascot rides the scroll indicator."/></a>
-  <br/><sub>sparkle-that-page running live on its own landing page: wand cursor, fairy-dust trail, a confetti burst, and the scroll buddy. <a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html">Try it yourself →</a></sub>
-</p>
-
 <h1 align="center">cutify-this ✨</h1>
 <p align="center"><em>Seven Claude Code skills that make the things you build cute, and check that the cute actually works.</em></p>
 
@@ -28,6 +23,11 @@ violet one scores 36.1 and 32.0 and passes. The pass mark was set from a handful
 
 The tabs in the picture are drawn with the checker's own colours. They are not browser screenshots.
 Rebuild it with `python3 docs/icon-check/make_icon_check.py`; the full output is in [`docs/icon-check/output.txt`](docs/icon-check/output.txt).
+
+<p align="center">
+  <a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html"><img src="docs/readme/hero.gif" width="880" alt="A fairy wand glides across the dark purple Aurora landing page leaving a sparkle trail, a click bursts into confetti, and the page scrolls while a cat mascot rides the scroll indicator."/></a>
+  <br/><sub>sparkle-that-page running live on its own landing page: wand cursor, fairy-dust trail, a confetti burst, and the scroll buddy. <a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html">Try it yourself →</a></sub>
+</p>
 
 ## 🚀 Install
 
@@ -591,7 +591,7 @@ Claude: [reads the repo, drafts the hero, badge row, one bold promise and a feat
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 941 checks:
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 940 checks:
 
 - **Favicons:** the checker's 21-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).
@@ -656,7 +656,8 @@ Made by Huiyan Wan with **Claude** (Anthropic) in Claude Code. Version history:
 [cutify-that-tab](plugins/cutify-that-tab/skills/cutify-that-tab/CHANGELOG.md) and
 [sparkle-that-page](plugins/sparkle-that-page/skills/sparkle-that-page/CHANGELOG.md), and the `## Changelog` section at the
 end of the `SKILL.md` for
-[cutify-that-terminal](plugins/cutify-that-terminal/skills/cutify-that-terminal/SKILL.md#changelog) and
+[cutify-that-terminal](plugins/cutify-that-terminal/skills/cutify-that-terminal/SKILL.md#changelog),
+[hatch-that-world](plugins/hatch-that-world/skills/hatch-that-world/SKILL.md#changelog) and
 [pop-that-readme](plugins/pop-that-readme/skills/pop-that-readme/SKILL.md#changelog). For the other skills, see the
 [commit history](https://github.com/wan-huiyan/cutify-this/commits/main); wiggle-that-diagram's history moved with it.
 
