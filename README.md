@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://wan-huiyan.github.io/cutify-this/site/"><img src="docs/readme/hero.gif" width="880" alt="A page of every cute thing in the bundle: a click turns the pointer into a cat's paw, ducklings start to follow it, cookies and ladybirds burst out on a click, then the page flips to dark with the characters still standing in a row"/></a>
+  <a href="https://wan-huiyan.github.io/cutify-this/site/"><img src="docs/readme/hero.gif" width="880" alt="A page of every cute thing in the bundle: a click turns the pointer into a cat's paw, ducklings start to follow it, cookies and ladybirds burst out on a click, then a tap on Copy my setup copies the lines and the page glides down to show them"/></a>
   <br/><sub>Every buddy, wand, trail, confetti, tab icon and slide piece is on one live page. Tap one and it starts; <b>Copy my setup</b> gives you the lines for your own page. <a href="https://wan-huiyan.github.io/cutify-this/site/"><b>Play with them all →</b></a></sub>
 </p>
 
