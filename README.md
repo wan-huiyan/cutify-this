@@ -138,12 +138,7 @@ Wands and most drawn pieces keep their own colours, so a strawberry stays red.
 
 <details><summary>🐱 Slider buddies on real controls</summary>
 
-<table>
-<tr>
-<td width="50%" valign="top"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-real.gif" width="100%" alt="Four dark cards: a frog on How hungry are you, a heart on Tip that parties at 25%, a ghost on Volume that goes dizzy at 100%, and a chick that walks along an upload bar and parties when it is done"/></a><br/><sub>You choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></td>
-<td width="50%" valign="top"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-moods.gif" width="100%" alt="A cat, bunny, chick, frog, ghost, calendar, heart and star go through their faces: happy, heart-eyed, surprised, worried, partying and asleep"/></a><br/><sub>Six of the 15 faces, on eight of the 40 characters. Drawn in code, no images to load.</sub></td>
-</tr>
-</table>
+<p align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-real.gif" width="640" alt="Four dark cards: a frog on How hungry are you, a heart on Tip that parties at 25%, a ghost on Volume that goes dizzy at 100%, and a chick that walks along an upload bar and parties when it is done"/></a><br/><sub>You choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></p>
 </details>
 
 **Cute, but considerate.** The skill decides *how often* an effect fires before how it looks (the "delight budget",
