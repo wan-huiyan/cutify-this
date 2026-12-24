@@ -87,7 +87,8 @@ Each picture below is the skill's own work. Click one to try it or read more.
 
 Eleven self-contained, **zero-dependency** effects: one short vanilla file each, no npm, no build. Wire them with `<script>` / `<link>`,
 then choose options with `data-*` attributes on `<html>`. On the [live page](https://wan-huiyan.github.io/cutify-this/site/), tap what you like,
-then press **Copy my setup** for the exact lines to paste.
+then press **Copy my setup** for the exact lines to paste. To see it on an app these skills did not build, here is
+[TodoMVC before and after](docs/before-after/), with the whole change and the one thing that went wrong.
 
 <table>
 <tr>
@@ -527,7 +528,7 @@ Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the di
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,012 checks.
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,013 checks.
 
 <details><summary>What each one proves</summary>
 

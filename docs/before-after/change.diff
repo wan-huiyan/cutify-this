@@ -1,0 +1,24 @@
+--- a/index.html
++++ b/index.html
+@@ -1,5 +1,5 @@
+ <!DOCTYPE html>
+-<html lang="en" data-framework="javascript-es5">
++<html lang="en" data-framework="javascript-es5" data-confetti-on=".todo-list .toggle:checked">
+     <head>
+         <meta charset="UTF-8" />
+         <meta name="description" content="A TodoMVC written with JavaScript es5 features." />
+@@ -8,6 +8,7 @@
+         <title>TodoMVC: JavaScript Es5</title>
+         <link rel="stylesheet" href="base.css" />
+         <link rel="stylesheet" href="index.css" />
++        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+     </head>
+     <body>
+         <section class="todoapp">
+@@ -53,5 +54,6 @@
+         <script src="view.js"></script>
+         <script src="controller.js"></script>
+         <script src="app.js"></script>
++        <script src="click_confetti.js"></script>
+     </body>
+ </html>

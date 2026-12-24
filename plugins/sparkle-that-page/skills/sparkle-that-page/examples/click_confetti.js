@@ -382,7 +382,7 @@
   var T = "translate(-50%,-50%) ";
   function stamp(target) {
     var cx, cy;
-    function centre() { if (!target.isConnected) return; var r = target.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+    function centre() { var r = target.getBoundingClientRect(); if (!r.width && !r.height) return; /* hidden or removed: stay where it was */ cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
     centre();
     var s = document.createElement("span");
     s.className = "stp-stamp";
@@ -425,7 +425,7 @@
     cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483602";
     size(); addEventListener("resize", size, { passive: true });
     document.body.appendChild(cv);
-    addEventListener("click", onClick, { passive: true });
+    addEventListener("click", onClick, { passive: true, capture: true });  // before the page's own handler can hide the button
     repaint();
     mo = new MutationObserver(repaint);  // never starts the frame loop: it only updates the light/dark flag
     mo.observe(root, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
@@ -437,7 +437,7 @@
   function destroy() {
     document.removeEventListener("DOMContentLoaded", start);
     if (!cv) return;
-    removeEventListener("click", onClick); removeEventListener("resize", size);
+    removeEventListener("click", onClick, true); removeEventListener("resize", size);
     mo.disconnect(); mo = null; removeEventListener("load", repaint); root.removeEventListener("transitionend", onEnd);
     if (mq.removeEventListener) mq.removeEventListener("change", repaint); else mq.removeListener(repaint);
     mq = null;
