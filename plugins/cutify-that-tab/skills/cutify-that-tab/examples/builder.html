@@ -61,7 +61,7 @@
                border-radius:10px; background:var(--card); transition:border-color .15s, background-color .15s; }
   .opt input:hover + .card { border-color:var(--line-strong); }
   .opt input:checked + .card { border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
-  .opt input:focus-visible + .card { outline:2px solid var(--accent); outline-offset:2px; }
+  .opt input:focus-visible + .card, [data-keys] .opt input:focus + .card { outline:2px solid var(--accent); outline-offset:2px; }
   .subjects .card { flex-direction:column; gap:4px; padding:10px 6px 8px; font-size:12px; }
   .thumb { width:32px; height:32px; flex:none; }
   .style-card span { font-size:14px; line-height:1.3; }
@@ -207,6 +207,9 @@
 
 <script src="buddy_icons.js"></script>
 <script>
+/* Safari does not count a radio reached with the arrow keys as :focus-visible, so remember that keys are in use */
+addEventListener("keydown", () => { document.documentElement.dataset.keys = ""; }, true);
+addEventListener("pointerdown", () => { delete document.documentElement.dataset.keys; }, true);
 "use strict";
 /* ============================================================== subjects
    One 16×16 cell map per subject. Roles: B body · A ear/accent · E eye · H blush · M mouth · L light detail

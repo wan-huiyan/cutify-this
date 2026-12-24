@@ -33,7 +33,7 @@
   .slides .tile{padding:0 0 10px;overflow:hidden} .slides img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#f5ebe4}
   .icons{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px} .icons .tile{min-height:64px;padding:8px;border-radius:14px} .icons img{width:40px;height:40px} .icons [data-name$="_dark"]{background:#202124}
   .long{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))} .long .tile{min-height:92px}
-  .bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:8px 8px 8px 18px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:15px} .bar[hidden]{display:none}
+  .bar{position:fixed;inset:auto 12px 16px;margin-inline:auto;width:fit-content;z-index:30;display:flex;align-items:center;gap:12px;max-width:100%;box-sizing:border-box;padding:8px 8px 8px 18px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:15px} .bar[hidden]{display:none}
   .bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bar button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--bg);color:var(--fg);font-weight:600}
   pre{margin:16px 0 0;padding:18px 20px;border-radius:18px;background:#2b201b;color:#fff3e4;overflow:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}
   footer.in{padding-block:64px 112px}

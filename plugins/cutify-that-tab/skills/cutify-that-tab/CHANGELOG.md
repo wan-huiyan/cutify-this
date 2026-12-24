@@ -3,6 +3,10 @@
 Newest first. The skill itself is in `SKILL.md`; diagnosis and field-testing detail is in
 `references/troubleshooting.md`.
 
+## v1.15.3 (2026-12-24)
+
+- The favicon builder shows its focus ring in Safari too when you move between characters with the arrow keys.
+
 ## v1.15.2 (2026-12-24)
 
 - Seven icons redrawn, with the same names, so pages that use them need no change: `pixel_bear`, `pixel_corgi`, `pixel_fox`,
