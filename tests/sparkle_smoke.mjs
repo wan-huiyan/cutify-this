@@ -42,10 +42,19 @@ for (const [name, act] of [['removed', 's1.remove()'], ['moved', "s1.insertAdjac
   fs.writeFileSync(path.join(TMP, `stamp-${name}.html`), page_('', `<button id="s1" data-stamp style="margin:100px 160px;padding:20px">clear</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { ${act}; })</script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-toggle.html'), page_('', `<button id="s1" style="margin:160px;padding:20px">done</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.toggleAttribute('data-stamp'); })</script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-other.html'), page_('', `<button id="s1" data-stamp style="margin:160px;padding:20px">save</button><a id="dl" href="#file">file</a><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.style.display = 'none'; dl.click(); })</script>`));
-// the page swaps the label that was clicked, sets data-stamp and hides the button on one click, or puts data-stamp on a label with a checkbox
+// the page swaps the label that was clicked, sets data-stamp and hides the button on one click, or puts data-stamp on a label with a checkbox whose own click may never arrive
 fs.writeFileSync(path.join(TMP, 'stamp-swap.html'), page_('', `<button id="s1" data-celebrate style="margin:160px;padding:20px"><i>Copy</i></button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.innerHTML = '<b>Copied!</b>'; })</script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-late.html'), page_('', `<button id="s1" style="margin:160px;padding:20px">pay</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.dataset.stamp = 'Paid!'; s1.style.display = 'none'; })</script>`));
-fs.writeFileSync(path.join(TMP, 'stamp-label.html'), page_('', `<label data-stamp style="display:block;margin:160px"><input type="checkbox"><i id="s1">task</i></label><script src="${EX}/click_confetti.js"></script><script src="${EX}/cute_sounds.js"></script>`));
+const LABEL = (js, attr = 'data-stamp') => page_('', `<div id="list"><label id="lab" ${attr} style="display:block;margin:160px"><input type="checkbox"><i id="s1">task</i></label></div><script src="${EX}/click_confetti.js"></script><script src="${EX}/cute_sounds.js"></script><script>const box = document.querySelector('input'); ${js}</script>`);
+const LABELS = {
+  plain: '', stopped: `box.addEventListener('click', (e) => e.stopPropagation())`, redrawn: `list.addEventListener('click', () => { list.innerHTML = '<p>done</p>'; })`,
+  hidden: `lab.addEventListener('click', () => { lab.style.display = 'none'; })`, disabled: `list.innerHTML = '<fieldset disabled>' + list.innerHTML + '</fieldset>'`,
+};
+for (const [name, js] of Object.entries(LABELS)) fs.writeFileSync(path.join(TMP, `label-${name}.html`), LABEL(js));
+// "done" follows the checkbox: only ticking it celebrates; a card that moves counts for the list it lands in; an id that shadows a method name
+fs.writeFileSync(path.join(TMP, 'label-state.html'), LABEL(`lab.addEventListener('click', () => lab.classList.toggle('done', box.checked))`, '').replace('<html', '<html data-confetti-on=".done"'));
+fs.writeFileSync(path.join(TMP, 'stamp-cards.html'), page_('', `<div id="todo" style="padding:40px"><button id="s1" style="padding:20px">card</button></div><div id="done" data-celebrate style="padding:40px"></div><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => (s1.parentNode.id === 'todo' ? done : todo).append(s1))</script>`));
+fs.writeFileSync(path.join(TMP, 'stamp-names.html'), page_('', `<ul id="matches"></ul><form><input name="matches"><button type="button" id="s1" data-celebrate style="margin:160px;padding:20px"><i>Copy</i></button></form><script>window.closest = [];</script><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.innerHTML = '<b>Copied!</b>'; })</script>`));
 fs.writeFileSync(path.join(TMP, 'state.html'), page_(' data-confetti-on=".done"', `<button id="s1" style="margin:160px;padding:20px">done</button><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => { s1.classList.toggle('done'); })</script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-star.html'), page_(' data-confetti-on="*"', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:100vh"></div><script src="${EX}/click_confetti.js"></script>`));
 fs.writeFileSync(path.join(TMP, 'stamp-tall.html'), page_('', `<button id="s1" data-stamp style="margin:60px;padding:20px">stamp</button><div style="height:300vh"></div><script src="${EX}/click_confetti.js"></script>`));
@@ -253,18 +262,40 @@ try {
   report(swapped > 0 && await page.locator('#s1 b').count() === 1, 'sparkle confetti: fires when the click swaps the label inside the button', `${swapped} pixels`);
   await ctx.close();
 
-  // 8b4. a click on a label's text comes again as a click on its checkbox: one stamp and one chime, not two
+  // 8b4. a click on a label's text comes again as a click on its checkbox: one stamp and one chime, not two, and not none when the second is lost
   ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
   await ctx.addInitScript(() => { localStorage.setItem('stp:sound', 'on'); window.__notes = 0; const s = OscillatorNode.prototype.start; OscillatorNode.prototype.start = function (...a) { window.__notes++; return s.apply(this, a); }; });
+  for (const name of Object.keys(LABELS)) {
+    page = await ctx.newPage();
+    await page.goto(`${ORIGIN}/__tmp__/label-${name}.html`);
+    await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti && window.SparkleThatPage.sounds);
+    const lab = await page.locator('#lab').boundingBox(), txt = await page.locator('#s1').boundingBox();
+    await page.mouse.click(txt.x + txt.width / 2, txt.y + txt.height / 2); await sleep(350);
+    const n = await page.locator('.stp-stamp').count(), notes = await page.evaluate(() => window.__notes), s = n && await page.locator('.stp-stamp').first().boundingBox();
+    const off = s ? Math.round(Math.hypot(s.x + s.width / 2 - lab.x - lab.width / 2, s.y + s.height / 2 - lab.y - lab.height / 2)) : -1;
+    report(n === 1 && notes === 3 && off >= 0 && off < 12, `sparkle stamp: a label with a checkbox (${name}) gets one stamp and one chime, in place`, `${n} stamps, ${notes} notes, ${off} px off`);
+    await page.close();
+  }
   page = await ctx.newPage();
-  await page.goto(`${ORIGIN}/__tmp__/stamp-label.html`);
-  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti && window.SparkleThatPage.sounds);
-  await page.click('#s1'); await sleep(350);
-  const textClick = [await page.locator('.stp-stamp').count(), await page.evaluate(() => window.__notes), await page.locator('input').isChecked()];
-  await page.evaluate(() => { window.SparkleThatPage.clickConfetti.destroy(); window.SparkleThatPage.clickConfetti.start(); window.__notes = 0; });
-  await page.click('input'); await sleep(350);
-  const boxClick = [await page.locator('.stp-stamp').count(), await page.evaluate(() => window.__notes)];
-  report(textClick[0] === 1 && textClick[2] && boxClick[0] === 1 && textClick[1] > 0 && textClick[1] === boxClick[1], 'sparkle stamp: a label with a checkbox gets one stamp and one chime, on its text as on its box', `${textClick.join(", ")} then ${boxClick.join(", ")}`);
+  await page.goto(`${ORIGIN}/__tmp__/label-state.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
+  await page.click('#s1'); await sleep(120); const ticked = [await pixels(page), await page.locator('#lab.done').count()]; await sleep(2600);
+  const settled = await pixels(page); await page.click('#s1'); await sleep(120); const unticked = [await pixels(page), await page.locator('#lab.done').count()];
+  report(ticked[0] > 0 && ticked[1] === 1 && settled === 0 && unticked[0] === 0 && unticked[1] === 0, 'sparkle confetti: a label that marks a task done fires when it is ticked, not when it is unticked', `${ticked} then ${unticked}`);
+  await ctx.close();
+
+  // 8b5. a card moved by its own click counts for the list it lands in; a page with an id or a field called "matches" still works
+  ctx = await browser.newContext({ viewport: { width: 800, height: 600 } });
+  page = await ctx.newPage();
+  await page.goto(`${ORIGIN}/__tmp__/stamp-cards.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
+  await page.click('#s1'); await sleep(80); const movedIn = await pixels(page); await sleep(2600);
+  const quiet = await pixels(page); await page.click('#s1'); await sleep(80); const movedOut = await pixels(page);
+  report(movedIn > 0 && quiet === 0 && movedOut === 0, 'sparkle confetti: a card fires when it moves into the celebrated list, not when it moves out', `${movedIn} then ${movedOut} pixels`);
+  await page.goto(`${ORIGIN}/__tmp__/stamp-names.html`);
+  await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti);
+  await page.click('#s1 i'); await sleep(80); const named = await pixels(page);
+  report(named > 0, 'sparkle confetti: fires on a page with an id and a form field called "matches"', `${named} pixels`);
   await ctx.close();
 
   // 8c. a selector for a state that the page sets on the click fires on the click that sets it, not on the one that clears it

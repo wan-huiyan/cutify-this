@@ -409,25 +409,32 @@
     later(function () { follow(); burst(cx, cy); }, 220); // on the landing
   }
 
-  // Nearest match on the click's own path. The path still holds the button when the page's handler has removed it, or swapped the
-  // icon or label inside it that was clicked ("Copy" becomes "Copied!"); closest() from e.target would miss both.
-  function hit(e, sel) { return e.composedPath().find(function (n) { return n.matches && n.matches(sel); }); }
-  // A click on a <label>'s text comes again as a click on its checkbox: if el holds both, only the second one counts.
-  function comesAgain(e, el) {
-    var l = hit(e, "label"), c = l && l.control;
-    return !!c && !c.disabled && !e.defaultPrevented && l.contains(c) && el.contains(c) && !hit(e, "a[href],button,input,select,textarea");
+  // Nearest match once the page's own handlers have run. If what was clicked is gone (the page removed the button, or swapped the icon
+  // or label inside it: "Copy" becomes "Copied!"), look along the path the click took instead.
+  function hit(e, sel) {
+    var t = e.target;
+    if (t.isConnected && t.closest) return t.closest(sel);
+    return e.composedPath().find(function (n) { return n.nodeType === 1 && Element.prototype.matches.call(n, sel); });
   }
   var before = new WeakMap();  // per click: the middle of what was pressed, read before the page's own handler can hide, move or remove it
   function onPress(e) {
     var p = hit(e, "[data-stamp]") || e.target, r = p.getBoundingClientRect && p.getBoundingClientRect();
-    if (r) before.set(e, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    if (r && (r.width || r.height)) before.set(e, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   }
+  // A click on a <label>'s text is followed by a click on its checkbox. If the target holds both, celebrate once: on the second click,
+  // which knows the new state, or on the first if the second never gets here (stopped, disabled, or its row is gone).
+  var held = null;
   function onClick(e) {
-    var st = hit(e, "[data-stamp]"), b = before.get(e) || { x: e.clientX, y: e.clientY };
-    if (st) { if (!comesAgain(e, st)) stamp(st, b.x, b.y); return; }
-    var on = ds.confettiOn || DEFAULT_ON, t = on === "*" ? root : hit(e, on);
-    if (!t || (on !== "*" && t === root) || comesAgain(e, t)) return; // <html data-confetti> is the variant, not a target
-    burst(e.clientX, e.clientY);
+    var at = { x: e.clientX, y: e.clientY }, mid = before.get(e) || at;
+    if (held && held.box === e.target) { held.off = true; at = held.at; mid = held.mid; }
+    held = null;
+    var st = hit(e, "[data-stamp]"), on = ds.confettiOn || DEFAULT_ON, t = st || (on === "*" ? root : hit(e, on));
+    if (!t || (on !== "*" && t === root)) return; // <html data-confetti> is the variant, not a target
+    function go() { if (st) stamp(st, mid.x, mid.y); else burst(at.x, at.y); }
+    var l = hit(e, "label"), box = l && l.control;
+    if (!box || box.contains(e.target) || !t.contains(box)) { go(); return; }
+    var h = held = { box: box, at: at, mid: mid };
+    later(function () { if (!h.off) go(); }, 0);
   }
   function onEnd(e) { if (e.target === root || e.target === document.body) repaint(); }  // a background transition
 

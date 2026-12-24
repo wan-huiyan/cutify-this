@@ -88,26 +88,36 @@
   }
   function setEnabled(on) { enabled = !!on; store(enabled ? "on" : "off"); if (started) paint(); }
 
-  // hit() and comesAgain() are the same as in click_confetti.js, so a sound plays exactly when a stamp or a burst does
-  function hit(e, sel) { return e.composedPath().find(function (n) { return n.matches && n.matches(sel); }); }
-  function comesAgain(e, el) {
-    var l = hit(e, "label"), c = l && l.control;
-    return !!c && !c.disabled && !e.defaultPrevented && l.contains(c) && el.contains(c) && !hit(e, "a[href],button,input,select,textarea");
+  // Nearest match once the page's own handlers have run. If what was clicked is gone (the page removed the button, or swapped the icon
+  // or label inside it: "Copy" becomes "Copied!"), look along the path the click took instead.
+  function hit(e, sel) {
+    var t = e.target;
+    if (t.isConnected && t.closest) return t.closest(sel);
+    return e.composedPath().find(function (n) { return n.nodeType === 1 && Element.prototype.matches.call(n, sel); });
   }
   function eligible(e) { // mirrors click_confetti.js: the data-confetti-on selector, or the default one ("*" is not sound-worthy)
     var el = hit(e, ds.confettiOn && ds.confettiOn !== "*" ? ds.confettiOn : DEFAULT_ON);
     return el && el !== document.documentElement ? el : null;
   }
   function later(fn, ms) { var id = setTimeout(function () { timers.splice(timers.indexOf(id), 1); fn(); }, ms); timers.push(id); }
+  var held = null;  // as in click_confetti.js: a click on a <label>'s text and the one that follows on its checkbox chime once
   function onClick(e) {
     if (hit(e, "[data-sound-toggle]")) { setEnabled(!enabled); if (enabled) play("on"); return; }
     var cc = window.SparkleThatPage && window.SparkleThatPage.clickConfetti;
     if (!enabled || !cc || !cc.active || !cc.active()) return; // sounds follow confetti: not running (even if destroy()ed with its key left behind), no chime
+    if (held && held.box === e.target) held.off = true;
+    held = null;
     var el = hit(e, "[data-stamp]") || eligible(e);
-    if (!el || comesAgain(e, el)) return;
-    if (el.hasAttribute("data-stamp")) { later(function () { play("chime"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220); return; }
-    if (el.hasAttribute("data-celebrate")) { play("tick"); later(function () { play("chime"); }, 90); }
-    else play("chime");
+    if (!el) return;
+    function go() {
+      if (el.hasAttribute("data-stamp")) { later(function () { play("chime"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220); return; }
+      if (el.hasAttribute("data-celebrate")) { play("tick"); later(function () { play("chime"); }, 90); }
+      else play("chime");
+    }
+    var l = hit(e, "label"), box = l && l.control;
+    if (!box || box.contains(e.target) || !el.contains(box)) { go(); return; }
+    var h = held = { box: box };
+    later(function () { if (!h.off) go(); }, 0);
   }
   function onReady() { build(); paint(); }
 

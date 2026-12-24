@@ -528,7 +528,7 @@ Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the di
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,021 checks.
+One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,028 checks.
 
 <details><summary>What each one proves</summary>
 
