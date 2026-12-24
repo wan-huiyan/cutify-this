@@ -423,17 +423,18 @@
   }
   // A click on a <label>'s text is followed by a click on its checkbox. If the target holds both, celebrate once: on the second click,
   // when the box has its new state, or on the first if the second never gets here (stopped, disabled, or its row is gone).
+  // If the page replaced the box on that second click, the mark found on the first still counts.
   var held = null;
   function onClick(e) {
-    var at = { x: e.clientX, y: e.clientY }, mid = before.get(e) || at;
-    if (held && held.box === e.target) { held.off = true; at = held.at; mid = held.mid; }
+    var at = { x: e.clientX, y: e.clientY }, mid = before.get(e) || at, was = held && held.box === e.target ? held : null;
+    if (was) { was.off = true; at = was.at; mid = was.mid; }
     held = null;
-    var st = hit(e, "[data-stamp]") || (mid.el && mid.el.hasAttribute("data-stamp") ? mid.el : null), on = ds.confettiOn || DEFAULT_ON, t = st || (on === "*" ? root : hit(e, on));
+    var st = hit(e, "[data-stamp]") || (mid.el && mid.el.hasAttribute("data-stamp") ? mid.el : null), on = ds.confettiOn || DEFAULT_ON, t = st || (on === "*" ? root : hit(e, on) || (was && !e.target.isConnected && was.t.closest(on)));
     if (!t || (on !== "*" && t === root)) return; // <html data-confetti> is the variant, not a target
     function go() { if (st) stamp(st, mid.x, mid.y); else burst(at.x, at.y); }
     var l = hit(e, "label"), box = l && l.control;
     if (!box || box.contains(e.target) || !t.contains(box)) { go(); return; }
-    var h = held = { box: box, at: at, mid: mid };
+    var h = held = { box: box, at: at, mid: mid, t: t };
     later(function () { if (held === h) held = null; if (!h.off) go(); }, 0);
   }
   function onEnd(e) { if (e.target === root || e.target === document.body) repaint(); }  // a background transition
@@ -464,7 +465,7 @@
     if (mq.removeEventListener) mq.removeEventListener("change", repaint); else mq.removeListener(repaint);
     mq = null;
     cancelAnimationFrame(raf); raf = 0; parts = [];
-    timers.forEach(clearTimeout); timers = [];
+    timers.forEach(clearTimeout); timers = []; held = null;
     stamps.forEach(function (s) { s.off(); s.el.remove(); }); stamps = [];
     cv.remove(); cv = null;
   }

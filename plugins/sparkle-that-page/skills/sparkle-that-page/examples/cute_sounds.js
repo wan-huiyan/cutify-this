@@ -105,10 +105,10 @@
     if (hit(e, "[data-sound-toggle]")) { setEnabled(!enabled); if (enabled) play("on"); return; }
     var cc = window.SparkleThatPage && window.SparkleThatPage.clickConfetti;
     if (!enabled || !cc || !cc.active || !cc.active()) return; // sounds follow confetti: not running (even if destroy()ed with its key left behind), no chime
-    if (held && held.box === e.target) held.off = true;
+    var was = held && held.box === e.target ? held : null; if (was) was.off = true;
     held = null;
-    var el = hit(e, "[data-stamp]") || eligible(e);
-    if (!el) return;
+    var el = hit(e, "[data-stamp]") || eligible(e) || (was && !e.target.isConnected && was.el.closest("[data-stamp]," + (ds.confettiOn && ds.confettiOn !== "*" ? ds.confettiOn : DEFAULT_ON)));
+    if (!el || el === document.documentElement) return;
     function go() {
       if (el.hasAttribute("data-stamp")) { later(function () { play("chime"); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220); return; }
       if (el.hasAttribute("data-celebrate")) { play("tick"); later(function () { play("chime"); }, 90); }
@@ -116,7 +116,7 @@
     }
     var l = hit(e, "label"), box = l && l.control;
     if (!box || box.contains(e.target) || !el.contains(box)) { go(); return; }
-    var h = held = { box: box };
+    var h = held = { box: box, el: el };
     later(function () { if (held === h) held = null; if (!h.off) go(); }, 0);
   }
   function onReady() { build(); paint(); }

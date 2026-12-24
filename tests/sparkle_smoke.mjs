@@ -51,6 +51,8 @@ const LABELS = {
   hidden: `lab.addEventListener('click', () => { lab.style.display = 'none'; })`, disabled: `list.innerHTML = '<fieldset disabled>' + list.innerHTML + '</fieldset>'`,
 };
 for (const [name, js] of Object.entries(LABELS)) fs.writeFileSync(path.join(TMP, `label-${name}.html`), LABEL(js));
+// the mark is on the row around the label, and the page redraws the row when its checkbox is clicked
+for (const attr of ['celebrate', 'stamp']) fs.writeFileSync(path.join(TMP, `label-row-${attr}.html`), LABEL(`list.dataset.${attr} = ''; box.onclick = () => { list.innerHTML = '<b>task done</b>'; }`, ''));
 // "done" follows the checkbox: only ticking it celebrates; a card that moves counts for the list it lands in; an id that shadows a method name
 fs.writeFileSync(path.join(TMP, 'label-state.html'), LABEL(`lab.addEventListener('click', () => lab.classList.toggle('done', box.checked))`, '').replace('<html', '<html data-confetti-on=".done"'));
 fs.writeFileSync(path.join(TMP, 'stamp-cards.html'), page_('', `<div id="todo" style="padding:40px"><button id="s1" style="padding:20px">card</button></div><div id="done" data-celebrate style="padding:40px"></div><script src="${EX}/click_confetti.js"></script><script>s1.addEventListener('click', () => (s1.parentNode.id === 'todo' ? done : todo).append(s1))</script>`));
@@ -278,6 +280,15 @@ try {
     const n = await page.locator('.stp-stamp').count(), notes = await page.evaluate(() => window.__notes), s = n && await page.locator('.stp-stamp').first().boundingBox();
     const off = s ? Math.round(Math.hypot(s.x + s.width / 2 - lab.x - lab.width / 2, s.y + s.height / 2 - lab.y - lab.height / 2)) : -1;
     report(n === 1 && notes === 3 && off >= 0 && off < 12, `sparkle stamp: a label with a checkbox (${name}) gets one stamp and one chime, in place`, `${n} stamps, ${notes} notes, ${off} px off`);
+    await page.close();
+  }
+  for (const attr of ['celebrate', 'stamp']) {
+    page = await ctx.newPage();
+    await page.goto(`${ORIGIN}/__tmp__/label-row-${attr}.html`);
+    await page.waitForFunction(() => window.SparkleThatPage && window.SparkleThatPage.clickConfetti && window.SparkleThatPage.sounds);
+    await page.click('#s1'); await sleep(350);
+    const px = await pixels(page), n = await page.locator('.stp-stamp').count(), notes = await page.evaluate(() => window.__notes), redrawn = await page.locator('#list > b').count();
+    report(redrawn === 1 && px > 0 && n === (attr === 'stamp' ? 1 : 0) && notes === (attr === 'stamp' ? 3 : 4), `sparkle ${attr}: a marked row celebrates once when its checkbox redraws it`, `${px} pixels, ${n} stamps, ${notes} notes`);
     await page.close();
   }
   page = await ctx.newPage();
