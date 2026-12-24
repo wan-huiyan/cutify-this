@@ -26,7 +26,7 @@ Rebuild it with `python3 docs/icon-check/make_icon_check.py`; the full output is
 
 <p align="center">
   <a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html"><img src="docs/readme/hero.gif" width="880" alt="A fairy wand glides across the dark purple Aurora landing page leaving a sparkle trail, a click bursts into confetti, and the page scrolls while a cat mascot rides the scroll indicator."/></a>
-  <br/><sub>sparkle-that-page running live on its own landing page: wand cursor, fairy-dust trail, a confetti burst, and the scroll buddy. <a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html">Try it yourself →</a></sub>
+  <br/><sub>sparkle-that-page running live on its own landing page: wand cursor, sparkle trail, a confetti burst, and the scroll buddy. <a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html">Try it yourself →</a></sub>
 </p>
 
 ## 🚀 Install
@@ -80,8 +80,8 @@ done
 <td width="33%" align="center"><a href="#-hatch-that-world--your-app-as-a-little-world"><img src="https://raw.githubusercontent.com/wan-huiyan/morning-fairy/main/docs/mascot-ticket.gif" alt="The morning brief's ticket mascot clicked five ways: a grin, heart eyes, surprise, a wink, then dizzy after five quick clicks, hopping each time as hearts or stars float up"/></a><br/><sub><b>hatch-that-world</b>: your app as a little world, with a mascot that has moods (morning-fairy)</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="https://github.com/wan-huiyan/wiggle-that-diagram"><img src="https://raw.githubusercontent.com/wan-huiyan/wiggle-that-diagram/main/demos/gallery/whiteboard.gif" alt="How an expense claim gets checked, drawn on a whiteboard: a pen draws three receipt cards (hotel $180, dinner $95, taxi $40), an expense policy box wired to each, a coloured reason for each, a manager's Approved note, an expense report with a total of $275, and a Paid tick"/></a><br/><sub><b>wiggle-that-diagram</b> (its own repo now): a diagram that explains itself, step by step</sub></td>
-<td align="center"><a href="#️-cutify-that-terminal--a-cute-terminal-that-provably-renders">⌨️<br/><b>No screenshot yet</b></a><br/><sub><b>cutify-that-terminal</b>: a cute prompt, and a check that the icons really render</sub></td>
+<td align="center"><a href="#-adopt-that-buddy--a-character-with-a-job"><img src="docs/readme/buddy-guard.gif" alt="A panda on a sign-in form covers its eyes while the password is typed"/></a><br/><sub><b>adopt-that-buddy</b>: a panda that covers its eyes for your password</sub></td>
+<td align="center"><a href="#️-inspire-that-deck--ideas-for-a-cute-deck-not-a-template"><img src="docs/readme/deck-gallery.png" alt="Nine slide pieces: a penguin holding a number, a queue of chicks, a path with stops, a weather report, a jar that fills"/></a><br/><sub><b>inspire-that-deck</b>: slide pieces, from a queue of chicks to a jar that fills</sub></td>
 <td align="center"><a href="#-pop-that-readme--a-readme-that-pops"><img src="plugins/pop-that-readme/skills/pop-that-readme/examples/badges/robot-vouched.svg" height="24" alt="Robot vouched badge"/> <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/badges/human-peeked.svg" height="24" alt="A human peeked badge"/></a><br/><sub><b>pop-that-readme</b>: this page, hand-drawn badges included</sub></td>
 </tr>
 </table>
@@ -91,6 +91,14 @@ done
 Every picture here was drawn by the skills' own code, not mocked up. Click one to play with it live.
 
 <table>
+<tr>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html"><img src="docs/readme/buddy-cast.gif" alt="Forty small characters in five rows, from a cat and a capybara to a boba tea and a robot, try on hats, scarves and glasses, look surprised, then all put on party hats"/></a></td>
+<td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html"><img src="docs/readme/sparkle-trails.gif" alt="A mouse pointer crosses the page in waves, followed in turn by ducklings, a kitten, a small train, paw prints, petals and a ball of yarn"/></a></td>
+</tr>
+<tr>
+<td><sub><b>All 40 buddies</b>, with 21 things to wear, 11 to hold and 15 faces. Use them on a page, a slider, a tab icon or a slide.</sub></td>
+<td><sub><b>Pointer trails</b>: ducklings, a kitten, a train, paw prints, petals and yarn, six of the 19.</sub></td>
+</tr>
 <tr>
 <td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/site/aurora.html"><img src="docs/readme/site-aurora-collection.png" alt="The Aurora landing page's collection on a dark page: 23 wand cursors, from a gold star to a cat's paw, a pencil and a dumpling in chopsticks, then 27 kinds of confetti, from hearts to cookies, ducks and letters, then the first of 22 floaters, each on its own tile"/></a></td>
 <td width="50%"><a href="https://wan-huiyan.github.io/cutify-this/site/bubblegum.html"><img src="docs/readme/site-bubblegum-collection.png" alt="The Bubblegum landing page's collection on a light pink page, under the heading Pick your sparkle. Wear it right now.: a card with 23 wands and a card with 27 kinds of confetti, each with a count badge and a see-all link"/></a></td>
@@ -125,7 +133,7 @@ Every picture here was drawn by the skills' own code, not mocked up. Click one t
 </tr>
 </table>
 
-**Every gallery:** [23 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [19 trails](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html) · [27 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [22 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [20 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [40 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [8 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [27 deck elements](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) · [26 README pieces](https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [52 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
+**Every gallery:** [23 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [19 trails](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html) · [27 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [22 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [20 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [dress a buddy](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) · [40 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [8 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [27 deck elements](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) · [26 README pieces](https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [52 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
 
 ## 🌱 Used in the wild
 
@@ -161,7 +169,7 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 
 <table>
 <tr>
-<td colspan="2" align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy.gif" width="760" alt="An orange cat stands on a slider. Dragged, it dangles and swings; shaken, it gets dizzy with stars round its head; let go, it lands; pulled to the far end, it puts on a party hat."/></a></td>
+<td colspan="2" align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy.gif" width="760" alt="An orange cat stands on a slider. Dragged, it dangles and swings; shaken, it gets dizzy with stars round its head; let go, it lands; then a capybara takes its place and puts on a party hat at the far end. Two rows of the 40 characters sit below."/></a></td>
 </tr>
 <tr>
 <td colspan="2"><sub><b>New: a slider with feelings.</b> <code>&lt;input type="range" data-buddy="cat"&gt;</code> swaps the dot for a character. It dangles when you drag it, gets dizzy when you shake it, and its face follows the value. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html">Drag it yourself →</a></sub></td>
@@ -212,7 +220,7 @@ Eleven self-contained, **zero-dependency** effects: one short vanilla file each,
 | ✅ | Stamp | `click_confetti.js` | `data-stamp="Done!"` on any button; the attribute's value is the stamp text |
 | 🔔 | Cute sounds | `cute_sounds.js` | a speaker toggle (or your own `data-sound-toggle`); one voice per palette: candy soft square, neon sine, meadow triangle |
 | 🤫 | Secret word | `secret_word.js` | `data-secret` (default `magic`); `SparkleThatPage.secretWord.finale()` for "finished everything" |
-| 🌙 | Sky switch | `sky_switch.js` + a `<head>` snippet | sets `<html data-theme="light|dark">` before the first paint; leaves other theme names alone |
+| 🌙 | Sky switch | `sky_switch.js` + a `<head>` snippet | sets `data-theme` on `<html>` to `light` or `dark` before the first paint; leaves other theme names alone |
 
 **Palettes:** `data-palette` = **candy** (default), **neon** (with glow), **meadow**. The CSS tokens `--stp-c1…c6`
 in `cute_chrome.css` recolour the sparkle, star and heart trails, the dust floaters, the cute chrome, and confetti once `data-palette` is set.
@@ -593,7 +601,7 @@ bash scripts/check-all.sh
 
 One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 942 checks:
 
-- **Favicons:** the checker's 21-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
+- **Favicons:** the checker's 23-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).
 - **Mood favicons:** all 52 pass the checker, and a browser test (89 checks) fakes the clock and a hidden tab to
   prove the icon sleeps at bedtime, wakes at 07:00, and lets a page-state face win.
