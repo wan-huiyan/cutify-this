@@ -20,4 +20,5 @@ finished.
   check that never reports.
 - Without the protection, `--auto` merges at once again. To see whether it's on:
   `gh api repos/wan-huiyan/cutify-this/branches/main/protection --jq '.required_status_checks.checks'`
+  If that answers "Not Found", wait for `check-all` to pass and then merge without `--auto`.
 - A branch is deleted only once `gh api repos/wan-huiyan/cutify-this/pulls/<n> --jq .merged` prints `true`.
