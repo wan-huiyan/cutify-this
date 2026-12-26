@@ -10,7 +10,8 @@ The file check
           file of this repo that does not exist, a <PLACEHOLDER> left over from the template
     WARN  GIFs over 10 MB together, a GIF whose first frame is one flat colour (it looks broken while it loads), the same
           picture used twice, a code line too long to read without scrolling sideways, a table that lists its sections in
-          another order than the page does
+          another order than the page does, two big pictures before the first section (two openings), a link that the credits
+          list more than once
 The live check, on the page GitHub really shows (push the branch first)
     FAIL  a picture that did not load
     WARN  a code block that scrolls sideways
@@ -41,9 +42,11 @@ def slug(heading):
 class Tags(html.parser.HTMLParser):
     """The HTML inside a README: pictures, links, names and headings, each with its line number."""
     def __init__(self, text):
-        super().__init__(); self.pics, self.links, self.files, self.names, self.heads, self.open = [], [], [], set(), [], None; self.feed(text); self.close()
+        super().__init__(); self.pics, self.links, self.files, self.names, self.heads, self.open, self.tables, self.big = [], [], [], set(), [], None, 0, []; self.feed(text); self.close()
     def handle_starttag(self, tag, attrs):
         a, n = dict(attrs), self.getpos()[0]
+        if tag == 'table': self.tables += 1
+        if tag == 'img' and not self.tables and (w := re.match(r'\d+', a.get('width') or '')) and int(w.group()) >= 400: self.big.append(n)
         if tag == 'img': self.pics.append((n, a.get('src') or '', a.get('alt'), 'html'))
         if tag == 'source': self.pics += [(n, u.split()[0], '', 'source') for u in (a.get('srcset') or '').split(',') if u.strip()]
         if tag == 'a' and (a.get('href') or '').startswith('#'): self.links.append((n, a['href'][1:]))
@@ -54,6 +57,7 @@ class Tags(html.parser.HTMLParser):
     def handle_data(self, data):
         if self.open: self.open[1] += data
     def handle_endtag(self, tag):
+        if tag == 'table': self.tables = max(0, self.tables - 1)
         if re.fullmatch('h[1-6]', tag) and self.open: self.heads.append(tuple(self.open)); self.open = None
 
 
@@ -141,6 +145,16 @@ def check(readme):
         firsts = [f.group(1) for row in m.group().split('\n') if (f := re.search(r'\]\(#([^)]+)\)', row))]
         order = [heads[a] for a in dict.fromkeys(firsts) if a in heads]
         if len(order) > 2 and order != sorted(order): out.append(('WARN', at(m.start()), 'this table lists its sections in another order than the page does'))
+    first = min((n for n, l in enumerate(full, 1) if re.match(r' {0,3}##\s', l)), default=len(full) + 1)
+    if len(tops := [n for n in tags.big if n < first]) > 1: out.append(('WARN', tops[1], f'a second big picture before the first section (the other is on line {tops[0]}): pick one opening, move the other to the section it proves'))
+    for a, h in found:        # a project thanked twice in the credits
+        if not re.search(r'(?i)\b(credits?|thanks|acknowledge?ments?|inspired by|inspiration)\b', h): continue
+        z = next((n for n, l in enumerate(full, 1) if n > a and re.match(r' {0,3}#{1,2}\s', l)), len(full) + 1); thanked = {}
+        for n in range(a + 1, z):
+            for u in re.findall(r'(?:(?<!\!)\[[^\]]*\]\(|href=["\'])(https?://[^)\s"\']+)', full[n - 1]):
+                u = u.rstrip('/').lower()
+                if u in thanked: out.append(('WARN', n, f'{u}: already credited on line {thanked[u]}, say it once'))
+                else: thanked[u] = n
     for p in leftovers():
         where = '\n'.join(lines) if len(p) < 14 else re.sub(r'<!--.*?-->', lambda m: re.sub(r'[^\n]', '', m.group()), raw, flags=re.S)
         if p in where: out.append(('FAIL', where[:where.index(p)].count('\n') + 1, f'{" ".join(p.split())[:50]}: left over from the template'))
@@ -182,9 +196,11 @@ def self_test():
     cases = [('![](ok.svg)', 'no alt text'), ('<img src="ok.svg">', 'no alt text'), ('![x](gone.png)', 'no such file'), ('![cat][c]\n\n[c]: gone.png', 'no such file'), ('<source srcset="gone.svg">', 'no such file'),
              ('<img src="empty.gif" alt="x">', 'is empty'), ('<img src="big.gif" alt="x">', 'over 4 MB'), ('[x](#nowhere)', 'no heading'), ('[x](docs/gone.md#a)', 'points at no file'), ('<a href="gone.html">x</a>', 'points at no file'), ("<a href='#nowhere'>x</a>", 'no heading'), ('[x][r]\n\n[r]: #nowhere', 'no heading'),
              ('> **<ONE BOLD SENTENCE: what it does + for whom, concretely — verbs + a specific.>**', 'left over'), ('| <emoji> **x** |', 'left over'), ('![a](ok.svg)', 'already shown'), ('```\n' + 'y' * 91 + '\n```', 'scroll sideways'),
-             ('````md\n```\n````\n![x](gone.png)', 'no such file'), ('<!-- ``` -->\n![x](gone.png)', 'no such file'), ('| [b](#two) |\n| [a](#-one) |\n| [c](#three) |', 'another order')]
+             ('````md\n```\n````\n![x](gone.png)', 'no such file'), ('<!-- ``` -->\n![x](gone.png)', 'no such file'), ('| [b](#two) |\n| [a](#-one) |\n| [c](#three) |', 'another order'),
+             ('## 💛 Credits\n- [A](https://a.b/x): one idea\n- [C](https://c.d)\n- [A](https://a.b/x/), again', 'already credited')]
     fine = ['<img src="ok.svg" alt="" width="9">\n<img src="ok.svg" alt="">', "<img src='two.svg' alt='a -> b' data-src='z.png'>", '![x](my%20pic.svg)', '![x](<my pic.svg>)', '![x](/two.svg)', '[x](two.svg?raw=1#a) [y](https://a.b/gone) [z](mailto:a@b.c) [w](../../issues)', '````md\n```bash\n![x](gone.png)\n```\n````', 'Run `tool <FILE>` or <kbd>K</kbd>',
             '<!-- replace <OWNER> -->', '<h2>By hand</h2>\n\n[x](#by-hand)', 'Old way\n=======\n\n[x](#old-way)', '## Closed ##\n[x](#closed)', '## `<T>` types\n[x](#t-types)', '## snake_case_ and _em_\n[x](#snake_case_-and-em)', '## [Go](https://a.b) & run\n[x](#go--run)',
+            '## Credits\n- [A](https://a.b/x)\n- [B](https://a.b/y)\n\n## More\n[A](https://a.b/x)', '<img src="ok.svg" alt="" width="880">\n<img src="two.svg" alt="b" width="880">',
             '| [a](#-one) | see [c](#three) |\n| [b](#two) | see [a](#-one) |\n| [c](#three-1) | |']
     bad = []
     with tempfile.TemporaryDirectory() as d:
@@ -197,11 +213,16 @@ def self_test():
             if not any(want in m for m in got): bad.append(f'{extra[:40]!r} does not raise "{want}" (got {got})')
         for extra in fine:
             if (got := run(good + '\n' + extra + '\n')): bad.append(f'{extra[:40]!r} is fine but gives {got}')
+        two = lambda a, b: run(f'# T\n<img src="ok.svg" alt="a" width="{a}">\n<img src="two.svg" alt="b" width="{b}">\n\n## One\n')
+        if not any('second big picture' in m for _, _, m in two(720, 880)): bad.append('two openings are not reported')
+        if (got := two(24, 880)): bad.append(f'a small picture and one opening is fine but gives {got}')
+        tiles = '# T\n<table><tr><td><img src="ok.svg" alt="a" width="400"></td><td><img src="two.svg" alt="b" width="400"></td></tr></table>\n\n## One\n'
+        if (got := run(tiles)): bad.append(f'a gallery as the opening is fine but gives {got}')
         rec.flat_share = lambda f: 0.99; (d / 'v.gif').write_bytes(b'GIF89a')
         if not any('first frame' in m for _, _, m in run(good + '\n![v](v.gif)\n')) and shutil.which('ffmpeg'): bad.append('an empty first frame is not reported')
         rec.flat_share = flat
     for b in bad: print('FAIL', b)
-    print('self-test:', 'FAILED' if bad else f'ok (a tidy README is clean, {len(cases) + 1} slips are each caught, {len(fine)} odd but valid lines pass)')
+    print('self-test:', 'FAILED' if bad else f'ok (a tidy README is clean, {len(cases) + 2} slips are each caught, {len(fine)} odd but valid lines pass)')
     return 1 if bad else 0
 
 

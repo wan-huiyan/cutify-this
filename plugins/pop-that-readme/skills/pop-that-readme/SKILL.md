@@ -34,16 +34,19 @@ changelog (different shape — see `frontend-design` / technical-writing).
 
 ## First: what does a visitor need to see?
 
-Pick the opening by what would convince someone, not by what is easiest to record. One opening per README; a second kind
-can follow it, never beside it.
+Pick the opening by what would convince someone, not by what is easiest to record. **One opening per README.**
+A second proof belongs further down, in the section it proves.
 
 | The project's value is… | Open with | Worked example |
 |---|---|---|
 | **how it looks** (a page, a deck, a theme, a game) | a **GIF of it moving**, linked to the live thing. Several styles: a gallery, one tile each | [cutify-this](https://github.com/wan-huiyan/cutify-this) |
 | **what it does for you** (it reads your notes and writes a debrief; it turns one thing into another) | a **small film**: what goes in, what happens, what you get. 3 to 7 captioned steps, 30 to 40 seconds | [rewind-that-call](https://github.com/wan-huiyan/rewind-that-call), a scrapbook whose pages turn |
 | **that it works better** (a clearer diagram, a caught mistake, a faster result) | **before and after**, side by side, both real, with the command that shows the difference | [wiggle-that-diagram](https://github.com/wan-huiyan/wiggle-that-diagram), the dull diagram beside the loop it became |
+| **what it prints** (a command line tool, a checker) | **before and after**, with its real output as text the reader can copy, or a picture drawn from that output. `record_gif.py` films web pages, not terminals | none yet; do not put it on top of a README whose project is about looks |
 
-| **what it prints** (a command line tool, a checker) | **before and after**, with its real output as text the reader can copy, or a picture drawn from that output. `record_gif.py` films web pages, not terminals | the favicon check at the top of [cutify-this](https://github.com/wan-huiyan/cutify-this) |
+**Several tools in one repo?** Open with what they share, moving. One tool's proof goes in that tool's section, however good it is: a
+visitor who sees it first thinks the repo is only that tool. And never open a friendly project on red error text. (This repo did both
+for three days: a favicon failing its check, above the clip of everything the bundle draws.)
 
 The test: cover the text around it. If the opening alone does not say what the project is for, it is the wrong one. A GIF of
 a tool's *output* fails this for a tool whose point is the *process*; that is when to make the film.
@@ -53,7 +56,7 @@ How to make one, three ways: [`references/small-films.md`](references/small-film
 
 A README pops when it's **scannable and front-loads value**. Use this order and drop
 sections that don't apply. The opening, the badges and the one-sentence promise all sit on the first screen; their order
-among themselves is yours (a before/after reads best right under the promise, a gallery right under the title).
+among themselves is yours (a clip or a gallery reads best right under the title; a before/after, when it **is** the opening, right under the promise).
 
 | # | Section | Why it's there |
 |---|---|---|
@@ -77,11 +80,28 @@ An old README rarely needs more. It needs one of each thing. Before writing, lis
   gallery, and cut the rest.
 - **One order.** With several tools in one repo, the table, the gallery and the sections name them in the same order.
 - **One picture per point.** A picture shown twice, or two that prove the same thing: keep the better one.
+- **Never move the demos to another page.** For a project whose value is how it looks, the clips *are* the README. Shorten the words
+  around them; if the clips are too many, keep the best on the page and fold the rest **on the same page**. Before you merge, count
+  the clips before and after: a big drop needs the owner's yes. (swoosh-that-deck went from 46 clips to 1 this way, and its owner
+  asked what had happened to them.)
 - **Fold what people look up** (every option, every check, the full list) into `<details>`, with the count in its
   summary line. Leave out in the open what people decide on: the promise, the install line, the limitations.
 - **A cropped screenshot of an effect** is usually better as a clip. If the effect is lost in a busy page, build a small
   page that shows only it (a bill with one Pay button for a stamp effect), film that, publish it, and link the clip to it.
 - **Change numbers everywhere or nowhere.** Search for every count you touch.
+
+## Read it as a stranger, line by line
+
+Layout checks do not read. After the last edit, go through the words once, top to bottom, and test each line against the repo:
+
+- **Each credit once.** One line per person or project, at the end, listing everything you took from them. Not "again", not a second
+  mention in the section that uses it. Search the skills and changelogs for names the credits forgot.
+- **"Used by" means used.** Search the other project for your file names or its own words about you. No hit, no tile.
+- **Promises about every part** ("every tool ships with…", "all of them…"): check each one. One exception makes the line false.
+- **Counts:** read them from the last test run or the folder, not from the old README. A count that grows with each release is better as
+  "over 1,000", or left out.
+- **"New", "now", "today", "coming soon":** remove them, or they go stale.
+- **The same links twice:** a line of links under a table that already has them is a second overview. Cut it.
 
 ## Show it moving
 
@@ -395,6 +415,7 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
       saved was looked at.
 - [ ] The opening was picked by what a visitor needs to see (looks, does, or works better), and says it with the words covered.
 - [ ] First screen (no scroll) has: the opening, ≥3 badges, and the value-prop sentence.
+- [ ] Every line was read against the repo (**Read it as a stranger**): credits once each, "used by" checked, counts from the last run.
 - [ ] One overview table, one gallery, one order; no picture appears twice; lookup tables are folded.
 - [ ] Value prop is **one bold sentence**, concrete, names the audience.
 - [ ] Every feature-table claim has a number or a specific (no "fast / powerful / easy").
@@ -451,6 +472,12 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 
 ## Changelog
 
+- **v1.10.0** (2026-12-26) — One opening, meant. Several tools in one repo open with what they share, and one tool's proof stays in its own
+  section. New: a line-by-line read for repeated credits, untrue "used by" tiles, stale counts and promises that cover too much.
+  `check_readme.py` now warns about two openings and about a link credited twice. The table of openings was cut in two by an empty line;
+  fixed. Never move the demos to
+  another page. Learned from this repo's own README, which opened on a failing check and thanked the same project three times, and from
+  swoosh-that-deck's, which lost 45 of its 46 clips to a tidy-up.
 - **v1.9.0** (2026-12-24) — Pick the opening first: a GIF for how it looks, a small film for what it does, before and after
   for proof. Film advice moved to `references/small-films.md`, with three ways to make one. New: how to rework a README that
   has grown, and `check_readme.py`. The recorder can drag, type and scroll, shows a page's own pointer picture, and no longer
