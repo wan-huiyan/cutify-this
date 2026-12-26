@@ -46,7 +46,7 @@ class Tags(html.parser.HTMLParser):
     def handle_starttag(self, tag, attrs):
         a, n = dict(attrs), self.getpos()[0]
         if tag == 'table': self.tables += 1
-        if tag == 'img' and not self.tables and (w := re.match(r'(\d+)(%?)', a.get('width') or '')) and int(w[1]) >= (60 if w[2] else 400): self.big.append(n)
+        if tag == 'img' and not self.tables and self.open is None and (w := re.match(r'(\d+)(%?)', a.get('width') or '')) and int(w[1]) >= (60 if w[2] else 400): self.big.append(n)
         if tag == 'img': self.pics.append((n, a.get('src') or '', a.get('alt'), 'html'))
         if tag == 'source': self.pics += [(n, u.split()[0], '', 'source') for u in (a.get('srcset') or '').split(',') if u.strip()]
         if tag == 'a' and (a.get('href') or '').startswith('#'): self.links.append((n, a['href'][1:]))
@@ -217,6 +217,7 @@ def self_test():
         if not any('second big picture' in m for _, _, m in two(720, 880)): bad.append('two openings are not reported')
         if not any('second big picture' in m for _, _, m in two(640, '100%')): bad.append('two openings, one of them 100% wide, are not reported')
         if (got := two(24, 880)): bad.append(f'a small picture and one opening is fine but gives {got}')
+        if (got := run('<h1><img src="ok.svg" alt="T" width="100%"></h1>\n<img src="two.svg" alt="b" width="880">\n\n## One\n')): bad.append(f'a title banner over one opening is fine but gives {got}')
         tiles = '# T\n<table><tr><td><img src="ok.svg" alt="a" width="400"></td><td><img src="two.svg" alt="b" width="400"></td></tr></table>\n\n## One\n'
         if (got := run(tiles)): bad.append(f'a gallery as the opening is fine but gives {got}')
         rec.flat_share = lambda f: 0.99; (d / 'v.gif').write_bytes(b'GIF89a')

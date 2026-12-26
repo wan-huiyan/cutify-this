@@ -60,7 +60,7 @@ among themselves is yours (a clip or a gallery reads best right under the title;
 
 | # | Section | Why it's there |
 |---|---|---|
-| 1 | **Opening** (title + emoji, and the picture you picked above: GIF, small film, or before/after) | First impression. The static heroes further down are the fallback, for a project with nothing to show. |
+| 1 | **Title banner, then the opening** (your name on a drawn banner, or a plain title + emoji; then the picture you picked above: GIF, small film, or before/after) | First impression. See **Dress the page**. The static heroes further down are the fallback, for a project with nothing to show. |
 | 2 | **Badge row** | Signals it's alive + legit (license, last-commit, version, "Claude Code skill"). |
 | 3 | **Value-prop blockquote** (one bold sentence) | The single most important line. What it does + for whom, concretely. |
 | 4 | **Demo gallery + `<sub>` captions** | Only if the opening did not already show it. One tile per style or variant, each linked live. Never the same picture twice. |
@@ -71,6 +71,31 @@ among themselves is yours (a clip or a gallery reads best right under the title;
 | 9 | **Contributors** ("Built with love") | `contrib.rocks` image when others helped. |
 | 10 | **Limitations / honesty box** | What it's NOT, and where it's weak. Builds trust; separates it from marketing. |
 | 11 | License + links | Short footer. |
+
+## Dress the page
+
+The bundle ships moving drawings for exactly this, in `examples/pieces/` (open `index.html` to see all 26). **Use them by default** for
+a personal, playful or friendly project: a README about cute things that is itself plain text between grey lines does not convince
+anyone. Leave them out for a corporate or strict-brand repo, or when the project has its own mascot or art: then draw with that.
+
+1. **One banner, as the title.** It carries the name and the one-line promise, so it replaces the text title and tagline; it does not sit
+   above them. Keep it inside the `<h1>`, with the name in `alt`, so search and screen readers still find a title:
+
+   ```bash
+   node SKILL_FOLDER/examples/pieces/make-banner.mjs bee-meadow "Project name" --line "What it does, in a few words" --out docs/readme/banner.svg
+   ```
+
+   ```html
+   <h1 align="center"><img src="docs/readme/banner.svg" width="100%" alt="Project name"/></h1>
+   ```
+
+   `bee-meadow` `capybara-bath` `cat-window` `frog-pond` `mug-desk` `penguin-fishing`: pick by what suits the project, and not the one a
+   sibling repo already has. The opening clip comes right under it.
+2. **One divider design between the big sections**, in place of every `---`: copy one file from `pieces/dividers/` to `docs/readme/` and use
+   `<img src="docs/readme/toy-train.svg" width="100%" alt=""/>`. Same design all the way down.
+3. **One to three drawn badges** next to the live ones, only where the claim is true (`works-offline`, `no-dependencies`, `calm-motion`...).
+
+Showing the pieces as samples is not using them. After the render, look: does the page look like the project it describes?
 
 ## Reworking a README that has grown
 
@@ -134,8 +159,8 @@ tiles keep their shape as the column narrows, and keep it to three tiles a row.
 
 - **The gallery may stand in for the hero, and it goes on the first screen.** When there
   are several styles or variants, put the gallery right under the title and tagline,
-  above the badges and the value prop. A static hero image above a gallery pushes the
-  moving thing below the fold.
+  above the badges and the value prop. A tall static picture above a gallery pushes the
+  moving thing below the fold; a title banner (it moves, and is a quarter as tall as it is wide) is fine.
 - **Equal tiles:** each gallery cell `width="33%"` and each `img` `width="100%"`, so the
   tiles come out the same size.
 - **Phones:** GitHub does not stack a table on a phone, so three tiles in a row are about
@@ -360,9 +385,7 @@ not be a static SVG.
   claim means, not what is drawn. Link the badge to a page that explains the claim.
 - **Check it:** render at 1x and 3x on white and `#0d1117` before shipping.
 
-Before drawing one, look in `examples/pieces/` (gallery: `index.html`): 10 dividers, 10 badges and 6 banners, all
-animated gently and still under reduced motion. `node SKILL_FOLDER/examples/pieces/make-banner.mjs frog-pond "Name" --line "What it
-does" --out docs/readme/banner.svg` puts your project's name on a banner. One banner and one kind of divider per README.
+Before drawing one, look in `examples/pieces/badges/`: ten are ready (**Dress the page** says how to use them).
 
 Examples in `examples/badges/`: `robot-vouched.svg`, `human-peeked.svg`,
 `fuelled-by-tea.svg`, and `examples/badges/README.md` (how to copy and recolour).
@@ -405,15 +428,17 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
    sections. Don't ship a placeholder.
 3. Pick the opening (table at the top) and make it: a GIF (**Show it moving**), a small film, a before/after, or the
    static fallback. Commit it to `docs/readme/`.
-4. **Preserve** anything the old README had that's still accurate (install handles,
+4. **Dress the page**: the banner with the project's own name, one divider design, a true drawn badge or two. Or say in one line why not.
+5. **Preserve** anything the old README had that's still accurate (install handles,
    troubleshooting links, contributor credits) — additive, not a wipe.
-5. Run `check_readme.py`, then the **quality checklist** below.
+6. Run `check_readme.py`, then the **quality checklist** below.
 
 ## Quality checklist (verify before shipping)
 
 - [ ] `check_readme.py` has no FAIL on the file and on the pushed branch, its WARNs were read, and every page picture it
       saved was looked at.
 - [ ] The opening was picked by what a visitor needs to see (looks, does, or works better), and says it with the words covered.
+- [ ] The page is dressed: a banner with this project's own name as the title, one divider design in place of `---`, true drawn badges. If not, the reason was said.
 - [ ] First screen (no scroll) has: the opening, ≥3 badges, and the value-prop sentence.
 - [ ] Every line was read against the repo (**Read it as a stranger**): credits once each, "used by" checked, counts from the last run.
 - [ ] One overview table, one gallery, one order; no picture appears twice; lookup tables are folded.
@@ -423,7 +448,7 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 - [ ] Every GIF of something live links to it (GitHub Pages or a demo URL you opened). Every GIF is at or
       under 4 MB, every demo clip is on the page and moving (if they total over about 10 MB, they were made smaller, not removed), and six sampled frames were
       looked at (none blank, no text cut off).
-- [ ] With several styles, the GIF gallery sits right under the title and tagline, with no static hero image above it.
+- [ ] With several styles, the GIF gallery sits right under the title and tagline, with no tall static picture above it.
 - [ ] Gallery cells are `width="33%"` and their images `width="100%"` (equal tiles); if
       the phone view matters, there is one big GIF hero or one tile per row.
 - [ ] A fictional demo is invented (new names, quotes, numbers, setting), and was checked
@@ -472,6 +497,9 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 
 ## Changelog
 
+- **v1.11.0** (2026-12-26) — Dress the page. The banners, dividers and drawn badges were mentioned once, inside the badge section, so no
+  README made with this skill used them, this repo's own included. They are now a step, a row of the recipe, part of the template and a
+  line of the checklist. `check_readme.py` counts a banner inside the `<h1>` as the title, not as a second opening.
 - **v1.10.0** (2026-12-26) — One opening, meant. Several tools in one repo open with what they share, and one tool's proof stays in its own
   section. New: a line-by-line read for repeated credits, untrue "used by" tiles, stale counts and promises that cover too much.
   `check_readme.py` now warns about two openings and about a link credited twice. The table of openings was cut in two by an empty line;
