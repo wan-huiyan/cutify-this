@@ -28,7 +28,7 @@
       "name": "pop-that-readme",
       "source": "./plugins/pop-that-readme",
       "description": "Author a cute, high-signal GitHub README: the opening that fits (a GIF of it moving, a small film of what it does, or a before and after), badge row, bold value-prop, emoji feature table, copy-paste install block, honest limitations. Ships a fill-in template, a page recorder, a README checker and 26 drawn pieces (dividers, badges, banners).",
-      "version": "1.9.0"
+      "version": "1.10.0"
     },
     {
       "name": "cutify-that-terminal",

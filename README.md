@@ -2,6 +2,11 @@
 <p align="center"><em>Seven Claude Code skills that make the things you build cute, and check that the cute actually works.</em></p>
 
 <p align="center">
+  <a href="https://wan-huiyan.github.io/cutify-this/site/"><img src="docs/readme/hero.gif" width="880" alt="A page of every cute thing in the bundle: a click turns the pointer into a cat's paw, ducklings start to follow it, cookies and ladybirds burst out on a click, then a tap on Copy my setup copies the lines and the page glides down to show them"/></a>
+  <br/><sub>Every buddy, wand, trail, confetti, tab icon and slide piece is on one live page. Tap one and it starts; <b>Copy my setup</b> gives you the lines for your own page. <a href="https://wan-huiyan.github.io/cutify-this/site/"><b>Play with them all →</b></a></sub>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wan-huiyan/cutify-this" alt="license"/></a>
   <a href="https://github.com/wan-huiyan/cutify-this/actions/workflows/test.yml"><img src="https://github.com/wan-huiyan/cutify-this/actions/workflows/test.yml/badge.svg" alt="tests"/></a>
   <a href="https://github.com/wan-huiyan/cutify-this/commits"><img src="https://img.shields.io/github/last-commit/wan-huiyan/cutify-this" alt="last commit"/></a>
@@ -9,19 +14,8 @@
   <img src="https://img.shields.io/badge/style-kawaii_but_tested-f472b6" alt="style: kawaii but tested"/>
 </p>
 
-> **Ask Claude to "make it cute" and get a favicon that doesn't vanish in a grey tab, page effects that switch off for people who
-> asked for less motion, a terminal whose icons provably render, and a README or a whole app with the same care. Every
-> skill ships with checks that can fail.**
-
-<p align="center">
-  <img src="docs/icon-check/icon-check.svg" width="720" alt="A pale ghost favicon fades into a grey browser tab and check-favicon.py fails it on light tabs; the same ghost in violet passes."/>
-  <br/><sub><b>A tab icon can look fine in your editor and fade away in the browser.</b> The checker catches it before you ship. <a href="docs/icon-check/output.txt">Its full output</a> · <a href="#-cutify-that-tab--a-cute-favicon-that-survives-the-tab">how it decides</a></sub>
-</p>
-
-<p align="center">
-  <a href="https://wan-huiyan.github.io/cutify-this/site/"><img src="docs/readme/hero.gif" width="880" alt="A page of every cute thing in the bundle: a click turns the pointer into a cat's paw, ducklings start to follow it, cookies and ladybirds burst out on a click, then a tap on Copy my setup copies the lines and the page glides down to show them"/></a>
-  <br/><sub>Every buddy, wand, trail, confetti, tab icon and slide piece is on one live page. Tap one and it starts; <b>Copy my setup</b> gives you the lines for your own page. <a href="https://wan-huiyan.github.io/cutify-this/site/"><b>Play with them all →</b></a></sub>
-</p>
+> **Ask Claude to "make it cute" and your page, browser tab, slides, README, app or terminal gets something drawn for it: 40 little
+> characters, 23 wand cursors, 27 kinds of confetti. It stays readable and clickable, and it calms down for people who asked for less motion.**
 
 ## 🚀 Install
 
@@ -79,13 +73,12 @@ Each picture below is the skill's own work. Click one to try it or read more.
 </tr>
 </table>
 
-**Every gallery:** [23 wands](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html) · [19 trails](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/trails.html) · [27 confetti](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/confetti.html) · [22 floaters](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/floaters.html) · [20 scroll companions](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/scroll.html) · [dress a buddy](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) · [40 slider buddies](https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html) · [8 favicon styles](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/styles.html) · [27 deck elements](https://wan-huiyan.github.io/cutify-this/plugins/inspire-that-deck/skills/inspire-that-deck/examples/gallery.html) · [26 README pieces](https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html) · [the favicon builder](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/builder.html) · [52 mood favicons](https://wan-huiyan.github.io/cutify-this/plugins/cutify-that-tab/skills/cutify-that-tab/examples/moods/moods.html) · [3 explainer styles](https://wan-huiyan.github.io/wiggle-that-diagram/)
 
 ---
 
 ## ✨ sparkle-that-page — cute page effects
 
-Eleven self-contained, **zero-dependency** effects: one short vanilla file each, no npm, no build. Wire them with `<script>` / `<link>`,
+Eleven self-contained, **zero-dependency** effects: one plain JavaScript or CSS file each, no npm, no build. Wire them with `<script>` / `<link>`,
 then choose options with `data-*` attributes on `<html>`. On the [live page](https://wan-huiyan.github.io/cutify-this/site/), tap what you like,
 then press **Copy my setup** for the exact lines to paste. To see it on an app these skills did not build, here is
 [TodoMVC before and after](docs/before-after/), with the whole change and the one thing that went wrong.
@@ -109,6 +102,8 @@ then press **Copy my setup** for the exact lines to paste. To see it on an app t
   <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html"><img src="docs/readme/wands.gif" width="880" alt="All 23 wand cursors on a light strip and a dark strip, changing between three colour sets, and lighting up the way they do over a link: stars, a cat's paw, a pencil, a butterfly net, a dumpling in chopsticks, a honey dipper with a bee and more"/></a>
   <br/><sub>All 23 wands in their three colours, idle and over a link. The outline flips to suit a light or dark page. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html">Wear one →</a></sub>
 </p>
+
+<p align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-real.gif" width="640" alt="Four dark cards: a frog on How hungry are you, a heart on Tip that parties at 25%, a ghost on Volume that goes dizzy at 100%, and a chick that walks along an upload bar and parties when it is done"/></a><br/><sub><b>On real controls.</b> You choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></p>
 
 ```text
 You:    make the "mark as done" button feel good
@@ -139,13 +134,7 @@ in `cute_chrome.css` recolour the sparkle, star and heart trails, the dust float
 Wands and most drawn pieces keep their own colours, so a strawberry stays red.
 </details>
 
-<details><summary>🐱 Slider buddies on real controls</summary>
-
-<p align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-real.gif" width="640" alt="Four dark cards: a frog on How hungry are you, a heart on Tip that parties at 25%, a ghost on Volume that goes dizzy at 100%, and a chick that walks along an upload bar and parties when it is done"/></a><br/><sub>You choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></p>
-</details>
-
-**Cute, but considerate.** The skill decides *how often* an effect fires before how it looks (the "delight budget",
-from Emil Kowalski's [animate](https://github.com/emilkowalski/skills) skill):
+**Cute, but considerate.** The skill decides *how often* an effect fires before how it looks (its "delight budget"):
 
 | | What | Why |
 |---|---|---|
@@ -158,10 +147,9 @@ from Emil Kowalski's [animate](https://github.com/emilkowalski/skills) skill):
 | 🔋 | The trail stops its animation loop when no dust is moving | No battery spent on an empty screen |
 | 🧹 | Every effect has `SparkleThatPage.<name>.start()` and `.destroy()` | Switch effects on and off, and clean up on single-page-app route changes |
 
-<sub>Prior art, if you'd rather not hand-author: [tholman/cursor-effects](https://github.com/tholman/cursor-effects),
-[party.js](https://party.js.org/), [canvas-confetti](https://github.com/catdad/canvas-confetti),
-[tsParticles](https://github.com/tsparticles/tsparticles). This bundle stays dependency-free so Claude can write and
-wire every effect for you.</sub>
+<sub>Rather use a library? Try [party.js](https://party.js.org/), [canvas-confetti](https://github.com/catdad/canvas-confetti) or
+[tsParticles](https://github.com/tsparticles/tsparticles). This bundle stays dependency-free so Claude can write and wire every
+effect for you.</sub>
 
 ---
 
@@ -175,10 +163,17 @@ wire every effect for you.</sub>
 One SVG file in the browser tab, instead of the 12-file pack a favicon generator gives you. Chrome, Edge and Firefox have supported
 `<link rel="icon" type="image/svg+xml">` for years; Safari since Safari 26 (2025), so keep a PNG fallback if older Safari matters.
 
-**How the check decides.** `check-favicon.py` compares the icon with four Chrome tab colours. The pale ghost at the top of this page scores
-10.6 and 10.2 on the two light tabs and fails (it needs 22.5); the violet one scores 36.1 and 32.0 and passes. The pass mark was set
-from a handful of real cases, so treat a pass as a good sign, not proof. (That picture is drawn with the checker's own colours, not
-browser screenshots: `python3 docs/icon-check/make_icon_check.py` rebuilds it.)
+**How the check decides.** `check-favicon.py` compares the icon with four Chrome tab colours. A pale ghost scores 10.6 and 10.2 on the
+two light tabs and fails (it needs 22.5); the same ghost in violet scores 36.1 and 32.0 and passes. The pass mark was set from a
+handful of real cases, so treat a pass as a good sign, not proof.
+
+<details><summary>👻 See the two ghosts, and what the checker prints</summary>
+
+<p align="center">
+  <img src="docs/icon-check/icon-check.svg" width="720" alt="A pale ghost favicon fades into a grey browser tab and check-favicon.py fails it on light tabs; the same ghost in violet passes."/>
+  <br/><sub>Drawn with the checker's own colours, not browser screenshots. <a href="docs/icon-check/output.txt">The full output</a>; <code>python3 docs/icon-check/make_icon_check.py</code> rebuilds it.</sub>
+</p>
+</details>
 
 | | Feature | The specifics |
 |---|---|---|
@@ -349,15 +344,15 @@ grey inactive tab. The checker catches 1 and 3 before you ship.
   <br/><sub>Six at a time out of 40. <a href="https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html">Dress one yourself</a> and copy the line, or save it as an SVG.</sub>
 </p>
 
-```html
-<script src="buddy.js"></script>
-<span data-buddy="fox" data-spot="empty" data-say="No invoices match that search"></span>
-```
-
 <p align="center">
   <img src="docs/readme/buddy-guard.gif" width="800" alt="A panda sits on a sign-in form. It reads along while an email is typed, covers its eyes with its paws while the password is typed, and hops when Sign in is pressed; then a bunny peeks over the card next to it"/>
   <br/><sub><code>&lt;form data-buddy-guard="panda"&gt;</code> reads along and covers its eyes for the password. <code>data-buddy-peek="bunny"</code> hides behind a card.</sub>
 </p>
+
+```html
+<script src="buddy.js"></script>
+<span data-buddy="fox" data-spot="empty" data-say="No invoices match that search"></span>
+```
 
 | Job | How |
 |---|---|
@@ -390,7 +385,7 @@ content, then borrows a piece only where a slide has a moment it fits.
 | 🎮 | **Cozy quest pieces** | a bobbing pixel mascot, a dialogue box that types itself, an XP bar you fill by clicking, inventory slots, a loot reveal, a rest-stop campfire |
 | 🐧 | **Buddy pieces** | a penguin holding your number, a queue as a chart, a path with stops, before and after, a weather report, a jar that fills |
 | 📝 | **Three notes on every piece** | the moment it **fits**, when to **skip it**, and what it must **keep** (a reduced-motion version, contrast, a text count beside a bar) |
-| ✅ | **Checks that can fail** | a browser test (31 checks): every piece has its notes, the clickable ones answer a keyboard, nothing moves with reduced motion on, no emoji inside a picture |
+| ✅ | **Checks that can fail** | a browser test: every piece has its notes, the clickable ones answer a keyboard, nothing moves with reduced motion on, no emoji inside a picture |
 
 ```text
 You:    make my team retro deck cute
@@ -408,6 +403,11 @@ Claude: [writes each slide's point first, then picks three pieces from the galle
   <br/><sub>Built with this method: <a href="https://github.com/wan-huiyan/morning-fairy">morning-fairy</a>'s four worlds: garden, cosmic, candy and caterpillar. (Made-up demo data.)</sub>
 </p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wan-huiyan/morning-fairy/main/docs/done-flight.gif" width="720" alt="Tapping Done in the morning brief: a heart burst, a pen stroke crosses the card off, and the card flies down into the Resolved list"/>
+  <br/><sub><b>Done feels done.</b> A heart burst, a pen stroke, and the card flies to the Resolved list.</sub>
+</p>
+
 The method behind [morning-fairy](https://github.com/wan-huiyan/morning-fairy), written down so your next cute app
 starts from it:
 
@@ -416,7 +416,7 @@ starts from it:
 | 🗺️ | **The scene is the data** | Pick the axis (hours of today, the last 30 days, a funnel's stages), then map each number to a channel: a running amount → the ground's height, items → objects on it, the overall state → the mascot's mood. Missing data is drawn as missing, never as 0 |
 | 🌍 | **Worlds you can swap** | A world = colour tokens + one scene drawing + one sound voice. Adding one touches nothing else: an 8-step checklist and real code in `references/world-anatomy.md` |
 | 🖱️ | **Clickable, still accessible** | An invisible layer of real links placed from the drawing's geometry; keyboard order follows time order |
-| 🧭 | **Pick one of three** | Before the full build it draws three genuinely different worlds (paper-cut, ink wash, lantern night and more), real screenshots of your hero scene with your real data, on one board, then stops and waits for your pick. The pick is saved in `world-picked.md`. Idea borrowed from [huashu-design](https://github.com/alchaincyf/huashu-design) |
+| 🧭 | **Pick one of three** | Before the full build it draws three genuinely different worlds (paper-cut, ink wash, lantern night and more), real screenshots of your hero scene with your real data, on one board, then stops and waits for your pick. The pick is saved in `world-picked.md` |
 | ✅ | **Checks that can fail** | 4 Playwright scripts, each shown failing on the old version first: `copy_identical.cjs` (copied text unchanged), `pixel_regress.cjs` (other worlds didn't move a pixel), `hit_check.cjs` (every drawn thing is clickable and lands on its row) and `sketch_board.cjs` (the three-sketch board refuses a blank sketch or a colour-swap clone) |
 
 ```text
@@ -459,7 +459,7 @@ The skill behind *this* page. It starts from one question, what does a visitor n
   <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/dividers/toy-train.svg" width="640" alt="A toy train pulling a chick, a frog and a bear along a track"/><br/>
   <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/dividers/washing-line.svg" width="640" alt="Socks, shirts, mittens and a hat on a washing line"/><br/>
   <img src="plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/banners/capybara-bath.svg" width="560" alt="A banner: a capybara with an orange on its head, dozing in a hot spring beside the words Your project"/><br/>
-  <sub><b>New: 26 drawn pieces</b>: 10 dividers, 10 badges, and 6 banners that take your project's name. They move gently and hold still under reduced motion. <a href="https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html">See them all →</a></sub>
+  <sub><b>26 drawn pieces</b>: 10 dividers, 10 badges, and 6 banners that take your project's name. They move gently and hold still under reduced motion. <a href="https://wan-huiyan.github.io/cutify-this/plugins/pop-that-readme/skills/pop-that-readme/examples/pieces/index.html">See them all →</a></sub>
 </p>
 
 ```text
@@ -480,7 +480,7 @@ nothing falls back silently, and a terminal that never got the font just draws b
 | | Lever | What it gets you |
 |---|---|---|
 | 🖥️ | **Terminal** | Ghostty if you have no preference; honest one-liners on iTerm2, kitty, WezTerm and Warp so you can disagree |
-| 🎨 | **Theme** | 463 built into Ghostty; `ghostty +list-themes` previews them live. Nothing to install |
+| 🎨 | **Theme** | Hundreds built into Ghostty; `ghostty +list-themes` previews them live. Nothing to install |
 | 🔤 | **Font** | A rounded face does more for "cute" than any palette: Maple Mono NF, or Comic Mono if you mean it |
 | ❯ | **Prompt** | Starship with the git branch, a dirty-tree mark, and a `❯` that turns red when the last command failed |
 | ✅ | **The check** | `verify-glyphs.sh` asks Ghostty which font draws each icon in your real prompt. Exit `0` PASS, `1` FAIL, `3` UNCHECKED, plus `--self-test` to prove the FAIL path still fires |
@@ -501,24 +501,14 @@ Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the di
 
 ---
 
-## 🌱 Used in the wild
+## 🌱 In use
+
+Two of my other projects that run pieces of this bundle:
 
 <table>
 <tr>
-<td width="50%"><a href="https://github.com/wan-huiyan/pomodo"><img src="https://raw.githubusercontent.com/wan-huiyan/pomodo/main/docs/hero.gif" alt="Pomodo: Pomo the pixel tomato next to a small team board, where a card gets claimed, another moves to Done, and a Board updated button drops in"/></a></td>
-<td width="50%"><a href="https://github.com/wan-huiyan/morning-fairy"><img src="https://raw.githubusercontent.com/wan-huiyan/morning-fairy/main/docs/done-flight.gif" alt="Tapping Done in the morning brief: a heart burst, a pen stroke crosses the card off, and the card flies down into the Resolved list"/></a></td>
-</tr>
-<tr>
-<td><sub><b><a href="https://github.com/wan-huiyan/pomodo">Pomodo</a></b>, a team progress board, runs six of the sparkle effects, adapted: the wand, the fairy dust, the stars on a click, the tab peekaboo, the floating dust, and Pomo climbing the scroll rail (that's our scroll buddy). Its Robot vouched and A human peeked badges are the pop-that-readme ones.</sub></td>
-<td><sub><b><a href="https://github.com/wan-huiyan/morning-fairy">morning-fairy</a></b>, a daily brief drawn as a little world, is where hatch-that-world's method comes from: one builder, swappable worlds, a mascot with moods. (Made-up data.)</sub></td>
-</tr>
-<tr>
-<td><a href="https://github.com/wan-huiyan/rewind-that-call"><img src="https://raw.githubusercontent.com/wan-huiyan/rewind-that-call/main/docs/readme/how-it-works.svg" alt="A scrapbook opens. Page one, the meeting: polaroids say it opened by apologising for the slides, the big question came long before the answer, one finding stuck, and it ended on let's plan, not no. Page two, how the deck was made, from the AI's session log: most changes landed on the day of the call, the same instructions had to be given twice, some visuals went missing overnight, the presented version came together last. Page three, next time: a You list (lead with the answer, skip the apology, cut slides you'd introduce with a doubt, end by asking them to choose) and a Your AI list (treat the deadline as a freeze, check every instruction is done, never drop content quietly, build the presenting version first), then Keep these? yes, saved for next time."/></a></td>
-<td><a href="https://github.com/wan-huiyan/no-ask-left-behind"><img src="https://raw.githubusercontent.com/wan-huiyan/no-ask-left-behind/main/docs/promo.gif" alt="One loop, two skills: the client's asks become a checklist, the loop runs until each ask is met, and AI clients score every slide"/></a></td>
-</tr>
-<tr>
-<td><sub><b><a href="https://github.com/wan-huiyan/rewind-that-call">rewind-that-call</a></b>, a kind debrief after a client call, turns the call transcript and the AI's session log into a scrapbook retro, and ends on a cute cheer-up page; sparkle-that-page adds its confetti and floating petals.</sub></td>
-<td><sub><b><a href="https://github.com/wan-huiyan/no-ask-left-behind">no-ask-left-behind</a></b>, two skills that loop until every client ask is answered, explains itself with a short film on its front page.</sub></td>
+<td width="50%" valign="top"><a href="https://github.com/wan-huiyan/pomodo"><img src="https://raw.githubusercontent.com/wan-huiyan/pomodo/main/docs/hero.gif" width="100%" alt="Pomodo: Pomo the pixel tomato next to a small team board, where a card gets claimed, another moves to Done, and a Board updated button drops in"/></a><br/><sub><b><a href="https://github.com/wan-huiyan/pomodo">Pomodo</a></b>, a team progress board, runs six of the sparkle effects, adapted: the wand, the fairy dust, the stars on a click, the tab title that calls you back, the floating dust, and Pomo climbing as you scroll.</sub></td>
+<td width="50%" valign="top"><a href="https://github.com/wan-huiyan/rewind-that-call"><img src="https://raw.githubusercontent.com/wan-huiyan/rewind-that-call/main/docs/readme/how-it-works.svg" width="100%" alt="A scrapbook opens and its pages turn: how the meeting went, how the deck was made, and what to do next time"/></a><br/><sub><b><a href="https://github.com/wan-huiyan/rewind-that-call">rewind-that-call</a></b>, a kind debrief after a client call, ends on a cheer-up page with sparkle-that-page's confetti and floating petals.</sub></td>
 </tr>
 </table>
 
@@ -528,17 +518,17 @@ Claude: [suggests a theme and a rounded font, backs up ~/.zshrc and shows the di
 bash scripts/check-all.sh
 ```
 
-One script runs every check, on every push and pull request (the **tests** badge above). Today it runs 1,035 checks.
+One script runs every check, on every push and pull request (the **tests** badge above). That is over 1,000 checks.
 
 <details><summary>What each one proves</summary>
 
 - **Favicons:** the checker's 23-fixture self-test, then every starter SVG on the four Chrome tab colours (0 fail; the
   3 known blobs it can't measure must stay UNCHECKED).
-- **Mood favicons:** all 52 pass the checker, and a browser test (89 checks) fakes the clock and a hidden tab to
+- **Mood favicons:** all 52 pass the checker, and a browser test fakes the clock and a hidden tab to
   prove the icon sleeps at bedtime, wakes at 07:00, and lets a page-state face win.
-- **Builder:** a browser test (38 checks) shows the page's pass/fail agrees with `check-favicon.py` on all 132
+- **Builder:** a browser test shows the page's pass/fail agrees with `check-favicon.py` on all 132
   builder icons and on 194 shipped files and fixtures, and that copy and download give the right file.
-- **Sparkle:** a real Chromium clicks, types and scrolls around small test pages and checks 73 things, among them: confetti
+- **Sparkle:** a real Chromium clicks, types and scrolls around small test pages, and checks among other things: confetti
   only on celebrate buttons by default; the trail's animation loop stops when idle; the stamp lands and follows its
   button; no sound system exists before the speaker is pressed; the secret word works on the page but not in a text
   box; the theme is set before the first paint; and reduced motion makes everything calmer. Each check was shown to
@@ -546,25 +536,25 @@ One script runs every check, on every push and pull request (the **tests** badge
 - **Wands and dust:** all 69 wands render with the click point on the gem; the outline follows the page (a white site
   in dark mode still gets dark ink); a page's own wand art is never overwritten; the twinkling dust stays quiet
   under a strict Content-Security-Policy.
-- **Confetti, floaters and scroll companions (367 checks):** every family and palette is drawn as a shape, never a font
+- **Confetti, floaters and scroll companions:** every family and palette is drawn as a shape, never a font
   character, and stays visible on a white page and a dark one; each follows the page's theme live; the seven confetti
   motions and the floaters' depth layers move the way they say; the scroll companions track progress and hold on
   during a fast scroll; and the old names still work. Each check was shown to fail when its feature is broken.
-- **Buddies on a page (32 checks):** every character, mood and garment draws whole, the form guard and toasts never block a click, and `destroy()` leaves the page as it was.
-- **Slider buddies (37 checks):** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
+- **Buddies on a page:** every character, mood and garment draws whole, the form guard and toasts never block a click, and `destroy()` leaves the page as it was.
+- **Slider buddies:** the buddy stays under the pointer from end to end, the keyboard, events, form reset and focus ring of the
   real input still work, right-to-left and disabled sliders behave, and reduced motion changes only the face.
-- **The page that shows everything (39 checks, in Chromium, Firefox and Safari's engine):** each shelf holds every piece in the skills' code and folders,
+- **The page that shows everything (in Chromium, Firefox and Safari's engine):** each shelf holds every piece in the skills' code and folders,
   a tap really starts each effect, one button turns them all off, and a phone never scrolls sideways.
-- **Copy my setup (51 checks, in the same three browsers):** the copied lines, pasted into a blank page, start the same effects with the same
+- **Copy my setup (in the same three browsers):** the copied lines, pasted into a blank page, start the same effects with the same
   settings; every wand, trail, confetti, floater and scroll companion copies under its own name; it still works with the clipboard or storage
   blocked; and both addresses of the retired demo lead to the new page.
-- **The two older landing pages (55 checks):** both offer every family and draw the whole collection with the real
+- **The two older landing pages:** both offer every family and draw the whole collection with the real
   effects; a tap puts that design on the page; the shelves really appear when scrolled to; a double-click or five
   quick taps leave one copy of each effect running, not several; and nothing scrolls sideways on a phone.
-- **Deck gallery (31 checks):** all 27 pieces carry their three notes; the XP bar, checklist and chest answer a click
+- **Deck gallery:** all 27 pieces carry their three notes; the XP bar, checklist and chest answer a click
   and a keyboard; nothing animates with reduced motion on; no emoji inside a picture; no sideways scroll on a phone.
-- **Pointer trails (56 checks):** every trail draws on light and dark, followers stay clear of the pointer, and nothing runs while the mouse rests.
-- **README pieces (22 checks):** every divider, badge and banner loads, moves, stops under reduced motion, and takes your name.
+- **Pointer trails:** every trail draws on light and dark, followers stay clear of the pointer, and nothing runs while the mouse rests.
+- **README pieces:** every divider, badge and banner loads, moves, stops under reduced motion, and takes your name.
 - **Syntax:** every shipped script parses (JavaScript, Python, bash, zsh).
 - **Repo:** marketplace versions match each plugin, skill names match, and every link in this README points at a real
   file.
@@ -587,24 +577,25 @@ The terminal glyph check is skipped on machines without Ghostty, so CI does not 
 
 ## 💛 Credits
 
-- **[huashu-design](https://github.com/alchaincyf/huashu-design)** by 花叔 (alchaincyf, MIT): the "add options, not
-  bans" idea behind cutify-that-tab's style exploration.
-- **[animate](https://github.com/emilkowalski/skills)** by Emil Kowalski: the "should it animate at all" frequency
-  gate behind sparkle-that-page's delight budget.
-- **[tholman/cursor-effects](https://github.com/tholman/cursor-effects)**: the effect vocabulary (fairy dust,
-  snowflake, bubble) sparkle-that-page names its variants after.
-- **[huashu-design](https://github.com/alchaincyf/huashu-design)** by 花叔 (MIT), again: the arc path, settling
-  hand-wobble and two-ring click ripple behind pop-that-readme's drawn pointer in `record_gif.py`.
-- **[Lospec](https://lospec.com/palette-list/dmg-nso)**: the Game Boy greens.
+- **[huashu-design](https://github.com/alchaincyf/huashu-design)** by 花叔 (alchaincyf, MIT), for these ideas: exploring styles by
+  adding options instead of bans (cutify-that-tab), drawing three directions before building, and the East Asian starter worlds (hatch-that-world), trying options
+  live and copying them out (sparkle-that-page), and the way the drawn pointer moves and ripples in `record_gif.py` (pop-that-readme).
+- **[animate](https://github.com/emilkowalski/skills)** by Emil Kowalski: asking "should it animate at all, and how often?", which
+  became sparkle-that-page's delight budget.
+- **[tholman/cursor-effects](https://github.com/tholman/cursor-effects)**: the names of some sparkle-that-page effects (fairy dust,
+  snowflake, bubble).
+- **[Lospec](https://lospec.com/palette-list/dmg-nso)**: the greens in the Game Boy favicon style.
+- **[Ghostty](https://ghostty.org)**, **[Starship](https://starship.rs)**, **[Catppuccin](https://catppuccin.com)** and
+  **[Nerd Fonts](https://www.nerdfonts.com)**: the terminal, prompt, colours and icons that cutify-that-terminal sets up.
 
-Made by Huiyan Wan with **Claude** (Anthropic) in Claude Code. Version history:
-[cutify-that-tab](plugins/cutify-that-tab/skills/cutify-that-tab/CHANGELOG.md) and
-[sparkle-that-page](plugins/sparkle-that-page/skills/sparkle-that-page/CHANGELOG.md), and the `## Changelog` section at the
-end of the `SKILL.md` for
-[cutify-that-terminal](plugins/cutify-that-terminal/skills/cutify-that-terminal/SKILL.md#changelog),
-[hatch-that-world](plugins/hatch-that-world/skills/hatch-that-world/SKILL.md#changelog) and
-[pop-that-readme](plugins/pop-that-readme/skills/pop-that-readme/SKILL.md#changelog). For the other skills, see the
-[commit history](https://github.com/wan-huiyan/cutify-this/commits/main); wiggle-that-diagram's history moved with it.
+Made by Huiyan Wan with **Claude** (Anthropic) in Claude Code.
+
+**What changed when:** [cutify-that-tab](plugins/cutify-that-tab/skills/cutify-that-tab/CHANGELOG.md) ·
+[sparkle-that-page](plugins/sparkle-that-page/skills/sparkle-that-page/CHANGELOG.md) ·
+[cutify-that-terminal](plugins/cutify-that-terminal/skills/cutify-that-terminal/SKILL.md#changelog) ·
+[hatch-that-world](plugins/hatch-that-world/skills/hatch-that-world/SKILL.md#changelog) ·
+[pop-that-readme](plugins/pop-that-readme/skills/pop-that-readme/SKILL.md#changelog) ·
+[everything else](https://github.com/wan-huiyan/cutify-this/commits/main)
 
 ## License
 
