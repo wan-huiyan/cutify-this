@@ -103,6 +103,8 @@ then press **Copy my setup** for the exact lines to paste. To see it on an app t
   <br/><sub>All 23 wands in their three colours, idle and over a link. The outline flips to suit a light or dark page. <a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/wands.html">Wear one →</a></sub>
 </p>
 
+<p align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-real.gif" width="640" alt="Four dark cards: a frog on How hungry are you, a heart on Tip that parties at 25%, a ghost on Volume that goes dizzy at 100%, and a chick that walks along an upload bar and parties when it is done"/></a><br/><sub><b>On real controls.</b> You choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></p>
+
 ```text
 You:    make the "mark as done" button feel good
 Claude: [adds data-stamp="Done!" and click_confetti.js, so a click lands a stamp with
@@ -130,11 +132,6 @@ Claude: [adds data-stamp="Done!" and click_confetti.js, so a click lands a stamp
 **Palettes:** `data-palette` = **candy** (default), **neon** (with glow), **meadow**. The CSS tokens `--stp-c1…c6`
 in `cute_chrome.css` recolour the sparkle, star and heart trails, the dust floaters, the cute chrome, and confetti once `data-palette` is set.
 Wands and most drawn pieces keep their own colours, so a strawberry stays red.
-</details>
-
-<details><summary>🐱 Slider buddies on real controls</summary>
-
-<p align="center"><a href="https://wan-huiyan.github.io/cutify-this/plugins/sparkle-that-page/skills/sparkle-that-page/examples/buddies.html"><img src="docs/readme/slider-buddy-real.gif" width="640" alt="Four dark cards: a frog on How hungry are you, a heart on Tip that parties at 25%, a ghost on Volume that goes dizzy at 100%, and a chick that walks along an upload bar and parties when it is done"/></a><br/><sub>You choose which faces go with which values, and a <code>&lt;progress&gt;</code> bar gets one too.</sub></p>
 </details>
 
 **Cute, but considerate.** The skill decides *how often* an effect fires before how it looks (its "delight budget"):
@@ -343,6 +340,11 @@ grey inactive tab. The checker catches 1 and 3 before you ship.
 ## 🐾 adopt-that-buddy — a character with a job
 
 <p align="center">
+  <a href="https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html"><img src="docs/readme/buddy-parade.gif" width="800" alt="Six drawn characters hop and change one after another: a cat gets a crown, a fox puts on glasses and picks up a pencil, a panda covers its eyes, a bunny becomes a wizard, a shiba wears a santa hat and scarf, a robot holds up a sign that says Hi"/></a>
+  <br/><sub>Six at a time out of 40. <a href="https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html">Dress one yourself</a> and copy the line, or save it as an SVG.</sub>
+</p>
+
+<p align="center">
   <img src="docs/readme/buddy-guard.gif" width="800" alt="A panda sits on a sign-in form. It reads along while an email is typed, covers its eyes with its paws while the password is typed, and hops when Sign in is pressed; then a bunny peeks over the card next to it"/>
   <br/><sub><code>&lt;form data-buddy-guard="panda"&gt;</code> reads along and covers its eyes for the password. <code>data-buddy-peek="bunny"</code> hides behind a card.</sub>
 </p>
@@ -361,7 +363,7 @@ grey inactive tab. The checker catches 1 and 3 before you ship.
 | Choose your own | `AdoptThatBuddy.picker(element)`, a real radio group that remembers |
 | A deck, a README, an app without JavaScript | `node scripts/still.mjs fox --mood wow --edge "#fff" > fox.svg` |
 
-[Dress one yourself](https://wan-huiyan.github.io/cutify-this/plugins/adopt-that-buddy/skills/adopt-that-buddy/examples/adopt.html) and copy the line, or save it as an SVG. One file, nothing to load. The skill also says when to leave them out: one buddy per screen, no party hats next to bad news.
+One file, nothing to load. The skill also says when to leave them out: one buddy per screen, no party hats next to bad news.
 
 ---
 
@@ -399,6 +401,11 @@ Claude: [writes each slide's point first, then picks three pieces from the galle
 <p align="center">
   <img src="https://raw.githubusercontent.com/wan-huiyan/morning-fairy/main/docs/world-tour.gif" width="720" alt="The morning brief as a little world: dragging the sun across the day and back, a click on the mascot that makes it pull a face, then switching between the garden, cosmic, candy and caterpillar worlds, switching to dark and opening the time machine"/>
   <br/><sub>Built with this method: <a href="https://github.com/wan-huiyan/morning-fairy">morning-fairy</a>'s four worlds: garden, cosmic, candy and caterpillar. (Made-up demo data.)</sub>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wan-huiyan/morning-fairy/main/docs/done-flight.gif" width="720" alt="Tapping Done in the morning brief: a heart burst, a pen stroke crosses the card off, and the card flies down into the Resolved list"/>
+  <br/><sub><b>Done feels done.</b> A heart burst, a pen stroke, and the card flies to the Resolved list.</sub>
 </p>
 
 The method behind [morning-fairy](https://github.com/wan-huiyan/morning-fairy), written down so your next cute app

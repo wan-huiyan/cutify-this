@@ -79,11 +79,12 @@ An old README rarely needs more. It needs one of each thing. Before writing, lis
 - **One overview.** A table *and* a gallery *and* an intro list all summarise the same things: keep one table and one
   gallery, and cut the rest.
 - **One order.** With several tools in one repo, the table, the gallery and the sections name them in the same order.
-- **One picture per point.** A picture shown twice, or two that prove the same thing: keep the better one.
-- **Never move the demos to another page.** For a project whose value is how it looks, the clips *are* the README. Shorten the words
-  around them; if the clips are too many, keep the best on the page and fold the rest **on the same page**. Before you merge, count
-  the clips before and after: a big drop needs the owner's yes. (swoosh-that-deck went from 46 clips to 1 this way, and its owner
-  asked what had happened to them.)
+- **One picture per point.** The same picture shown twice, or two stills that prove the same thing: keep the better one. Two clips of
+  different behaviour are two points: keep both.
+- **Demo everything on the page.** A visitor decides in about ten seconds, and nobody opens a second page to be convinced. For a
+  project whose value is how it looks, every feature that can move gets its clip in the README: the strongest first, grouped, never
+  behind a link or a fold. Shorten the words, not the demos. Count the clips before and after: a drop needs the owner's yes.
+  (swoosh-that-deck went from 46 clips to 1 in a tidy-up, and its owner asked what had happened to them.)
 - **Fold what people look up** (every option, every check, the full list) into `<details>`, with the count in its
   summary line. Leave out in the open what people decide on: the promise, the install line, the limitations.
 - **A cropped screenshot of an effect** is usually better as a clip. If the effect is lost in a busy page, build a small
@@ -174,7 +175,7 @@ uv run --with playwright python SKILL_FOLDER/examples/record_gif.py deck.html do
   `--open-at 2.5` begins the same loop at a better moment.
 - **Size budget:** each GIF at or under **4 MB** (the script's default `--max-mb`; it
   steps down frame rate, then colours, then width until it fits), and the GIFs on one
-  page under about **10 MB** in total. Every visitor downloads every GIF. Three tiles of
+  page under about **10 MB** in total where you can. Every visitor downloads every GIF, so make clips smaller before you drop one. Three tiles of
   about 3 MB is the ceiling; with more, autoplay one and show the rest as their
   `--poster` PNG, each linking to its GIF.
 - **Look before you ship.** Pull six evenly spaced frames and look at every one:
@@ -475,8 +476,8 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 - **v1.10.0** (2026-12-26) — One opening, meant. Several tools in one repo open with what they share, and one tool's proof stays in its own
   section. New: a line-by-line read for repeated credits, untrue "used by" tiles, stale counts and promises that cover too much.
   `check_readme.py` now warns about two openings and about a link credited twice. The table of openings was cut in two by an empty line;
-  fixed. Never move the demos to
-  another page. Learned from this repo's own README, which opened on a failing check and thanked the same project three times, and from
+  fixed. Every demo stays
+  on the page. Learned from this repo's own README, which opened on a failing check and thanked the same project three times, and from
   swoosh-that-deck's, which lost 45 of its 46 clips to a tidy-up.
 - **v1.9.0** (2026-12-24) — Pick the opening first: a GIF for how it looks, a small film for what it does, before and after
   for proof. Film advice moved to `references/small-films.md`, with three ways to make one. New: how to rework a README that
