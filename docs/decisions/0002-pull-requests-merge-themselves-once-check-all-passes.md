@@ -18,8 +18,9 @@ checks had finished.
    first, the branch falls behind and auto-merge waits: `gh pr update-branch <n>`.
 3. **For a change to code, a second reader answers before auto-merge goes on:** a person or an agent that didn't write the
    change and reads its diff. Code is whatever a plugin ships or runs, so a `SKILL.md`, a script, a page or a workflow. #58 (a
-   stamp stays on its button) went in with green checks and nothing from the automatic review, before that reader had answered.
-   It broke two things that no check covered, and #59 (a stamp follows a button that moves) repaired them the same day.
+   stamp stays on its button) went in with green checks and an automatic review that found nothing, before that reader had
+   answered. It broke two things that no check covered, and #59 (a stamp follows a button that moves) repaired them the same
+   day.
 
 ## Consequences
 - Whoever renames the `check-all` job changes the required check in the settings of `main` just before merging the rename.
