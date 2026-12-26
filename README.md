@@ -577,14 +577,16 @@ The terminal glyph check is skipped on machines without Ghostty, so CI does not 
 
 ## 💛 Credits
 
-- **[huashu-design](https://github.com/alchaincyf/huashu-design)** by 花叔 (alchaincyf, MIT), for four ideas: exploring styles by
-  adding options instead of bans (cutify-that-tab), drawing three directions before building (hatch-that-world), trying options
+- **[huashu-design](https://github.com/alchaincyf/huashu-design)** by 花叔 (alchaincyf, MIT), for these ideas: exploring styles by
+  adding options instead of bans (cutify-that-tab), drawing three directions before building, and the East Asian starter worlds (hatch-that-world), trying options
   live and copying them out (sparkle-that-page), and the way the drawn pointer moves and ripples in `record_gif.py` (pop-that-readme).
 - **[animate](https://github.com/emilkowalski/skills)** by Emil Kowalski: asking "should it animate at all, and how often?", which
   became sparkle-that-page's delight budget.
 - **[tholman/cursor-effects](https://github.com/tholman/cursor-effects)**: the names of some sparkle-that-page effects (fairy dust,
   snowflake, bubble).
 - **[Lospec](https://lospec.com/palette-list/dmg-nso)**: the greens in the Game Boy favicon style.
+- **[Ghostty](https://ghostty.org)**, **[Starship](https://starship.rs)**, **[Catppuccin](https://catppuccin.com)** and
+  **[Nerd Fonts](https://www.nerdfonts.com)**: the terminal, prompt, colours and icons that cutify-that-terminal sets up.
 
 Made by Huiyan Wan with **Claude** (Anthropic) in Claude Code.
 

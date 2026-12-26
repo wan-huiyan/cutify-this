@@ -175,9 +175,8 @@ uv run --with playwright python SKILL_FOLDER/examples/record_gif.py deck.html do
   `--open-at 2.5` begins the same loop at a better moment.
 - **Size budget:** each GIF at or under **4 MB** (the script's default `--max-mb`; it
   steps down frame rate, then colours, then width until it fits), and the GIFs on one
-  page under about **10 MB** in total where you can. Every visitor downloads every GIF, so make clips smaller before you drop one. Three tiles of
-  about 3 MB is the ceiling; with more, autoplay one and show the rest as their
-  `--poster` PNG, each linking to its GIF.
+  page under about **10 MB** in total where you can. Every visitor downloads every GIF, so with many clips make each one
+  smaller (`--width`, `--fps`, `--max-mb 0.5`). Do not swap a clip for a still, and do not take one off the page to hit the number.
 - **Look before you ship.** Pull six evenly spaced frames and look at every one:
   `ffmpeg -i out.gif -vf "select='not(mod(n\,N))',scale=360:-2,tile=3x2" -frames:v 1 sheet.png`
   with N = frame count / 6. You are checking for blank or half-loaded frames, text cut
@@ -422,7 +421,7 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 - [ ] Every feature-table claim has a number or a specific (no "fast / powerful / easy").
 - [ ] Install command is copy-paste correct and appears above the fold-ish.
 - [ ] Every GIF of something live links to it (GitHub Pages or a demo URL you opened). Every GIF is at or
-      under 4 MB, the page's GIFs total under about 10 MB, and six sampled frames were
+      under 4 MB, every demo clip is on the page and moving (if they total over about 10 MB, they were made smaller, not removed), and six sampled frames were
       looked at (none blank, no text cut off).
 - [ ] With several styles, the GIF gallery sits right under the title and tagline, with no static hero image above it.
 - [ ] Gallery cells are `width="33%"` and their images `width="100%"` (equal tiles); if

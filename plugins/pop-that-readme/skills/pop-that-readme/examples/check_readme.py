@@ -46,7 +46,7 @@ class Tags(html.parser.HTMLParser):
     def handle_starttag(self, tag, attrs):
         a, n = dict(attrs), self.getpos()[0]
         if tag == 'table': self.tables += 1
-        if tag == 'img' and not self.tables and (w := re.match(r'\d+', a.get('width') or '')) and int(w.group()) >= 400: self.big.append(n)
+        if tag == 'img' and not self.tables and (w := re.match(r'(\d+)(%?)', a.get('width') or '')) and int(w[1]) >= (60 if w[2] else 400): self.big.append(n)
         if tag == 'img': self.pics.append((n, a.get('src') or '', a.get('alt'), 'html'))
         if tag == 'source': self.pics += [(n, u.split()[0], '', 'source') for u in (a.get('srcset') or '').split(',') if u.strip()]
         if tag == 'a' and (a.get('href') or '').startswith('#'): self.links.append((n, a['href'][1:]))
@@ -123,7 +123,7 @@ def check(readme):
             try: share = rec.flat_share(f)
             except subprocess.CalledProcessError: out.append(('FAIL', n, f'{src}: cannot be read as a picture')); continue
             if share >= rec.BLANK: out.append(('WARN', n, f'{src}: the first frame is {share:.0%} one colour, so it looks empty while it loads'))
-    if total > PAGE_MB * rec.MB: out.append(('WARN', 0, f'the GIFs come to {total / rec.MB:.1f} MB together, over {PAGE_MB:.0f} MB'))
+    if total > PAGE_MB * rec.MB: out.append(('WARN', 0, f'the GIFs come to {total / rec.MB:.1f} MB together, over {PAGE_MB:.0f} MB: make the clips smaller, keep them all on the page'))
 
     found = list(tags.heads)
     for n, line in enumerate(full, 1):
@@ -215,6 +215,7 @@ def self_test():
             if (got := run(good + '\n' + extra + '\n')): bad.append(f'{extra[:40]!r} is fine but gives {got}')
         two = lambda a, b: run(f'# T\n<img src="ok.svg" alt="a" width="{a}">\n<img src="two.svg" alt="b" width="{b}">\n\n## One\n')
         if not any('second big picture' in m for _, _, m in two(720, 880)): bad.append('two openings are not reported')
+        if not any('second big picture' in m for _, _, m in two(640, '100%')): bad.append('two openings, one of them 100% wide, are not reported')
         if (got := two(24, 880)): bad.append(f'a small picture and one opening is fine but gives {got}')
         tiles = '# T\n<table><tr><td><img src="ok.svg" alt="a" width="400"></td><td><img src="two.svg" alt="b" width="400"></td></tr></table>\n\n## One\n'
         if (got := run(tiles)): bad.append(f'a gallery as the opening is fine but gives {got}')
@@ -222,7 +223,7 @@ def self_test():
         if not any('first frame' in m for _, _, m in run(good + '\n![v](v.gif)\n')) and shutil.which('ffmpeg'): bad.append('an empty first frame is not reported')
         rec.flat_share = flat
     for b in bad: print('FAIL', b)
-    print('self-test:', 'FAILED' if bad else f'ok (a tidy README is clean, {len(cases) + 2} slips are each caught, {len(fine)} odd but valid lines pass)')
+    print('self-test:', 'FAILED' if bad else f'ok (a tidy README is clean, {len(cases) + 3} slips are each caught, {len(fine)} odd but valid lines pass)')
     return 1 if bad else 0
 
 

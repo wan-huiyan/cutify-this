@@ -56,8 +56,8 @@ Flat drawings
 Size budget
     Every visitor downloads every GIF that autoplays, so keep each GIF at or under
     4 MB (the default --max-mb) and the GIFs on one page under about 10 MB in total.
-    Three GIFs of about 3 MB is the most a gallery should carry; with more, autoplay
-    one and show the rest as their --poster PNG, each linking to its GIF. MB here is
+    With many GIFs, make each one smaller (--width, --fps, --max-mb); keep them all
+    moving on the page. MB here is
     1,000,000 bytes, as macOS Finder counts them. If the result is over --max-mb
     the script re-encodes from the frames it already captured (no second browser
     run): first at a lower fps, then with 128 colours, then at a smaller width, and it
