@@ -50,6 +50,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process
   if (!all.includes(scene)) stop(`no banner called "${scene}". Try: ${all.join(' ')}`);
   if ([...tidy(name)].length > 60) stop('that name is over 60 characters. Use a shorter one and put the rest in --line');
   if ([...tidy(opt.line || '')].length > 80) stop('--line is over 80 characters. Keep it to one short sentence');
+  const small = +(banner(fs.readFileSync(path.join(DIR, scene + '.svg'), 'utf8'), name, opt.line).match(/font-size="(\d+)" font-weight="500"/) || [])[1];
+  if (small < 28) console.error(`careful: the small line is only ${small} units tall (32 is full size). About 35 characters is the most people can read.`);
   const svg = banner(fs.readFileSync(path.join(DIR, scene + '.svg'), 'utf8'), name, opt.line);
   if (opt.out) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(opt.out, svg); console.log(`wrote ${opt.out}`); }
   else process.stdout.write(svg);

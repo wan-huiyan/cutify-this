@@ -11,7 +11,7 @@ The file check
     WARN  GIFs over 10 MB together, a GIF whose first frame is one flat colour (it looks broken while it loads), the same
           picture used twice, a code line too long to read without scrolling sideways, a table that lists its sections in
           another order than the page does, two big pictures before the first section (two openings), a link that the credits
-          list more than once
+          list more than once, a plain title with no banner, grey lines left on a page with a banner, a clip hidden in a fold
 The live check, on the page GitHub really shows (push the branch first)
     FAIL  a picture that did not load
     WARN  a code block that scrolls sideways
@@ -46,7 +46,7 @@ class Tags(html.parser.HTMLParser):
     def handle_starttag(self, tag, attrs):
         a, n = dict(attrs), self.getpos()[0]
         if tag == 'table': self.tables += 1
-        if tag == 'img' and not self.tables and (w := re.match(r'(\d+)(%?)', a.get('width') or '')) and int(w[1]) >= (60 if w[2] else 400): self.big.append(n)
+        if tag == 'img' and not self.tables and self.open is None and (w := re.match(r'(\d+)(%?)', a.get('width') or '')) and int(w[1]) >= (60 if w[2] else 400): self.big.append(n)
         if tag == 'img': self.pics.append((n, a.get('src') or '', a.get('alt'), 'html'))
         if tag == 'source': self.pics += [(n, u.split()[0], '', 'source') for u in (a.get('srcset') or '').split(',') if u.strip()]
         if tag == 'a' and (a.get('href') or '').startswith('#'): self.links.append((n, a['href'][1:]))
@@ -161,6 +161,17 @@ def check(readme):
     return sorted(out, key=lambda r: (r[0] != 'FAIL', r[1]))
 
 
+def dressed(raw):
+    """Does the page wear the drawn pieces ("Dress the page" in SKILL.md)? A comment <!-- plain title: why --> says it was a choice."""
+    out, text = [], '\n'.join(strip_code(raw)[0]); n = lambda pos: text.count('\n', 0, pos) + 1
+    banner = re.search(r'(?is)<h1\b[^>]*>(?:(?!</h1>).)*<img', text) or re.search(r'(?m)^ {0,3}#\s.*!\[', text)
+    if not banner and not re.search(r'(?i)<!--\s*plain title', raw): out.append(('WARN', 0, 'the title is plain text: make a banner (SKILL.md, "Dress the page"), or say why not in a comment: <!-- plain title: reason -->'))
+    if banner and (m := re.search(r'(?m)^\n {0,3}(?:-{3,}|\*{3,}|_{3,})\s*$', text)): out.append(('WARN', n(m.start()) + 1, 'a plain grey line on a page with a banner: use one divider design from examples/pieces/dividers/'))
+    for m in re.finditer(r'(?is)<details\b.*?</details>', text):
+        if (g := re.search(r'(?i)[\w-]+\.gif', m.group())): out.append(('WARN', n(m.start() + g.start()), f'{g.group()}: a clip inside a fold, nobody will see it move'))
+    return out
+
+
 def live(url, shots):
     """The page as GitHub shows it: which pictures did not load, which code scrolls sideways, and pictures of all of it."""
     from playwright.sync_api import sync_playwright
@@ -217,13 +228,19 @@ def self_test():
         if not any('second big picture' in m for _, _, m in two(720, 880)): bad.append('two openings are not reported')
         if not any('second big picture' in m for _, _, m in two(640, '100%')): bad.append('two openings, one of them 100% wide, are not reported')
         if (got := two(24, 880)): bad.append(f'a small picture and one opening is fine but gives {got}')
+        if (got := run('<h1><img src="ok.svg" alt="T" width="100%"></h1>\n<img src="two.svg" alt="b" width="880">\n\n## One\n')): bad.append(f'a title banner over one opening is fine but gives {got}')
         tiles = '# T\n<table><tr><td><img src="ok.svg" alt="a" width="400"></td><td><img src="two.svg" alt="b" width="400"></td></tr></table>\n\n## One\n'
         if (got := run(tiles)): bad.append(f'a gallery as the opening is fine but gives {got}')
         rec.flat_share = lambda f: 0.99; (d / 'v.gif').write_bytes(b'GIF89a')
         if not any('first frame' in m for _, _, m in run(good + '\n![v](v.gif)\n')) and shutil.which('ffmpeg'): bad.append('an empty first frame is not reported')
         rec.flat_share = flat
+    worn, plain = '<h1 align="center"><img src="b.svg" alt="T"></h1>\n\ntext\n', '# T\n\ntext\n'
+    for t, want in ((plain, 'title is plain'), (worn + '\n---\n', 'grey line'), (worn + '<details>\n<img src="a.gif" alt="a">\n</details>\n', 'inside a fold')):
+        if not any(want in m for _, _, m in dressed(t)): bad.append(f'"{want}" is not reported')
+    for t in (worn, '<!-- plain title: brand rules -->\n' + plain + '\n---\n', worn + '| a |\n|---|\n', worn + '```\n\n---\n```\n'):
+        if (got := dressed(t)): bad.append(f'{t[:50]!r} is fine but gives {got}')
     for b in bad: print('FAIL', b)
-    print('self-test:', 'FAILED' if bad else f'ok (a tidy README is clean, {len(cases) + 3} slips are each caught, {len(fine)} odd but valid lines pass)')
+    print('self-test:', 'FAILED' if bad else f'ok (a tidy README is clean, {len(cases) + 6} slips are each caught, {len(fine)} odd but valid lines pass)')
     return 1 if bad else 0
 
 
@@ -234,7 +251,7 @@ def main():
     if a.self_test: sys.exit(self_test())
     if not a.readme and not a.live: ap.error('give a README file, or --live URL')
     if a.readme and not a.readme.is_file(): print(f'no such file: {a.readme}'); sys.exit(2)
-    try: found = (check(a.readme.resolve()) if a.readme else []) + (live(a.live, a.shots) if a.live else [])
+    try: found = (check(a.readme.resolve()) + dressed(a.readme.read_text(encoding='utf-8')) if a.readme else []) + (live(a.live, a.shots) if a.live else [])
     except UnicodeDecodeError: print(f'{a.readme} is not UTF-8 text'); sys.exit(2)
     for level, line, msg in found: print(f'{level}  {f"line {line}: " if line else ""}{msg}')
     fails = sum(r[0] == 'FAIL' for r in found); print(f'{fails} FAIL, {len(found) - fails} WARN'); sys.exit(bool(fails))

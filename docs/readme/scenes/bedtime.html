@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="../../../plugins/cutify-that-tab/skills/cutify-that-tab/examples/buddy_moon.svg"><title>README clip: bedtime for tab icons</title>
+<!-- the page behind docs/readme/tab-bedtime.gif: the real awake and sleep icons, with a speeded-up clock and the default bedtime of favicon_mood.js (18 to 7) -->
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;overflow:hidden;font:600 17px/1.3 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#2b201b;background:#cfe9f7}
+#night{position:absolute;inset:0;background:#262a4d;opacity:0;transition:opacity .25s}.dark #night{opacity:1}
+#disc{position:absolute;left:0;top:0;width:58px;height:58px}#disc svg{position:absolute;inset:0;transition:opacity .5s}#disc .m{opacity:0}.dark #disc .m{opacity:1}.dark #disc .s{opacity:0}
+#clock{position:absolute;left:28px;top:20px;font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;transition:color .25s}#say{position:absolute;left:30px;top:68px;transition:color .25s}.dark #clock,.dark #say{color:#fff6e4}
+main{position:absolute;left:24px;right:24px;bottom:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tab{display:flex;align-items:center;gap:12px;height:76px;padding:0 14px;border-radius:14px 14px 0 0;background:#f0eee9;transition:background .25s,color .25s}.dark .tab{background:#3c3c40;color:#f0eee9}
+.tab img{width:52px;height:52px;flex:none}.hop{animation:hop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{0%{transform:scale(.8,.7)}60%{transform:scale(1.08,1.12)}100%{transform:none}}
+</style>
+<div id="night"></div>
+<div id="disc"><svg class="s" viewBox="0 0 58 58"><circle cx="29" cy="29" r="17" fill="#ffd257" stroke="#2b201b" stroke-width="3"/><g stroke="#2b201b" stroke-width="3" stroke-linecap="round"><path d="M29 3v4M29 51v4M3 29h4M51 29h4M11 11l3 3M44 44l3 3M47 11l-3 3M14 44l-3 3"/></g></svg><svg class="m" viewBox="0 0 58 58"><path d="M36 8a22 22 0 1 0 14 32A19 19 0 0 1 36 8Z" fill="#ffe9a8" stroke="#fff6e4" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div id="clock"></div><div id="say"></div><main></main>
+<script>
+const EX = '../../../plugins/cutify-that-tab/skills/cutify-that-tab/examples/', names = ['cat', 'bunny', 'frog', 'panda', 'fox', 'capybara', 'chick', 'strawberry'], words = ['Inbox', 'Budget', 'Recipes', 'Tickets', 'Notes', 'Calendar', 'Photos', 'Music'];
+const main = document.querySelector('main'), clock = document.getElementById('clock'), say = document.getElementById('say'), disc = document.getElementById('disc');
+main.innerHTML = names.map((n, i) => `<div class="tab"><img src="${EX}buddy_${n}.svg" alt="">${words[i]}</div>`).join('');
+const imgs = [...main.querySelectorAll('img')]; names.forEach(n => { new Image().src = `${EX}moods/buddy_${n}_sleep.svg`; });
+const KEY = [[0, 15], [1.2, 15.5], [2.6, 18], [6.2, 23], [7.2, 31], [9.6, 33]], LOOP = 9.6; let asleep = null; const t0 = performance.now();   // seconds of the loop, hour of the day (31 is 7 the next morning)
+(function tick() {
+  const t = matchMedia('(prefers-reduced-motion: reduce)').matches ? 5 : (performance.now() - t0) / 1000 % LOOP, i = KEY.findIndex(k => k[0] > t), [a, h0] = KEY[i - 1], [b, h1] = KEY[i], h = (h0 + (h1 - h0) * (t - a) / (b - a)) % 24, z = h >= 18 || h < 7;
+  clock.textContent = `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor(h % 1 * 6) * 10).padStart(2, '0')}`;
+  const p = z ? ((h + 24 - 18) % 24) / 13 : (h - 7) / 11; disc.style.transform = `translate(${190 + p * (innerWidth - 290)}px, ${62 - Math.sin(p * Math.PI) * 44}px)`;
+  if (z !== asleep) { asleep = z; document.body.classList.toggle('dark', z); say.textContent = z ? 'Asleep until 07:00' : 'Awake';
+    imgs.forEach((m, k) => setTimeout(() => { m.src = z ? `${EX}moods/buddy_${names[k]}_sleep.svg` : `${EX}buddy_${names[k]}.svg`; m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop'); }, k * 60)); }
+  requestAnimationFrame(tick);
+})();
+</script></html>

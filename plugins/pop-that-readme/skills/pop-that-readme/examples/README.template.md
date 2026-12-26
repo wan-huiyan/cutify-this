@@ -1,7 +1,10 @@
 <!-- pop-that-readme — fill-in template. Replace every <PLACEHOLDER>, delete unused
      sections, then run the quality checklist in SKILL.md. -->
 
-<h1 align="center"><PROJECT-NAME> <EMOJI></h1>
+<!-- Title. The banner carries the name and the promise in one line; make it with
+     node SKILL_FOLDER/examples/pieces/make-banner.mjs bee-meadow "Name" --line "What it does" --out docs/readme/banner.svg
+     Corporate repo, or a project with its own art? Use a plain title instead: a centred h1 with the name and one emoji. -->
+<h1 align="center"><img src="docs/readme/banner.svg" width="100%" alt="<PROJECT-NAME>"/></h1>
 
 <!-- Opening: keep ONE of the three, by what a visitor needs to see (SKILL.md, "First: what does a visitor need to see?").
      Nothing to show at all? Use the static fallback: <img src="docs/hero.svg" width="520" alt="..."/> -->
@@ -38,7 +41,8 @@
 > **<ONE BOLD SENTENCE: what it does + for whom, concretely — verbs + a specific.>**
 
 
----
+<!-- one divider design for the whole page, copied from examples/pieces/dividers/ -->
+<img src="docs/readme/divider.svg" width="100%" alt=""/>
 
 ## ✨ What it does
 
