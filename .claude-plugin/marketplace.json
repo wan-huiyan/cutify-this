@@ -56,7 +56,7 @@
       "name": "inspire-that-deck",
       "source": "./plugins/inspire-that-deck",
       "description": "Ideas, not a template, for cute HTML slide decks: principles plus a live gallery of 27 single elements (scrapbook, cozy-quest and buddies), each with when it fits, when to skip it and what it must keep.",
-      "version": "1.1.0"
+      "version": "1.2.0"
     }
   ]
 }

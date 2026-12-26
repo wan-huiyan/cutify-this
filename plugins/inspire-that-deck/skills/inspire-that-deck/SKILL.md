@@ -60,6 +60,12 @@ The buddies are stills from `adopt-that-buddy`, which has 40 characters and 15 m
 slide add `--edge "#fff"`, or the dark outline disappears. If that skill is not installed, copy a `<symbol>`
 from the gallery's source.
 
+**Companion: `swoosh-that-deck`** (https://github.com/wan-huiyan/swoosh-that-deck) moves the slides: headlines rise, numbers count, one
+gesture is one slide. Use both when the deck should also feel alive when it is presented. Put each piece in its own wrapper and scope its CSS
+to it, because swoosh has its own `.card` (it would cut off a stamp that hangs over the edge) and `.fill`; let the piece play its own
+entrance when its slide gets the class `in`. One star per slide still holds: the piece *or* a swoosh motion, not both. Worked example:
+https://wan-huiyan.github.io/cutify-this/site/slides/bake-sale.html
+
 For a stamp or confetti triggered by a click anywhere on a page, see `sparkle-that-page`. For a whole
 app drawn as a scene, see `hatch-that-world`. For an explainer animation on a slide, see
 `wiggle-that-diagram`.

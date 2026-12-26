@@ -94,8 +94,8 @@ def parse_keys(spec: str) -> list[tuple[str, str, float]]:
     rest = spec.strip()
     while rest:
         # a click=, type= ... step runs up to its own ":SECONDS", so its text or selector may hold commas and colons
-        m = re.match(r"((?:%s)=(?:(?!,\s*(?:(?:%s)=|wait\b)).)+?):(\d+(?:\.\d+)?)\s*(?:,|$)" % (("|".join(TARGETED),) * 2), rest)
-        m = m or re.match(r"([^,]+?)(?::(\d+(?:\.\d+)?))?\s*(?:,|$)", rest)
+        m = re.match(r"((?:%s)=(?:(?!,\s*(?:(?:%s)=|wait\b)).)+?):(\d+(?:\.\d+)?|\.\d+)\s*(?:,|$)" % (("|".join(TARGETED),) * 2), rest)
+        m = m or re.match(r"([^,]+?)(?::(\d+(?:\.\d+)?|\.\d+))?\s*(?:,|$)", rest)
         if not m:
             sys.exit(f"cannot read the key script at {rest!r}")
         action, wait, rest = m.group(1).strip(), float(m.group(2) or 2), rest[m.end():].strip()
@@ -246,6 +246,7 @@ def self_test() -> int:
     expect(parse_keys("move=#a:1,click=.b:2,ArrowRight*2:1") ==
            [("move", "#a", 1.0), ("click", ".b", 2.0), ("key", "ArrowRight", 1.0), ("key", "ArrowRight", 1.0)],
            "parse_keys does not read move= and click=")
+    expect(parse_keys("click=.b:.9,wait:.5") == [("click", ".b", 0.9), ("wait", "", 0.5)], "parse_keys does not read .9 as a wait")
     expect(parse_keys("scroll=#b:1.2,drag=#t>>-40x0:1.5,type=a*b:2") ==
            [("scroll", "#b", 1.2), ("drag", "#t>>-40x0", 1.5), ("type", "a*b", 2.0)],
            "parse_keys does not read scroll=, drag= and type=")
@@ -360,6 +361,9 @@ async def capture(url, w, h, fps, lead, steps, tail, frames_dir, poster_raw, cur
             elif kind in ("click", "move"):
                 x, y = await glide_to(arg, idx, wait, at)
                 if kind == "click":
+                    top = await page.locator(arg).first.evaluate("(e, [x, y]) => { const t = document.elementFromPoint(x, y); return !t || e.contains(t) || t.contains(e) ? '' : t.outerHTML.slice(0, 90); }", [x, y])
+                    if top:
+                        print(f"careful: step {idx + 1} clicks {arg!r}, but something covers it there: {top}", file=sys.stderr)
                     await page.mouse.click(x, y, delay=70)
             elif kind == "drag":
                 sel, _, by = arg.rpartition(">>")

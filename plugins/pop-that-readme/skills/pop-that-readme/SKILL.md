@@ -45,7 +45,7 @@ A second proof belongs further down, in the section it proves.
 | **what it prints** (a command line tool, a checker) | **before and after**, with its real output as text the reader can copy, or a picture drawn from that output. `record_gif.py` films web pages, not terminals | none yet; do not put it on top of a README whose project is about looks |
 
 **Several tools in one repo?** Open with what they share, moving. One tool's proof goes in that tool's section, however good it is: a
-visitor who sees it first thinks the repo is only that tool. And never open a friendly project on red error text. (This repo did both
+visitor who sees it first thinks the repo is only that tool. (Several *styles* of one tool are different: those open with a gallery.) And never open a friendly project on red error text. (This repo did both
 for three days: a favicon failing its check, above the clip of everything the bundle draws.)
 
 The test: cover the text around it. If the opening alone does not say what the project is for, it is the wrong one. A GIF of
@@ -74,7 +74,7 @@ among themselves is yours (a clip or a gallery reads best right under the title;
 
 ## Dress the page
 
-The bundle ships moving drawings for exactly this, in `examples/pieces/` (open `index.html` to see all 26). **Use them by default** for
+The bundle ships drawings for exactly this, in `examples/pieces/`: 6 banners and 10 dividers that move, 10 still badges (open `index.html`). **Use them by default** for
 a personal, playful or friendly project: a README about cute things that is itself plain text between grey lines does not convince
 anyone. Leave them out for a corporate or strict-brand repo, or when the project has its own mascot or art: then draw with that.
 
@@ -90,10 +90,15 @@ anyone. Leave them out for a corporate or strict-brand repo, or when the project
    ```
 
    `bee-meadow` `capybara-bath` `cat-window` `frog-pond` `mug-desk` `penguin-fishing`: pick by what suits the project, and not the one a
-   sibling repo already has. The opening clip comes right under it.
+   sibling repo already has, nor one this page shows as a sample. Keep `--line` to about 35 characters: a longer one shrinks until nobody can
+   read it, and the script warns you. GitHub draws a thin line under the `<h1>`; that is expected.
+
+   **It has to share the first screen** (about 900 px tall) with the clip, the badges and the promise. The banner takes 210 px, so show a 16:9
+   clip at 600 to 640 px wide, or film a wide, short one (`--size 1040x480`) and show it at full width.
 2. **One divider design between the big sections**, in place of every `---`: copy one file from `pieces/dividers/` to `docs/readme/` and use
    `<img src="docs/readme/toy-train.svg" width="100%" alt=""/>`. Same design all the way down.
-3. **One to three drawn badges** next to the live ones, only where the claim is true (`works-offline`, `no-dependencies`, `calm-motion`...).
+3. **One or two drawn badges** next to the live ones, six in all so they stay on one line. A claim (`works-offline`, `no-dependencies`,
+   `calm-motion`...) must be true of the whole project; a joke (`cat-approved`) needs no proof.
 
 Showing the pieces as samples is not using them. After the render, look: does the page look like the project it describes?
 
@@ -110,6 +115,8 @@ An old README rarely needs more. It needs one of each thing. Before writing, lis
   project whose value is how it looks, every feature that can move gets its clip in the README: the strongest first, grouped, never
   behind a link or a fold. Shorten the words, not the demos. Count the clips before and after: a drop needs the owner's yes.
   (swoosh-that-deck went from 46 clips to 1 in a tidy-up, and its owner asked what had happened to them.)
+- **List every feature with its picture first: clip, still, or none.** Then film the ones that say still or none, if they can move. A real but
+  dull clip gets filmed again closer up.
 - **Fold what people look up** (every option, every check, the full list) into `<details>`, with the count in its
   summary line. Leave out in the open what people decide on: the promise, the install line, the limitations.
 - **A cropped screenshot of an effect** is usually better as a clip. If the effect is lost in a busy page, build a small
@@ -122,7 +129,8 @@ Layout checks do not read. After the last edit, go through the words once, top t
 
 - **Each credit once.** One line per person or project, at the end, listing everything you took from them. Not "again", not a second
   mention in the section that uses it. Search the skills and changelogs for names the credits forgot.
-- **"Used by" means used.** Search the other project for your file names or its own words about you. No hit, no tile.
+- **"Used by" means used.** Search the other project for your file names or its own words about you. No hit, no tile: a false claim goes
+  even when a clip goes with it, and you tell the owner which one.
 - **Promises about every part** ("every tool ships with…", "all of them…"): check each one. One exception makes the line false.
 - **Counts:** read them from the last test run or the folder, not from the old README. A count that grows with each release is better as
   "over 1,000", or left out.
@@ -155,13 +163,14 @@ repo publishes with a workflow instead, it may copy only the folders it names: a
 **2. Several styles or variants: a gallery, one tile per style.** Three themes, three
 decks, three cursor sets: give each its own tile with the GIF, a `<sub>` caption that
 names it, and an **open live** link. Size each image by `width`, never `height`, so the
-tiles keep their shape as the column narrows, and keep it to three tiles a row.
+tiles keep their shape as the column narrows. Two or three tiles a row: two when a clip has small text. Pair clips of the same shape, and give
+a very wide one its own row, or the row has a hole in it.
 
 - **The gallery may stand in for the hero, and it goes on the first screen.** When there
   are several styles or variants, put the gallery right under the title and tagline,
   above the badges and the value prop. A tall static picture above a gallery pushes the
   moving thing below the fold; a title banner (it moves, and is a quarter as tall as it is wide) is fine.
-- **Equal tiles:** each gallery cell `width="33%"` and each `img` `width="100%"`, so the
+- **Equal tiles:** each gallery cell `width="33%"` (or `50%`) and each `img` `width="100%"`, so the
   tiles come out the same size.
 - **Phones:** GitHub does not stack a table on a phone, so three tiles in a row are about
   70–100 px wide at a 390 px screen. If the phone view matters, use one big GIF hero
@@ -435,6 +444,9 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 
 ## Quality checklist (verify before shipping)
 
+**One question first.** Look at the first screen: does it look like the thing it describes, and is the best of it already moving? If not, stop
+and fix that; the rest of this list cannot save it.
+
 - [ ] `check_readme.py` has no FAIL on the file and on the pushed branch, its WARNs were read, and every page picture it
       saved was looked at.
 - [ ] The opening was picked by what a visitor needs to see (looks, does, or works better), and says it with the words covered.
@@ -448,8 +460,8 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 - [ ] Every GIF of something live links to it (GitHub Pages or a demo URL you opened). Every GIF is at or
       under 4 MB, every demo clip is on the page and moving (if they total over about 10 MB, they were made smaller, not removed), and six sampled frames were
       looked at (none blank, no text cut off).
-- [ ] With several styles, the GIF gallery sits right under the title and tagline, with no tall static picture above it.
-- [ ] Gallery cells are `width="33%"` and their images `width="100%"` (equal tiles); if
+- [ ] With several styles of one tool, the GIF gallery sits right under the title and tagline, with no tall static picture above it.
+- [ ] Gallery cells are equal (`width="33%"` or `50%`) with no holes, and their images `width="100%"` (equal tiles); if
       the phone view matters, there is one big GIF hero or one tile per row.
 - [ ] A fictional demo is invented (new names, quotes, numbers, setting), and was checked
       against the real source for shared phrases.
@@ -499,7 +511,9 @@ that `SKILL.md` lands at `$HOME/.claude/skills/SKILL/SKILL.md`.
 
 - **v1.11.0** (2026-12-26) — Dress the page. The banners, dividers and drawn badges were mentioned once, inside the badge section, so no
   README made with this skill used them, this repo's own included. They are now a step, a row of the recipe, part of the template and a
-  line of the checklist. `check_readme.py` counts a banner inside the `<h1>` as the title, not as a second opening.
+  line of the checklist. `check_readme.py` counts a banner inside the `<h1>` as the title, not as a second opening, and warns about a
+  plain title, grey lines left under a banner, and a clip hidden in a fold. `make-banner.mjs` warns when the small line gets too small to read.
+  The recorder takes `:.9` as a wait and says so when something covers what it clicks. Learned from five runs of this skill on this repo.
 - **v1.10.0** (2026-12-26) — One opening, meant. Several tools in one repo open with what they share, and one tool's proof stays in its own
   section. New: a line-by-line read for repeated credits, untrue "used by" tiles, stale counts and promises that cover too much.
   `check_readme.py` now warns about two openings and about a link credited twice. The table of openings was cut in two by an empty line;
